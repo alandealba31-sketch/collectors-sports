@@ -1,14 +1,14 @@
 {
-  "startedAt": "2026-11-28T18:20:33Z",
+  "startedAt": "2026-11-29T18:47:52Z",
   "maxCards": 240,
-  "exactFrontsBefore": 2083,
+  "exactFrontsBefore": 2094,
   "attempted": 0,
   "added": 0,
   "missed": 0,
   "errors": 0,
   "byCollection": {},
   "samplesAdded": [],
-  "finishedAt": "2026-11-28T18:20:33Z",
-  "exactFrontsAfter": 2083,
+  "finishedAt": "2026-11-29T18:47:52Z",
+  "exactFrontsAfter": 2094,
   "message": "No eligible known-card image gaps remain within retry policy."
 }

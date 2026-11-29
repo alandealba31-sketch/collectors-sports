@@ -14,6 +14,7 @@
       "processedSets": [
         "ebay_0028870018",
         "ebay_006762944d",
+        "ebay_0087147ecb",
         "ebay_01e6cd6956",
         "ebay_01e7cd3e81",
         "ebay_02e761b5fe",
@@ -232,6 +233,7 @@
         "ebay_7d03edd95c",
         "ebay_7d088fb83a",
         "ebay_7e125a0379",
+        "ebay_7ea902cfaa",
         "ebay_7eb7a8de08",
         "ebay_7f97b26a6d",
         "ebay_7fc0d7d3f6",
@@ -446,7 +448,7 @@
       "productId": "ebay_bf1cc1bab9",
       "productMatched": "Bowman Chrome",
       "yearUsed": "2026",
-      "knownSets": 430
+      "knownSets": 432
     },
     "topps-holiday-baseball-2025": {
       "processedSets": [
@@ -1328,6 +1330,7 @@
         "ebay_30cebe61cb",
         "ebay_313f6c5572",
         "ebay_31883b7899",
+        "ebay_326d0371e8",
         "ebay_3388007891",
         "ebay_39b43afce8",
         "ebay_3a19a22f7b",
@@ -1389,6 +1392,7 @@
         "ebay_79ec0ad661",
         "ebay_7a0d7f3c77",
         "ebay_7afc299437",
+        "ebay_7b973b20c3",
         "ebay_7c2ce12fac",
         "ebay_7d3c6d1d42",
         "ebay_7d8377eafd",
@@ -1403,6 +1407,7 @@
         "ebay_871e2cba0b",
         "ebay_88a60cc692",
         "ebay_8b61943246",
+        "ebay_8b80c722d1",
         "ebay_8bcbb76778",
         "ebay_8f93692e68",
         "ebay_90996bc90f",
@@ -1429,8 +1434,10 @@
         "ebay_ac11cda427",
         "ebay_addfdb9924",
         "ebay_ae813ada83",
+        "ebay_b072558481",
         "ebay_b0e059023b",
         "ebay_b96f9319e5",
+        "ebay_b9c9ebdffb",
         "ebay_baa2b5c905",
         "ebay_bce2be7dbb",
         "ebay_bd3c64d522",
@@ -1438,6 +1445,7 @@
         "ebay_bea262c29b",
         "ebay_c048c01b01",
         "ebay_c11eda09a1",
+        "ebay_c21d8493f3",
         "ebay_c50df287d5",
         "ebay_c6aecf7d57",
         "ebay_c8c1f28352",
@@ -1491,7 +1499,7 @@
       "productId": "ebay_14edd5b886",
       "productMatched": "Now",
       "yearUsed": "2026",
-      "knownSets": 200
+      "knownSets": 206
     },
     "panini-international-england-2026": {
       "processedSets": []
@@ -1682,6 +1690,7 @@
         "ebay_bf627a1189",
         "ebay_bfb7362bbd",
         "ebay_c307c29690",
+        "ebay_dd259a14de",
         "ebay_e40c6ac041",
         "ebay_ea4240ac02",
         "ebay_f8203c41dc",
@@ -1691,7 +1700,7 @@
       "productId": "ebay_af5c620bd5",
       "productMatched": "Holiday Baseball",
       "yearUsed": "2026",
-      "knownSets": 21
+      "knownSets": 22
     },
     "panini-real-madrid-tribute-2023-24": {
       "processedSets": []
@@ -1944,7 +1953,9 @@
         "ebay_d954b7115c",
         "ebay_da281015fc",
         "ebay_db42a06c46",
+        "ebay_e0b76c4c4d",
         "ebay_e21b5e40b8",
+        "ebay_e2450bd4d8",
         "ebay_e4122de41c",
         "ebay_e457d9535b",
         "ebay_e5e55b7df9",
@@ -1973,7 +1984,7 @@
       "productId": "ebay_34a2a395f2",
       "productMatched": "Topps Chrome",
       "yearUsed": "2026",
-      "knownSets": 190
+      "knownSets": 192
     },
     "panini-obsidian-football-2025": {
       "processedSets": [

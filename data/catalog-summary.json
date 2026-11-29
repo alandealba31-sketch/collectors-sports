@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T18:20:38.495Z",
+  "generatedAt": "2026-11-29T18:47:54.015Z",
   "scriptFilesEvaluated": 54,
   "scriptFailures": [
     {
@@ -9,21 +9,21 @@
   ],
   "collectionsWithChecklist": 83,
   "collectionRecords": 95,
-  "searchableIdentities": 22942,
+  "searchableIdentities": 18626,
   "bySport": {
-    "NFL": 6303,
-    "Soccer": 5214,
-    "NBA": 4589,
-    "MLB": 3694,
+    "NFL": 5244,
+    "Soccer": 5220,
+    "MLB": 3699,
+    "NBA": 1321,
     "WWE": 1115,
     "UFC": 953,
     "Tennis": 832,
     "F1": 242
   },
-  "verifiedExactFrontRecords": 2101,
-  "approximateUniqueExactFrontIdentities": 2101,
-  "searchableIdentitiesWithExactFront": 2409,
-  "exactFrontCoveragePct": 10.5,
+  "verifiedExactFrontRecords": 2112,
+  "approximateUniqueExactFrontIdentities": 2112,
+  "searchableIdentitiesWithExactFront": 2416,
+  "exactFrontCoveragePct": 12.97,
   "topCollections": [
     {
       "id": "topps-chrome-football-2025",
@@ -37,8 +37,8 @@
       "id": "bowman-chrome-baseball-2026",
       "name": "Bowman Chrome 2026",
       "sport": "MLB",
-      "rows": 1893,
-      "identities": 1893,
+      "rows": 1895,
+      "identities": 1895,
       "coverage": "expanded-structured"
     },
     {
@@ -58,43 +58,11 @@
       "coverage": "expanded-structured"
     },
     {
-      "id": "panini-select-basketball-2024-25",
-      "name": "Select NBA 24/25",
-      "sport": "NBA",
-      "rows": 1168,
-      "identities": 1168,
-      "coverage": "expanded-structured"
-    },
-    {
       "id": "topps-chrome-wwe-2026",
       "name": "Chrome WWE 2026",
       "sport": "WWE",
       "rows": 1111,
       "identities": 1111,
-      "coverage": "expanded-structured"
-    },
-    {
-      "id": "panini-donruss-optic-basketball-2024-25",
-      "name": "Optic NBA 24/25",
-      "sport": "NBA",
-      "rows": 1077,
-      "identities": 1077,
-      "coverage": "expanded-structured"
-    },
-    {
-      "id": "panini-donruss-optic-football-2025",
-      "name": "Optic NFL 2025",
-      "sport": "NFL",
-      "rows": 1066,
-      "identities": 1066,
-      "coverage": "expanded-structured"
-    },
-    {
-      "id": "panini-prizm-basketball-2024-25",
-      "name": "Prizm NBA 24/25",
-      "sport": "NBA",
-      "rows": 1035,
-      "identities": 1035,
       "coverage": "expanded-structured"
     },
     {
@@ -189,16 +157,16 @@
       "id": "topps-chrome-college-baseball-2026",
       "name": "Chrome College Baseball 2026",
       "sport": "MLB",
-      "rows": 263,
-      "identities": 263,
+      "rows": 265,
+      "identities": 265,
       "coverage": "expanded-structured"
     },
     {
       "id": "topps-now-soccer-2026",
       "name": "Soccer Topps NOW 2026",
       "sport": "Soccer",
-      "rows": 241,
-      "identities": 241,
+      "rows": 247,
+      "identities": 247,
       "coverage": "expanded-structured"
     },
     {
@@ -423,6 +391,38 @@
       "sport": "UFC",
       "rows": 51,
       "identities": 51,
+      "coverage": "expanded-structured"
+    },
+    {
+      "id": "topps-man-utd-collector-tin-2026-27",
+      "name": "Man United Collector Tin 26/27",
+      "sport": "Soccer",
+      "rows": 49,
+      "identities": 49,
+      "coverage": "full-checklist"
+    },
+    {
+      "id": "topps-now-nfl-2026",
+      "name": "NFL Topps NOW 2026",
+      "sport": "NFL",
+      "rows": 44,
+      "identities": 44,
+      "coverage": "expanded-structured"
+    },
+    {
+      "id": "topps-now-f1-2026",
+      "name": "Formula 1 Topps NOW 2026",
+      "sport": "F1",
+      "rows": 42,
+      "identities": 42,
+      "coverage": "expanded-structured"
+    },
+    {
+      "id": "panini-obsidian-football-2025",
+      "name": "Obsidian NFL 2025",
+      "sport": "NFL",
+      "rows": 42,
+      "identities": 42,
       "coverage": "expanded-structured"
     }
   ]
