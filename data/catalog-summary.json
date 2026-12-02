@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T23:29:47.492Z",
+  "generatedAt": "2026-12-02T08:05:47.874Z",
   "scriptFilesEvaluated": 54,
   "scriptFailures": [
     {
@@ -9,21 +9,21 @@
   ],
   "collectionsWithChecklist": 83,
   "collectionRecords": 95,
-  "searchableIdentities": 22708,
+  "searchableIdentities": 22731,
   "bySport": {
-    "NFL": 6306,
-    "Soccer": 4967,
+    "NFL": 6307,
+    "Soccer": 4979,
     "NBA": 4589,
-    "MLB": 3704,
+    "MLB": 3714,
     "WWE": 1115,
     "UFC": 953,
     "Tennis": 832,
     "F1": 242
   },
-  "verifiedExactFrontRecords": 1867,
-  "approximateUniqueExactFrontIdentities": 1867,
-  "searchableIdentitiesWithExactFront": 2178,
-  "exactFrontCoveragePct": 9.59,
+  "verifiedExactFrontRecords": 1891,
+  "approximateUniqueExactFrontIdentities": 1891,
+  "searchableIdentitiesWithExactFront": 2205,
+  "exactFrontCoveragePct": 9.7,
   "topCollections": [
     {
       "id": "topps-chrome-football-2025",
@@ -37,8 +37,8 @@
       "id": "bowman-chrome-baseball-2026",
       "name": "Bowman Chrome 2026",
       "sport": "MLB",
-      "rows": 1895,
-      "identities": 1895,
+      "rows": 1896,
+      "identities": 1896,
       "coverage": "expanded-structured"
     },
     {
@@ -173,8 +173,8 @@
       "id": "topps-chrome-ucc-2025-26",
       "name": "Chrome UEFA 25/26",
       "sport": "Soccer",
-      "rows": 321,
-      "identities": 313,
+      "rows": 322,
+      "identities": 314,
       "coverage": "expanded-structured"
     },
     {
@@ -189,24 +189,24 @@
       "id": "topps-chrome-college-baseball-2026",
       "name": "Chrome College Baseball 2026",
       "sport": "MLB",
-      "rows": 269,
-      "identities": 269,
+      "rows": 278,
+      "identities": 278,
       "coverage": "expanded-structured"
     },
     {
       "id": "panini-pitch-kings-laliga-2025-26",
       "name": "Pitch Kings LaLiga 25/26",
       "sport": "Soccer",
-      "rows": 233,
-      "identities": 229,
+      "rows": 238,
+      "identities": 233,
       "coverage": "expanded-structured"
     },
     {
       "id": "topps-chrome-mls-2026",
       "name": "Chrome MLS 2026",
       "sport": "Soccer",
-      "rows": 216,
-      "identities": 216,
+      "rows": 219,
+      "identities": 219,
       "coverage": "expanded-structured"
     },
     {
@@ -309,8 +309,8 @@
       "id": "topps-premier-league-2026-27",
       "name": "Premier League 26/27",
       "sport": "Soccer",
-      "rows": 84,
-      "identities": 84,
+      "rows": 86,
+      "identities": 86,
       "coverage": "expanded-structured"
     },
     {
@@ -341,8 +341,8 @@
       "id": "topps-finest-ucc-2025-26",
       "name": "Finest UEFA 25/26",
       "sport": "Soccer",
-      "rows": 67,
-      "identities": 67,
+      "rows": 68,
+      "identities": 68,
       "coverage": "expanded-structured"
     },
     {
@@ -370,20 +370,20 @@
       "coverage": "full-checklist"
     },
     {
+      "id": "topps-real-madrid-collector-tin-2025-26",
+      "name": "Real Madrid Tin 25/26",
+      "sport": "Soccer",
+      "rows": 58,
+      "identities": 57,
+      "coverage": "expanded-structured"
+    },
+    {
       "id": "topps-man-utd-collector-tin-2025-26",
       "name": "Man United Collector Tin 25/26",
       "sport": "Soccer",
       "rows": 56,
       "identities": 56,
       "coverage": "full-checklist"
-    },
-    {
-      "id": "topps-real-madrid-collector-tin-2025-26",
-      "name": "Real Madrid Tin 25/26",
-      "sport": "Soccer",
-      "rows": 57,
-      "identities": 56,
-      "coverage": "expanded-structured"
     },
     {
       "id": "topps-celtic-collector-tin-2025-26",
