@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T19:08:03.574Z",
+  "generatedAt": "2026-12-05T18:50:50.985Z",
   "source": "data/user-collection-priority.json",
   "collections": [
     {
@@ -478,8 +478,8 @@
       "numberedIdentities": 234,
       "autographIdentities": 293,
       "relicIdentities": 166,
-      "exactFrontIdentities": 8,
-      "exactFrontCoveragePct": 0.75,
+      "exactFrontIdentities": 9,
+      "exactFrontCoveragePct": 0.84,
       "status": "needs-images"
     },
     {
@@ -760,14 +760,14 @@
       "season": "2026",
       "ownedRows": 17,
       "catalogPresent": true,
-      "checklistRows": 223,
-      "uniqueIdentities": 223,
+      "checklistRows": 224,
+      "uniqueIdentities": 224,
       "baseIdentities": 200,
       "numberedIdentities": 0,
       "autographIdentities": 2,
       "relicIdentities": 0,
-      "exactFrontIdentities": 23,
-      "exactFrontCoveragePct": 10.31,
+      "exactFrontIdentities": 24,
+      "exactFrontCoveragePct": 10.71,
       "status": "needs-images"
     },
     {
@@ -803,22 +803,6 @@
       "status": "needs-images"
     },
     {
-      "collectionId": "topps-now-tennis-2026",
-      "name": "Tennis Topps NOW",
-      "season": "2026",
-      "ownedRows": 0,
-      "catalogPresent": true,
-      "checklistRows": 29,
-      "uniqueIdentities": 29,
-      "baseIdentities": 5,
-      "numberedIdentities": 20,
-      "autographIdentities": 2,
-      "relicIdentities": 0,
-      "exactFrontIdentities": 7,
-      "exactFrontCoveragePct": 24.14,
-      "status": "needs-images"
-    },
-    {
       "collectionId": "topps-now-f1-2026",
       "name": "Formula 1 Topps NOW",
       "season": "2026",
@@ -832,6 +816,22 @@
       "relicIdentities": 0,
       "exactFrontIdentities": 13,
       "exactFrontCoveragePct": 30.95,
+      "status": "needs-images"
+    },
+    {
+      "collectionId": "topps-now-tennis-2026",
+      "name": "Tennis Topps NOW",
+      "season": "2026",
+      "ownedRows": 0,
+      "catalogPresent": true,
+      "checklistRows": 32,
+      "uniqueIdentities": 32,
+      "baseIdentities": 5,
+      "numberedIdentities": 20,
+      "autographIdentities": 2,
+      "relicIdentities": 0,
+      "exactFrontIdentities": 10,
+      "exactFrontCoveragePct": 31.25,
       "status": "needs-images"
     },
     {
@@ -856,14 +856,14 @@
       "season": "2026",
       "ownedRows": 0,
       "catalogPresent": true,
-      "checklistRows": 1903,
-      "uniqueIdentities": 1903,
+      "checklistRows": 1906,
+      "uniqueIdentities": 1906,
       "baseIdentities": 709,
       "numberedIdentities": 3,
-      "autographIdentities": 580,
+      "autographIdentities": 581,
       "relicIdentities": 38,
-      "exactFrontIdentities": 822,
-      "exactFrontCoveragePct": 43.19,
+      "exactFrontIdentities": 825,
+      "exactFrontCoveragePct": 43.28,
       "status": "needs-images"
     },
     {
@@ -872,14 +872,14 @@
       "season": "2025-26",
       "ownedRows": 7,
       "catalogPresent": true,
-      "checklistRows": 323,
-      "uniqueIdentities": 315,
+      "checklistRows": 324,
+      "uniqueIdentities": 316,
       "baseIdentities": 200,
       "numberedIdentities": 0,
       "autographIdentities": 7,
       "relicIdentities": 0,
-      "exactFrontIdentities": 159,
-      "exactFrontCoveragePct": 50.48,
+      "exactFrontIdentities": 161,
+      "exactFrontCoveragePct": 50.95,
       "status": "needs-images"
     },
     {
@@ -1096,13 +1096,13 @@
       "season": "2026",
       "ownedRows": 0,
       "catalogPresent": true,
-      "checklistRows": 313,
-      "uniqueIdentities": 313,
+      "checklistRows": 323,
+      "uniqueIdentities": 323,
       "baseIdentities": 21,
       "numberedIdentities": 1,
-      "autographIdentities": 18,
+      "autographIdentities": 19,
       "relicIdentities": 0,
-      "exactFrontIdentities": 313,
+      "exactFrontIdentities": 323,
       "exactFrontCoveragePct": 100,
       "status": "covered"
     },
@@ -1160,13 +1160,13 @@
       "season": "2025",
       "ownedRows": 0,
       "catalogPresent": true,
-      "checklistRows": 43,
-      "uniqueIdentities": 43,
+      "checklistRows": 44,
+      "uniqueIdentities": 44,
       "baseIdentities": 5,
       "numberedIdentities": 0,
       "autographIdentities": 5,
       "relicIdentities": 0,
-      "exactFrontIdentities": 43,
+      "exactFrontIdentities": 44,
       "exactFrontCoveragePct": 100,
       "status": "covered"
     },
@@ -1176,13 +1176,13 @@
       "season": "2026",
       "ownedRows": 0,
       "catalogPresent": true,
-      "checklistRows": 29,
-      "uniqueIdentities": 29,
+      "checklistRows": 31,
+      "uniqueIdentities": 31,
       "baseIdentities": 1,
       "numberedIdentities": 0,
       "autographIdentities": 2,
       "relicIdentities": 0,
-      "exactFrontIdentities": 29,
+      "exactFrontIdentities": 31,
       "exactFrontCoveragePct": 100,
       "status": "covered"
     },
@@ -1239,7 +1239,7 @@
     "ownedPriorityCollections": 77,
     "missingCollections": 11,
     "missingChecklists": 3,
-    "uniqueIdentities": 19444,
-    "exactFrontIdentities": 2058
+    "uniqueIdentities": 19465,
+    "exactFrontIdentities": 2081
   }
 }

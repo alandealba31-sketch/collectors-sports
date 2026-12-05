@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T19:08:03.311Z",
+  "generatedAt": "2026-12-05T18:50:50.729Z",
   "scriptFilesEvaluated": 54,
   "scriptFailures": [
     {
@@ -9,21 +9,21 @@
   ],
   "collectionsWithChecklist": 83,
   "collectionRecords": 95,
-  "searchableIdentities": 22768,
+  "searchableIdentities": 22801,
   "bySport": {
-    "NFL": 6314,
-    "Soccer": 5012,
+    "NFL": 6317,
+    "Soccer": 5014,
     "NBA": 4589,
-    "MLB": 3757,
+    "MLB": 3770,
     "WWE": 1115,
     "UFC": 953,
-    "Tennis": 786,
+    "Tennis": 801,
     "F1": 242
   },
-  "verifiedExactFrontRecords": 1927,
-  "approximateUniqueExactFrontIdentities": 1927,
-  "searchableIdentitiesWithExactFront": 2240,
-  "exactFrontCoveragePct": 9.84,
+  "verifiedExactFrontRecords": 1961,
+  "approximateUniqueExactFrontIdentities": 1961,
+  "searchableIdentitiesWithExactFront": 2281,
+  "exactFrontCoveragePct": 10,
   "topCollections": [
     {
       "id": "topps-chrome-football-2025",
@@ -37,8 +37,8 @@
       "id": "bowman-chrome-baseball-2026",
       "name": "Bowman Chrome 2026",
       "sport": "MLB",
-      "rows": 1903,
-      "identities": 1903,
+      "rows": 1906,
+      "identities": 1906,
       "coverage": "expanded-structured"
     },
     {
@@ -170,19 +170,19 @@
       "coverage": "expanded-structured"
     },
     {
-      "id": "topps-chrome-ucc-2025-26",
-      "name": "Chrome UEFA 25/26",
-      "sport": "Soccer",
-      "rows": 323,
-      "identities": 315,
-      "coverage": "expanded-structured"
-    },
-    {
       "id": "topps-chrome-college-baseball-2026",
       "name": "Chrome College Baseball 2026",
       "sport": "MLB",
-      "rows": 313,
-      "identities": 313,
+      "rows": 323,
+      "identities": 323,
+      "coverage": "expanded-structured"
+    },
+    {
+      "id": "topps-chrome-ucc-2025-26",
+      "name": "Chrome UEFA 25/26",
+      "sport": "Soccer",
+      "rows": 324,
+      "identities": 316,
       "coverage": "expanded-structured"
     },
     {
@@ -205,8 +205,8 @@
       "id": "topps-chrome-mls-2026",
       "name": "Chrome MLS 2026",
       "sport": "Soccer",
-      "rows": 223,
-      "identities": 223,
+      "rows": 224,
+      "identities": 224,
       "coverage": "expanded-structured"
     },
     {
@@ -314,19 +314,19 @@
       "coverage": "expanded-structured"
     },
     {
+      "id": "topps-triumphant-tennis-2025",
+      "name": "Triumphant Tennis 2025",
+      "sport": "Tennis",
+      "rows": 88,
+      "identities": 88,
+      "coverage": "expanded-structured"
+    },
+    {
       "id": "topps-finest-ucc-2025-26",
       "name": "Finest UEFA 25/26",
       "sport": "Soccer",
       "rows": 79,
       "identities": 79,
-      "coverage": "expanded-structured"
-    },
-    {
-      "id": "topps-triumphant-tennis-2025",
-      "name": "Triumphant Tennis 2025",
-      "sport": "Tennis",
-      "rows": 76,
-      "identities": 76,
       "coverage": "expanded-structured"
     },
     {
