@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T18:50:50.729Z",
+  "generatedAt": "2026-12-06T18:46:50.050Z",
   "scriptFilesEvaluated": 54,
   "scriptFailures": [
     {
@@ -7,23 +7,23 @@
       "error": "document is not defined"
     }
   ],
-  "collectionsWithChecklist": 83,
-  "collectionRecords": 95,
-  "searchableIdentities": 22801,
+  "collectionsWithChecklist": 84,
+  "collectionRecords": 96,
+  "searchableIdentities": 22818,
   "bySport": {
     "NFL": 6317,
-    "Soccer": 5014,
+    "Soccer": 5019,
     "NBA": 4589,
-    "MLB": 3770,
+    "MLB": 3782,
     "WWE": 1115,
     "UFC": 953,
     "Tennis": 801,
     "F1": 242
   },
-  "verifiedExactFrontRecords": 1961,
-  "approximateUniqueExactFrontIdentities": 1961,
-  "searchableIdentitiesWithExactFront": 2281,
-  "exactFrontCoveragePct": 10,
+  "verifiedExactFrontRecords": 1978,
+  "approximateUniqueExactFrontIdentities": 1978,
+  "searchableIdentitiesWithExactFront": 2300,
+  "exactFrontCoveragePct": 10.08,
   "topCollections": [
     {
       "id": "topps-chrome-football-2025",
@@ -37,8 +37,8 @@
       "id": "bowman-chrome-baseball-2026",
       "name": "Bowman Chrome 2026",
       "sport": "MLB",
-      "rows": 1906,
-      "identities": 1906,
+      "rows": 1907,
+      "identities": 1907,
       "coverage": "expanded-structured"
     },
     {
@@ -173,16 +173,16 @@
       "id": "topps-chrome-college-baseball-2026",
       "name": "Chrome College Baseball 2026",
       "sport": "MLB",
-      "rows": 323,
-      "identities": 323,
+      "rows": 328,
+      "identities": 328,
       "coverage": "expanded-structured"
     },
     {
       "id": "topps-chrome-ucc-2025-26",
       "name": "Chrome UEFA 25/26",
       "sport": "Soccer",
-      "rows": 324,
-      "identities": 316,
+      "rows": 325,
+      "identities": 317,
       "coverage": "expanded-structured"
     },
     {
@@ -197,16 +197,16 @@
       "id": "panini-pitch-kings-laliga-2025-26",
       "name": "Pitch Kings LaLiga 25/26",
       "sport": "Soccer",
-      "rows": 241,
-      "identities": 236,
+      "rows": 243,
+      "identities": 238,
       "coverage": "expanded-structured"
     },
     {
       "id": "topps-chrome-mls-2026",
       "name": "Chrome MLS 2026",
       "sport": "Soccer",
-      "rows": 224,
-      "identities": 224,
+      "rows": 225,
+      "identities": 225,
       "coverage": "expanded-structured"
     },
     {
