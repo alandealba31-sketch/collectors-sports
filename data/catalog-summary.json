@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T18:46:50.050Z",
+  "generatedAt": "2026-12-07T23:52:35.650Z",
   "scriptFilesEvaluated": 54,
   "scriptFailures": [
     {
@@ -9,21 +9,21 @@
   ],
   "collectionsWithChecklist": 84,
   "collectionRecords": 96,
-  "searchableIdentities": 22818,
+  "searchableIdentities": 22829,
   "bySport": {
     "NFL": 6317,
-    "Soccer": 5019,
+    "Soccer": 5023,
     "NBA": 4589,
-    "MLB": 3782,
+    "MLB": 3789,
     "WWE": 1115,
     "UFC": 953,
     "Tennis": 801,
     "F1": 242
   },
-  "verifiedExactFrontRecords": 1978,
-  "approximateUniqueExactFrontIdentities": 1978,
-  "searchableIdentitiesWithExactFront": 2300,
-  "exactFrontCoveragePct": 10.08,
+  "verifiedExactFrontRecords": 1991,
+  "approximateUniqueExactFrontIdentities": 1991,
+  "searchableIdentitiesWithExactFront": 2315,
+  "exactFrontCoveragePct": 10.14,
   "topCollections": [
     {
       "id": "topps-chrome-football-2025",
@@ -37,8 +37,8 @@
       "id": "bowman-chrome-baseball-2026",
       "name": "Bowman Chrome 2026",
       "sport": "MLB",
-      "rows": 1907,
-      "identities": 1907,
+      "rows": 1908,
+      "identities": 1908,
       "coverage": "expanded-structured"
     },
     {
@@ -173,8 +173,8 @@
       "id": "topps-chrome-college-baseball-2026",
       "name": "Chrome College Baseball 2026",
       "sport": "MLB",
-      "rows": 328,
-      "identities": 328,
+      "rows": 333,
+      "identities": 333,
       "coverage": "expanded-structured"
     },
     {
@@ -197,8 +197,8 @@
       "id": "panini-pitch-kings-laliga-2025-26",
       "name": "Pitch Kings LaLiga 25/26",
       "sport": "Soccer",
-      "rows": 243,
-      "identities": 238,
+      "rows": 247,
+      "identities": 240,
       "coverage": "expanded-structured"
     },
     {
@@ -309,8 +309,8 @@
       "id": "topps-premier-league-2026-27",
       "name": "Premier League 26/27",
       "sport": "Soccer",
-      "rows": 91,
-      "identities": 91,
+      "rows": 93,
+      "identities": 93,
       "coverage": "expanded-structured"
     },
     {

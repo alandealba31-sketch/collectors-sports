@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T18:46:50.388Z",
+  "generatedAt": "2026-12-07T23:52:35.943Z",
   "source": "data/user-collection-priority.json",
   "collections": [
     {
@@ -771,22 +771,6 @@
       "status": "needs-images"
     },
     {
-      "collectionId": "panini-pitch-kings-laliga-2025-26",
-      "name": "Panini Pitch Kings LaLiga",
-      "season": "2025-26",
-      "ownedRows": 5,
-      "catalogPresent": true,
-      "checklistRows": 243,
-      "uniqueIdentities": 238,
-      "baseIdentities": 100,
-      "numberedIdentities": 1,
-      "autographIdentities": 5,
-      "relicIdentities": 0,
-      "exactFrontIdentities": 42,
-      "exactFrontCoveragePct": 17.65,
-      "status": "needs-images"
-    },
-    {
       "collectionId": "topps-barcelona-collector-tin-2025-26",
       "name": "Topps FC Barcelona Collector Tin",
       "season": "2025-26",
@@ -800,6 +784,22 @@
       "relicIdentities": 0,
       "exactFrontIdentities": 13,
       "exactFrontCoveragePct": 18.84,
+      "status": "needs-images"
+    },
+    {
+      "collectionId": "panini-pitch-kings-laliga-2025-26",
+      "name": "Panini Pitch Kings LaLiga",
+      "season": "2025-26",
+      "ownedRows": 5,
+      "catalogPresent": true,
+      "checklistRows": 247,
+      "uniqueIdentities": 240,
+      "baseIdentities": 100,
+      "numberedIdentities": 1,
+      "autographIdentities": 5,
+      "relicIdentities": 0,
+      "exactFrontIdentities": 48,
+      "exactFrontCoveragePct": 20,
       "status": "needs-images"
     },
     {
@@ -856,14 +856,14 @@
       "season": "2026",
       "ownedRows": 0,
       "catalogPresent": true,
-      "checklistRows": 1907,
-      "uniqueIdentities": 1907,
+      "checklistRows": 1908,
+      "uniqueIdentities": 1908,
       "baseIdentities": 709,
       "numberedIdentities": 3,
       "autographIdentities": 581,
       "relicIdentities": 38,
-      "exactFrontIdentities": 826,
-      "exactFrontCoveragePct": 43.31,
+      "exactFrontIdentities": 827,
+      "exactFrontCoveragePct": 43.34,
       "status": "needs-images"
     },
     {
@@ -968,13 +968,13 @@
       "season": "2026-27",
       "ownedRows": 2,
       "catalogPresent": true,
-      "checklistRows": 91,
-      "uniqueIdentities": 91,
+      "checklistRows": 93,
+      "uniqueIdentities": 93,
       "baseIdentities": 1,
-      "numberedIdentities": 2,
+      "numberedIdentities": 3,
       "autographIdentities": 11,
-      "relicIdentities": 2,
-      "exactFrontIdentities": 91,
+      "relicIdentities": 3,
+      "exactFrontIdentities": 93,
       "exactFrontCoveragePct": 100,
       "status": "covered"
     },
@@ -1096,13 +1096,13 @@
       "season": "2026",
       "ownedRows": 0,
       "catalogPresent": true,
-      "checklistRows": 328,
-      "uniqueIdentities": 328,
+      "checklistRows": 333,
+      "uniqueIdentities": 333,
       "baseIdentities": 21,
       "numberedIdentities": 1,
       "autographIdentities": 20,
       "relicIdentities": 0,
-      "exactFrontIdentities": 328,
+      "exactFrontIdentities": 333,
       "exactFrontCoveragePct": 100,
       "status": "covered"
     },
@@ -1112,13 +1112,13 @@
       "season": "2026",
       "ownedRows": 0,
       "catalogPresent": true,
-      "checklistRows": 37,
-      "uniqueIdentities": 37,
+      "checklistRows": 38,
+      "uniqueIdentities": 38,
       "baseIdentities": 0,
       "numberedIdentities": 0,
       "autographIdentities": 0,
       "relicIdentities": 0,
-      "exactFrontIdentities": 37,
+      "exactFrontIdentities": 38,
       "exactFrontCoveragePct": 100,
       "status": "covered"
     },
@@ -1239,7 +1239,7 @@
     "ownedPriorityCollections": 77,
     "missingCollections": 11,
     "missingChecklists": 3,
-    "uniqueIdentities": 19481,
-    "exactFrontIdentities": 2099
+    "uniqueIdentities": 19492,
+    "exactFrontIdentities": 2114
   }
 }
