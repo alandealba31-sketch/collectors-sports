@@ -1,6 +1,6 @@
 {
   "provider": "ISO Card Archive",
-  "startedAt": "2026-12-08T21:59:56Z",
+  "startedAt": "2026-12-10T00:58:24Z",
   "maxNew": 4000,
   "collections": {
     "topps-chrome-tennis-2026": {
@@ -14,6 +14,6 @@
   },
   "manifestExactFronts": 0,
   "newExactFrontsThisRun": 0,
-  "finishedAt": "2026-12-08T21:59:56Z",
+  "finishedAt": "2026-12-10T00:58:24Z",
   "archiveAvailable": false
 }
