@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T00:58:24.900Z",
+  "generatedAt": "2026-12-11T03:32:33.127Z",
   "scriptFilesEvaluated": 54,
   "scriptFailures": [
     {
@@ -9,21 +9,21 @@
   ],
   "collectionsWithChecklist": 84,
   "collectionRecords": 96,
-  "searchableIdentities": 22900,
+  "searchableIdentities": 22914,
   "bySport": {
     "NFL": 6320,
-    "Soccer": 5048,
+    "Soccer": 5049,
     "NBA": 4589,
-    "MLB": 3834,
+    "MLB": 3847,
     "WWE": 1115,
     "UFC": 953,
     "Tennis": 795,
     "F1": 246
   },
-  "verifiedExactFrontRecords": 2062,
-  "approximateUniqueExactFrontIdentities": 2062,
-  "searchableIdentitiesWithExactFront": 2393,
-  "exactFrontCoveragePct": 10.45,
+  "verifiedExactFrontRecords": 2077,
+  "approximateUniqueExactFrontIdentities": 2077,
+  "searchableIdentitiesWithExactFront": 2408,
+  "exactFrontCoveragePct": 10.51,
   "topCollections": [
     {
       "id": "topps-chrome-football-2025",
@@ -165,8 +165,8 @@
       "id": "topps-chrome-college-baseball-2026",
       "name": "Chrome College Baseball 2026",
       "sport": "MLB",
-      "rows": 375,
-      "identities": 375,
+      "rows": 388,
+      "identities": 388,
       "coverage": "expanded-structured"
     },
     {
@@ -197,8 +197,8 @@
       "id": "panini-pitch-kings-laliga-2025-26",
       "name": "Pitch Kings LaLiga 25/26",
       "sport": "Soccer",
-      "rows": 249,
-      "identities": 242,
+      "rows": 251,
+      "identities": 243,
       "coverage": "expanded-structured"
     },
     {
