@@ -1,6 +1,6 @@
 {
   "runner": "sync_mycardfolio_v2.py",
-  "startedAt": "2026-12-11T03:30:06Z",
+  "startedAt": "2026-12-12T03:23:34Z",
   "endpoint": "https://mycardfolio.com/api/mcp",
   "setsPerProductPerRun": 150,
   "requestDelaySeconds": 1.05,
@@ -82,9 +82,9 @@
       "rowsAccumulated": 2
     },
     "topps-chrome-mls-2026": {
-      "setsFetchedThisRun": 0,
-      "rowsAddedThisRun": 0,
-      "imagesAddedThisRun": 0,
+      "setsFetchedThisRun": 1,
+      "rowsAddedThisRun": 1,
+      "imagesAddedThisRun": 1,
       "candidateProducts": [
         {
           "year": "2026",
@@ -146,15 +146,15 @@
       "yearUsed": "2026",
       "productId": "ebay_3553355cdc",
       "productMatched": "Chrome MLS",
-      "knownSets": 30,
-      "processedSetsTotal": 30,
+      "knownSets": 31,
+      "processedSetsTotal": 31,
       "remainingSets": 0,
-      "rowsAccumulated": 31
+      "rowsAccumulated": 32
     },
     "topps-chrome-ucc-2025-26": {
-      "setsFetchedThisRun": 0,
-      "rowsAddedThisRun": 0,
-      "imagesAddedThisRun": 0,
+      "setsFetchedThisRun": 3,
+      "rowsAddedThisRun": 3,
+      "imagesAddedThisRun": 3,
       "candidateProducts": [
         {
           "year": "2025",
@@ -216,10 +216,10 @@
       "yearUsed": "2025",
       "productId": "ebay_18f196bc83",
       "productMatched": "Chrome UEFA Club Competitions",
-      "knownSets": 53,
-      "processedSetsTotal": 53,
+      "knownSets": 56,
+      "processedSetsTotal": 56,
       "remainingSets": 0,
-      "rowsAccumulated": 127
+      "rowsAccumulated": 130
     },
     "panini-prizm-monopoly-world-cup-2026": {
       "setsFetchedThisRun": 0,
@@ -362,9 +362,9 @@
       "rowsAccumulated": 9
     },
     "panini-pitch-kings-laliga-2025-26": {
-      "setsFetchedThisRun": 2,
-      "rowsAddedThisRun": 2,
-      "imagesAddedThisRun": 2,
+      "setsFetchedThisRun": 0,
+      "rowsAddedThisRun": 0,
+      "imagesAddedThisRun": 0,
       "candidateProducts": [
         {
           "year": "2025",
@@ -432,9 +432,9 @@
       "rowsAccumulated": 36
     },
     "panini-prizm-fifa-soccer-2025-26": {
-      "setsFetchedThisRun": 0,
-      "rowsAddedThisRun": 0,
-      "imagesAddedThisRun": 0,
+      "setsFetchedThisRun": 1,
+      "rowsAddedThisRun": 1,
+      "imagesAddedThisRun": 1,
       "candidateProducts": [
         {
           "year": "2025",
@@ -487,24 +487,24 @@
         },
         {
           "year": "2025",
-          "label": "Fifa",
-          "score": 5,
+          "label": "Prizm FIFA Soccer Flashback",
+          "score": 7,
           "strict": true,
-          "productId": "ebay_b418b0e541"
+          "productId": "ebay_1beafc319a"
         }
       ],
       "yearUsed": "2025",
       "productId": "ebay_baafefb144",
       "productMatched": "Prizm FIFA Soccer",
-      "knownSets": 13,
-      "processedSetsTotal": 13,
+      "knownSets": 14,
+      "processedSetsTotal": 14,
       "remainingSets": 0,
-      "rowsAccumulated": 14
+      "rowsAccumulated": 15
     },
     "panini-select-road-to-world-cup-2025-26": {
-      "setsFetchedThisRun": 0,
-      "rowsAddedThisRun": 0,
-      "imagesAddedThisRun": 0,
+      "setsFetchedThisRun": 1,
+      "rowsAddedThisRun": 1,
+      "imagesAddedThisRun": 1,
       "candidateProducts": [
         {
           "year": "2025",
@@ -557,7 +557,7 @@
         },
         {
           "year": "2025",
-          "label": "Select Road To FIFA World C",
+          "label": "Select Road to FIFA World C",
           "score": 19,
           "strict": false,
           "productId": "ebay_6a0f1a10c8"
@@ -566,10 +566,10 @@
       "yearUsed": "2025",
       "productId": "ebay_6c15412d98",
       "productMatched": "Select Road to World Cup",
-      "knownSets": 31,
-      "processedSetsTotal": 31,
+      "knownSets": 32,
+      "processedSetsTotal": 32,
       "remainingSets": 0,
-      "rowsAccumulated": 36
+      "rowsAccumulated": 37
     },
     "panini-select-la-liga-2024-25": {
       "setsFetchedThisRun": 0,
@@ -662,7 +662,7 @@
         },
         {
           "year": "2025",
-          "label": "FIFA Club World Cup",
+          "label": "Fifa Club World Cup",
           "score": 16,
           "strict": false,
           "productId": "ebay_b59f593c98"
@@ -950,6 +950,13 @@
         },
         {
           "year": "2025",
+          "label": "Barcelona Team Set",
+          "score": 2,
+          "strict": false,
+          "productId": "ebay_dc41aa3bcc"
+        },
+        {
+          "year": "2025",
           "label": "FC Barcelona Team Set",
           "score": 2,
           "strict": false,
@@ -968,13 +975,6 @@
           "score": 2,
           "strict": false,
           "productId": "ebay_7aa42acbe9"
-        },
-        {
-          "year": "2025",
-          "label": "Juventus Team Set",
-          "score": 2,
-          "strict": false,
-          "productId": "ebay_80a8f1e102"
         }
       ],
       "error": "strict-product-not-found"
@@ -1028,17 +1028,17 @@
         },
         {
           "year": "2025",
+          "label": "Barcelona Team Set",
+          "score": 2,
+          "strict": false,
+          "productId": "ebay_dc41aa3bcc"
+        },
+        {
+          "year": "2025",
           "label": "FC Barcelona Team Set",
           "score": 2,
           "strict": false,
           "productId": "ebay_69654157c2"
-        },
-        {
-          "year": "2025",
-          "label": "FC Barcelona Team Set Pitch Pursuits",
-          "score": 2,
-          "strict": false,
-          "productId": "ebay_5e7373fecf"
         }
       ],
       "error": "strict-product-not-found"
@@ -1099,10 +1099,10 @@
         },
         {
           "year": "2025",
-          "label": "FC Barcelona Team Set",
+          "label": "Barcelona Team Set",
           "score": 2,
           "strict": false,
-          "productId": "ebay_69654157c2"
+          "productId": "ebay_dc41aa3bcc"
         }
       ],
       "error": "strict-product-not-found"
@@ -1227,10 +1227,10 @@
         },
         {
           "year": "2025",
-          "label": "FC Barcelona Team Set",
+          "label": "Barcelona Team Set",
           "score": 2,
           "strict": false,
-          "productId": "ebay_69654157c2"
+          "productId": "ebay_dc41aa3bcc"
         }
       ],
       "yearUsed": "2025",
@@ -2262,9 +2262,9 @@
       "error": "strict-product-not-found"
     },
     "topps-psg-collector-tin-2026-27": {
-      "setsFetchedThisRun": 0,
-      "rowsAddedThisRun": 0,
-      "imagesAddedThisRun": 0,
+      "setsFetchedThisRun": 1,
+      "rowsAddedThisRun": 1,
+      "imagesAddedThisRun": 1,
       "candidateProducts": [
         {
           "year": "2026",
@@ -2272,6 +2272,13 @@
           "score": 12,
           "strict": false,
           "productId": "ebay_c95346a682"
+        },
+        {
+          "year": "2026",
+          "label": "Zlatan Ibrahimovic Paris Saint-Germain",
+          "score": 5,
+          "strict": true,
+          "productId": "ebay_7451706e83"
         },
         {
           "year": "2026",
@@ -2314,16 +2321,15 @@
           "score": 4,
           "strict": false,
           "productId": "ebay_34ab4e96bc"
-        },
-        {
-          "year": "2026",
-          "label": "FC Real Madrid 2026/27 Collector Tin",
-          "score": 4,
-          "strict": false,
-          "productId": "ebay_2f8e18df35"
         }
       ],
-      "error": "strict-product-not-found"
+      "yearUsed": "2026",
+      "productId": "ebay_7451706e83",
+      "productMatched": "Zlatan Ibrahimovic Paris Saint-Germain",
+      "knownSets": 1,
+      "processedSetsTotal": 1,
+      "remainingSets": 0,
+      "rowsAccumulated": 1
     },
     "topps-brazil-collector-tin-2026-27": {
       "setsFetchedThisRun": 0,
@@ -2615,6 +2621,13 @@
         },
         {
           "year": "2023",
+          "label": "Tribute Three Champions",
+          "score": -1,
+          "strict": false,
+          "productId": "ebay_8f942bcae6"
+        },
+        {
+          "year": "2023",
           "label": "23-24 Chrome",
           "score": -2,
           "strict": false,
@@ -2640,13 +2653,6 @@
           "score": -3,
           "strict": false,
           "productId": "ing_de1400b0da"
-        },
-        {
-          "year": "2023",
-          "label": "Panini Prizm Premier League",
-          "score": -3,
-          "strict": false,
-          "productId": "ing_929d2fb92e"
         }
       ],
       "error": "strict-product-not-found"
@@ -2856,9 +2862,9 @@
       "rowsAccumulated": 2
     },
     "topps-premier-league-2026-27": {
-      "setsFetchedThisRun": 0,
-      "rowsAddedThisRun": 0,
-      "imagesAddedThisRun": 0,
+      "setsFetchedThisRun": 1,
+      "rowsAddedThisRun": 1,
+      "imagesAddedThisRun": 1,
       "candidateProducts": [
         {
           "year": "2026",
@@ -2920,10 +2926,10 @@
       "yearUsed": "2026",
       "productId": "ebay_97821cda88",
       "productMatched": "Premier League",
-      "knownSets": 86,
-      "processedSetsTotal": 86,
+      "knownSets": 87,
+      "processedSetsTotal": 87,
       "remainingSets": 0,
-      "rowsAccumulated": 98
+      "rowsAccumulated": 99
     },
     "topps-chrome-baseball-2026": {
       "setsFetchedThisRun": 0,
@@ -2996,9 +3002,9 @@
       "rowsAccumulated": 1
     },
     "bowman-chrome-baseball-2026": {
-      "setsFetchedThisRun": 0,
-      "rowsAddedThisRun": 0,
-      "imagesAddedThisRun": 0,
+      "setsFetchedThisRun": 3,
+      "rowsAddedThisRun": 3,
+      "imagesAddedThisRun": 3,
       "candidateProducts": [
         {
           "year": "2026",
@@ -3060,10 +3066,10 @@
       "yearUsed": "2026",
       "productId": "ebay_bf1cc1bab9",
       "productMatched": "Bowman Chrome",
-      "knownSets": 448,
-      "processedSetsTotal": 448,
+      "knownSets": 451,
+      "processedSetsTotal": 451,
       "remainingSets": 0,
-      "rowsAccumulated": 707
+      "rowsAccumulated": 710
     },
     "topps-finest-baseball-2026": {
       "setsFetchedThisRun": 0,
@@ -3206,9 +3212,9 @@
       "rowsAccumulated": 1
     },
     "topps-chrome-college-baseball-2026": {
-      "setsFetchedThisRun": 12,
-      "rowsAddedThisRun": 13,
-      "imagesAddedThisRun": 13,
+      "setsFetchedThisRun": 14,
+      "rowsAddedThisRun": 15,
+      "imagesAddedThisRun": 15,
       "candidateProducts": [
         {
           "year": "2026",
@@ -3270,10 +3276,10 @@
       "yearUsed": "2026",
       "productId": "ebay_34a2a395f2",
       "productMatched": "Topps Chrome",
-      "knownSets": 308,
-      "processedSetsTotal": 308,
+      "knownSets": 322,
+      "processedSetsTotal": 322,
       "remainingSets": 0,
-      "rowsAccumulated": 388
+      "rowsAccumulated": 403
     },
     "topps-holiday-baseball-2025": {
       "setsFetchedThisRun": 0,
@@ -5165,17 +5171,17 @@
         },
         {
           "year": "2026",
+          "label": "Topps",
+          "score": 9,
+          "strict": false,
+          "productId": "ebay_666294998d"
+        },
+        {
+          "year": "2026",
           "label": "WWE",
           "score": 7,
           "strict": false,
           "productId": "ebay_6c2d546a8c"
-        },
-        {
-          "year": "2026",
-          "label": "Now WWE Night of Champions",
-          "score": 4,
-          "strict": true,
-          "productId": "ebay_3ff22b6275"
         }
       ],
       "yearUsed": "2026",
@@ -5257,9 +5263,9 @@
       "rowsAccumulated": 23
     },
     "topps-finest-ucc-2025-26": {
-      "setsFetchedThisRun": 0,
-      "rowsAddedThisRun": 0,
-      "imagesAddedThisRun": 0,
+      "setsFetchedThisRun": 2,
+      "rowsAddedThisRun": 4,
+      "imagesAddedThisRun": 4,
       "candidateProducts": [
         {
           "year": "2025",
@@ -5321,10 +5327,10 @@
       "yearUsed": "2025",
       "productId": "ebay_16615300e8",
       "productMatched": "Finest Uefa Club Competitions",
-      "knownSets": 52,
-      "processedSetsTotal": 52,
+      "knownSets": 54,
+      "processedSetsTotal": 54,
       "remainingSets": 0,
-      "rowsAccumulated": 81
+      "rowsAccumulated": 85
     },
     "topps-chrome-premier-league-2026": {
       "setsFetchedThisRun": 0,
@@ -5820,6 +5826,13 @@
         },
         {
           "year": "2026",
+          "label": "Zlatan Ibrahimovic Paris Saint-Germain",
+          "score": 5,
+          "strict": false,
+          "productId": "ebay_7451706e83"
+        },
+        {
+          "year": "2026",
           "label": "Argentina Team Set",
           "score": 2,
           "strict": false,
@@ -5845,13 +5858,6 @@
           "score": 2,
           "strict": false,
           "productId": "ebay_075f7d9616"
-        },
-        {
-          "year": "2026",
-          "label": "Manchester United Team Set",
-          "score": 2,
-          "strict": false,
-          "productId": "ebay_e9fddc86b3"
         }
       ],
       "error": "strict-product-not-found"
@@ -6317,9 +6323,9 @@
       "error": "strict-product-not-found"
     }
   },
-  "finishedAt": "2026-12-11T03:32:30Z",
-  "collectionsWritten": 72,
-  "rowsWritten": 2075,
-  "exactFrontsWritten": 2059,
-  "runtimeSeconds": 144.1
+  "finishedAt": "2026-12-12T03:26:19Z",
+  "collectionsWritten": 73,
+  "rowsWritten": 2105,
+  "exactFrontsWritten": 2089,
+  "runtimeSeconds": 164.9
 }
