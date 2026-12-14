@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T02:04:05.672Z",
+  "generatedAt": "2026-12-14T01:58:35.859Z",
   "scriptFilesEvaluated": 54,
   "scriptFailures": [
     {
@@ -9,28 +9,28 @@
   ],
   "collectionsWithChecklist": 85,
   "collectionRecords": 96,
-  "searchableIdentities": 22902,
+  "searchableIdentities": 22913,
   "bySport": {
-    "NFL": 6324,
+    "NFL": 6327,
     "Soccer": 4993,
     "NBA": 4589,
-    "MLB": 3886,
+    "MLB": 3894,
     "WWE": 1115,
     "UFC": 953,
     "Tennis": 795,
     "F1": 247
   },
-  "verifiedExactFrontRecords": 2065,
-  "approximateUniqueExactFrontIdentities": 2065,
-  "searchableIdentitiesWithExactFront": 2399,
-  "exactFrontCoveragePct": 10.48,
+  "verifiedExactFrontRecords": 2076,
+  "approximateUniqueExactFrontIdentities": 2076,
+  "searchableIdentitiesWithExactFront": 2411,
+  "exactFrontCoveragePct": 10.52,
   "topCollections": [
     {
       "id": "topps-chrome-football-2025",
       "name": "Chrome Football 2025",
       "sport": "NFL",
-      "rows": 2477,
-      "identities": 2477,
+      "rows": 2478,
+      "identities": 2478,
       "coverage": "expanded-structured"
     },
     {
@@ -85,8 +85,8 @@
       "id": "panini-donruss-optic-football-2025",
       "name": "Optic NFL 2025",
       "sport": "NFL",
-      "rows": 1067,
-      "identities": 1067,
+      "rows": 1068,
+      "identities": 1068,
       "coverage": "expanded-structured"
     },
     {
@@ -157,8 +157,8 @@
       "id": "topps-chrome-college-baseball-2026",
       "name": "Chrome College Baseball 2026",
       "sport": "MLB",
-      "rows": 419,
-      "identities": 419,
+      "rows": 426,
+      "identities": 426,
       "coverage": "expanded-structured"
     },
     {

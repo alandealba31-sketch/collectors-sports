@@ -1,13 +1,13 @@
 {
   "runner": "sync_mycardfolio_v2.py",
-  "startedAt": "2026-12-13T02:00:54Z",
+  "startedAt": "2026-12-14T01:56:05Z",
   "endpoint": "https://mycardfolio.com/api/mcp",
   "setsPerProductPerRun": 150,
   "requestDelaySeconds": 1.05,
   "forcedLegacyPurges": {
     "panini-real-madrid-2025-26": {
-      "rows": 2,
-      "images": 2
+      "rows": 3,
+      "images": 3
     }
   },
   "products": {
@@ -60,17 +60,17 @@
         },
         {
           "year": "2026",
+          "label": "Chrome Tennis Aces Insert Base",
+          "score": 14,
+          "strict": true,
+          "productId": "ebay_901af163cf"
+        },
+        {
+          "year": "2026",
           "label": "Chrome Tennis Auto",
           "score": 14,
           "strict": true,
           "productId": "ebay_ac2e483738"
-        },
-        {
-          "year": "2026",
-          "label": "Chrome Tennis Autographs",
-          "score": 14,
-          "strict": true,
-          "productId": "ebay_938526e41f"
         }
       ],
       "yearUsed": "2026",
@@ -152,9 +152,9 @@
       "rowsAccumulated": 32
     },
     "topps-chrome-ucc-2025-26": {
-      "setsFetchedThisRun": 2,
-      "rowsAddedThisRun": 2,
-      "imagesAddedThisRun": 2,
+      "setsFetchedThisRun": 0,
+      "rowsAddedThisRun": 0,
+      "imagesAddedThisRun": 0,
       "candidateProducts": [
         {
           "year": "2025",
@@ -2128,9 +2128,9 @@
       "error": "strict-product-not-found"
     },
     "topps-man-city-collector-tin-2026-27": {
-      "setsFetchedThisRun": 2,
-      "rowsAddedThisRun": 2,
-      "imagesAddedThisRun": 2,
+      "setsFetchedThisRun": 0,
+      "rowsAddedThisRun": 0,
+      "imagesAddedThisRun": 0,
       "candidateProducts": [
         {
           "year": "2026",
@@ -2862,9 +2862,9 @@
       "rowsAccumulated": 2
     },
     "topps-premier-league-2026-27": {
-      "setsFetchedThisRun": 1,
-      "rowsAddedThisRun": 1,
-      "imagesAddedThisRun": 1,
+      "setsFetchedThisRun": 0,
+      "rowsAddedThisRun": 0,
+      "imagesAddedThisRun": 0,
       "candidateProducts": [
         {
           "year": "2026",
@@ -2923,8 +2923,6 @@
           "productId": "ebay_5f7aed7dc0"
         }
       ],
-      "purgedRowsAfterProductChange": 99,
-      "purgedImagesAfterProductChange": 99,
       "yearUsed": "2026",
       "productId": "ebay_739769c815",
       "productMatched": "Topps Premier League",
@@ -3004,9 +3002,9 @@
       "rowsAccumulated": 1
     },
     "bowman-chrome-baseball-2026": {
-      "setsFetchedThisRun": 1,
-      "rowsAddedThisRun": 1,
-      "imagesAddedThisRun": 1,
+      "setsFetchedThisRun": 0,
+      "rowsAddedThisRun": 0,
+      "imagesAddedThisRun": 0,
       "candidateProducts": [
         {
           "year": "2026",
@@ -3214,9 +3212,9 @@
       "rowsAccumulated": 1
     },
     "topps-chrome-college-baseball-2026": {
-      "setsFetchedThisRun": 15,
-      "rowsAddedThisRun": 16,
-      "imagesAddedThisRun": 16,
+      "setsFetchedThisRun": 7,
+      "rowsAddedThisRun": 7,
+      "imagesAddedThisRun": 7,
       "candidateProducts": [
         {
           "year": "2026",
@@ -3278,10 +3276,10 @@
       "yearUsed": "2026",
       "productId": "ebay_34a2a395f2",
       "productMatched": "Topps Chrome",
-      "knownSets": 337,
-      "processedSetsTotal": 337,
+      "knownSets": 344,
+      "processedSetsTotal": 344,
       "remainingSets": 0,
-      "rowsAccumulated": 419
+      "rowsAccumulated": 426
     },
     "topps-holiday-baseball-2025": {
       "setsFetchedThisRun": 0,
@@ -3354,9 +3352,9 @@
       "rowsAccumulated": 13
     },
     "topps-holiday-baseball-2026": {
-      "setsFetchedThisRun": 3,
-      "rowsAddedThisRun": 4,
-      "imagesAddedThisRun": 4,
+      "setsFetchedThisRun": 1,
+      "rowsAddedThisRun": 1,
+      "imagesAddedThisRun": 1,
       "candidateProducts": [
         {
           "year": "2026",
@@ -3418,10 +3416,10 @@
       "yearUsed": "2026",
       "productId": "ebay_af5c620bd5",
       "productMatched": "Holiday Baseball",
-      "knownSets": 32,
-      "processedSetsTotal": 32,
+      "knownSets": 33,
+      "processedSetsTotal": 33,
       "remainingSets": 0,
-      "rowsAccumulated": 42
+      "rowsAccumulated": 43
     },
     "topps-update-baseball-2026": {
       "setsFetchedThisRun": 0,
@@ -3564,9 +3562,9 @@
       "rowsAccumulated": 1
     },
     "topps-chrome-football-2025": {
-      "setsFetchedThisRun": 0,
-      "rowsAddedThisRun": 0,
-      "imagesAddedThisRun": 0,
+      "setsFetchedThisRun": 1,
+      "rowsAddedThisRun": 1,
+      "imagesAddedThisRun": 1,
       "candidateProducts": [
         {
           "year": "2025",
@@ -3628,10 +3626,10 @@
       "yearUsed": "2025",
       "productId": "ebay_5160e77ba2",
       "productMatched": "Chrome Football",
-      "knownSets": 53,
-      "processedSetsTotal": 53,
+      "knownSets": 54,
+      "processedSetsTotal": 54,
       "remainingSets": 0,
-      "rowsAccumulated": 105
+      "rowsAccumulated": 106
     },
     "topps-signature-class-football-2025": {
       "setsFetchedThisRun": 0,
@@ -3844,9 +3842,9 @@
       "rowsAccumulated": 2
     },
     "panini-donruss-optic-football-2025": {
-      "setsFetchedThisRun": 0,
-      "rowsAddedThisRun": 0,
-      "imagesAddedThisRun": 0,
+      "setsFetchedThisRun": 1,
+      "rowsAddedThisRun": 1,
+      "imagesAddedThisRun": 1,
       "candidateProducts": [
         {
           "year": "2025",
@@ -3908,10 +3906,10 @@
       "yearUsed": "2025",
       "productId": "ebay_ef2199934c",
       "productMatched": "Donruss Optic Football",
-      "knownSets": 8,
-      "processedSetsTotal": 8,
+      "knownSets": 9,
+      "processedSetsTotal": 9,
       "remainingSets": 0,
-      "rowsAccumulated": 9
+      "rowsAccumulated": 10
     },
     "panini-obsidian-football-2025": {
       "setsFetchedThisRun": 0,
@@ -4048,10 +4046,10 @@
       "yearUsed": "2026",
       "productId": "ebay_12721e4c02",
       "productMatched": "Holiday Football",
-      "knownSets": 28,
-      "processedSetsTotal": 28,
+      "knownSets": 29,
+      "processedSetsTotal": 29,
       "remainingSets": 0,
-      "rowsAccumulated": 32
+      "rowsAccumulated": 33
     },
     "panini-prizm-basketball-2024-25": {
       "setsFetchedThisRun": 0,
@@ -4418,9 +4416,9 @@
       "rowsAccumulated": 2
     },
     "topps-now-nfl-2026": {
-      "setsFetchedThisRun": 3,
-      "rowsAddedThisRun": 3,
-      "imagesAddedThisRun": 3,
+      "setsFetchedThisRun": 0,
+      "rowsAddedThisRun": 0,
+      "imagesAddedThisRun": 0,
       "candidateProducts": [
         {
           "year": "2026",
@@ -4558,9 +4556,9 @@
       "rowsAccumulated": 1
     },
     "topps-now-f1-2026": {
-      "setsFetchedThisRun": 1,
-      "rowsAddedThisRun": 1,
-      "imagesAddedThisRun": 1,
+      "setsFetchedThisRun": 0,
+      "rowsAddedThisRun": 0,
+      "imagesAddedThisRun": 0,
       "candidateProducts": [
         {
           "year": "2026",
@@ -4628,9 +4626,9 @@
       "rowsAccumulated": 14
     },
     "topps-now-soccer-2026": {
-      "setsFetchedThisRun": 20,
-      "rowsAddedThisRun": 26,
-      "imagesAddedThisRun": 26,
+      "setsFetchedThisRun": 0,
+      "rowsAddedThisRun": 0,
+      "imagesAddedThisRun": 0,
       "candidateProducts": [
         {
           "year": "2026",
@@ -4689,8 +4687,6 @@
           "productId": "ebay_122fd7c496"
         }
       ],
-      "purgedRowsAfterProductChange": 2,
-      "purgedImagesAfterProductChange": 2,
       "yearUsed": "2026",
       "productId": "ebay_87fe0a00b6",
       "productMatched": "Topps Now",
@@ -5267,9 +5263,9 @@
       "rowsAccumulated": 23
     },
     "topps-finest-ucc-2025-26": {
-      "setsFetchedThisRun": 1,
-      "rowsAddedThisRun": 1,
-      "imagesAddedThisRun": 1,
+      "setsFetchedThisRun": 0,
+      "rowsAddedThisRun": 0,
+      "imagesAddedThisRun": 0,
       "candidateProducts": [
         {
           "year": "2025",
@@ -6327,9 +6323,9 @@
       "error": "strict-product-not-found"
     }
   },
-  "finishedAt": "2026-12-13T02:04:03Z",
+  "finishedAt": "2026-12-14T01:58:33Z",
   "collectionsWritten": 73,
-  "rowsWritten": 2063,
-  "exactFrontsWritten": 2047,
-  "runtimeSeconds": 189.5
+  "rowsWritten": 2074,
+  "exactFrontsWritten": 2058,
+  "runtimeSeconds": 147.3
 }

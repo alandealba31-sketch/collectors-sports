@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T02:04:05.874Z",
+  "generatedAt": "2026-12-14T01:58:36.211Z",
   "source": "data/user-collection-priority.json",
   "collections": [
     {
@@ -467,22 +467,6 @@
       "status": "needs-images"
     },
     {
-      "collectionId": "panini-donruss-optic-football-2025",
-      "name": "Panini Donruss Optic Football",
-      "season": "2025",
-      "ownedRows": 0,
-      "catalogPresent": true,
-      "checklistRows": 1067,
-      "uniqueIdentities": 1067,
-      "baseIdentities": 200,
-      "numberedIdentities": 234,
-      "autographIdentities": 293,
-      "relicIdentities": 166,
-      "exactFrontIdentities": 11,
-      "exactFrontCoveragePct": 1.03,
-      "status": "needs-images"
-    },
-    {
       "collectionId": "panini-prizm-basketball-2024-25",
       "name": "Panini Prizm Basketball",
       "season": "2024-25",
@@ -512,6 +496,22 @@
       "relicIdentities": 40,
       "exactFrontIdentities": 6,
       "exactFrontCoveragePct": 1.21,
+      "status": "needs-images"
+    },
+    {
+      "collectionId": "panini-donruss-optic-football-2025",
+      "name": "Panini Donruss Optic Football",
+      "season": "2025",
+      "ownedRows": 0,
+      "catalogPresent": true,
+      "checklistRows": 1068,
+      "uniqueIdentities": 1068,
+      "baseIdentities": 200,
+      "numberedIdentities": 234,
+      "autographIdentities": 293,
+      "relicIdentities": 166,
+      "exactFrontIdentities": 13,
+      "exactFrontCoveragePct": 1.22,
       "status": "needs-images"
     },
     {
@@ -696,14 +696,14 @@
       "season": "2025",
       "ownedRows": 0,
       "catalogPresent": true,
-      "checklistRows": 2477,
-      "uniqueIdentities": 2477,
+      "checklistRows": 2478,
+      "uniqueIdentities": 2478,
       "baseIdentities": 405,
       "numberedIdentities": 0,
       "autographIdentities": 504,
       "relicIdentities": 180,
-      "exactFrontIdentities": 167,
-      "exactFrontCoveragePct": 6.74,
+      "exactFrontIdentities": 168,
+      "exactFrontCoveragePct": 6.78,
       "status": "needs-images"
     },
     {
@@ -1096,13 +1096,13 @@
       "season": "2026",
       "ownedRows": 0,
       "catalogPresent": true,
-      "checklistRows": 419,
-      "uniqueIdentities": 419,
+      "checklistRows": 426,
+      "uniqueIdentities": 426,
       "baseIdentities": 21,
       "numberedIdentities": 1,
-      "autographIdentities": 33,
+      "autographIdentities": 35,
       "relicIdentities": 0,
-      "exactFrontIdentities": 419,
+      "exactFrontIdentities": 426,
       "exactFrontCoveragePct": 100,
       "status": "covered"
     },
@@ -1112,13 +1112,13 @@
       "season": "2026",
       "ownedRows": 0,
       "catalogPresent": true,
-      "checklistRows": 42,
-      "uniqueIdentities": 42,
+      "checklistRows": 43,
+      "uniqueIdentities": 43,
       "baseIdentities": 0,
       "numberedIdentities": 0,
       "autographIdentities": 0,
       "relicIdentities": 0,
-      "exactFrontIdentities": 42,
+      "exactFrontIdentities": 43,
       "exactFrontCoveragePct": 100,
       "status": "covered"
     },
@@ -1176,13 +1176,13 @@
       "season": "2026",
       "ownedRows": 0,
       "catalogPresent": true,
-      "checklistRows": 32,
-      "uniqueIdentities": 32,
-      "baseIdentities": 1,
+      "checklistRows": 33,
+      "uniqueIdentities": 33,
+      "baseIdentities": 2,
       "numberedIdentities": 0,
       "autographIdentities": 2,
       "relicIdentities": 0,
-      "exactFrontIdentities": 32,
+      "exactFrontIdentities": 33,
       "exactFrontCoveragePct": 100,
       "status": "covered"
     },
@@ -1239,7 +1239,7 @@
     "ownedPriorityCollections": 77,
     "missingCollections": 11,
     "missingChecklists": 2,
-    "uniqueIdentities": 19558,
-    "exactFrontIdentities": 2191
+    "uniqueIdentities": 19569,
+    "exactFrontIdentities": 2203
   }
 }
