@@ -116,6 +116,7 @@
         "ebay_387b7425bb",
         "ebay_392e89261f",
         "ebay_39abb6bf7e",
+        "ebay_3a399c5298",
         "ebay_3a581c37fc",
         "ebay_3ab9e25f15",
         "ebay_3b0edb4bb7",
@@ -163,6 +164,7 @@
         "ebay_514ccd7f68",
         "ebay_516631ea9b",
         "ebay_51a69dbe65",
+        "ebay_5367418190",
         "ebay_53a49bcd40",
         "ebay_53c2718266",
         "ebay_53cdc183a8",
@@ -333,6 +335,7 @@
         "ebay_b20e3a63b3",
         "ebay_b2b99cfcfc",
         "ebay_b30d62ccb7",
+        "ebay_b33aacec36",
         "ebay_b380d69055",
         "ebay_b43f814b98",
         "ebay_b52a32f62d",
@@ -352,6 +355,7 @@
         "ebay_be47fa663e",
         "ebay_be5d1a0f61",
         "ebay_bec4572a35",
+        "ebay_bf7d86c896",
         "ebay_c120baf3ea",
         "ebay_c17f0ea55c",
         "ebay_c24aea4a38",
@@ -468,7 +472,7 @@
       "productId": "ebay_bf1cc1bab9",
       "productMatched": "Bowman Chrome",
       "yearUsed": "2026",
-      "knownSets": 452
+      "knownSets": 456
     },
     "topps-holiday-baseball-2025": {
       "processedSets": [
@@ -860,6 +864,7 @@
         "ebay_826a632836",
         "ebay_85acfa33bd",
         "ebay_8bd1d9227d",
+        "ebay_8e0606867b",
         "ebay_9430bc8c7b",
         "ebay_9443b0d8c0",
         "ebay_9b83b6afdb",
@@ -889,7 +894,7 @@
       "productMatched": "Finest Uefa Club Competitions",
       "productId": "ebay_16615300e8",
       "yearUsed": "2025",
-      "knownSets": 55
+      "knownSets": 56
     },
     "topps-premier-league-2025-26": {
       "processedSets": [
@@ -966,10 +971,13 @@
         "ebay_11c98fdd0a",
         "ebay_2877c5ad9b",
         "ebay_290db241a1",
+        "ebay_2d7a2e4180",
         "ebay_342db5844a",
+        "ebay_3625fb7b81",
         "ebay_3f4b0b5b2a",
         "ebay_41c8668e50",
         "ebay_5af19dc6e4",
+        "ebay_5b24c27d96",
         "ebay_5b74933225",
         "ebay_60e4bde30a",
         "ebay_645f5212e6",
@@ -993,7 +1001,7 @@
       "productId": "ebay_6319193c7f",
       "productMatched": "Pitch Kings",
       "yearUsed": "2025",
-      "knownSets": 29
+      "knownSets": 32
     },
     "panini-select-laliga-2024-25": {
       "processedSets": [
@@ -1100,12 +1108,13 @@
         "ebay_717248570d",
         "ebay_725045f2b3",
         "ebay_84ced7d954",
+        "ebay_a08a24f982",
         "ebay_c5a922b5bd"
       ],
       "productMatched": "FC Barcelona Collector Tin",
       "productId": "ebay_4dbae1de88",
       "yearUsed": "2025",
-      "knownSets": 4
+      "knownSets": 5
     },
     "topps-real-madrid-collector-tin-2025-26": {
       "processedSets": [
@@ -1403,6 +1412,7 @@
     "panini-select-road-to-world-cup-2025-26": {
       "processedSets": [
         "ebay_0a83205938",
+        "ebay_199f3c0c8c",
         "ebay_2065051164",
         "ebay_28dee924e1",
         "ebay_2a6e8cbbb2",
@@ -1410,9 +1420,11 @@
         "ebay_2d147823b3",
         "ebay_3931090e37",
         "ebay_3e23f4ed15",
+        "ebay_45aaf32619",
         "ebay_47b99a606c",
         "ebay_480c19a2ad",
         "ebay_4eb9ab5006",
+        "ebay_4f98fd9fbe",
         "ebay_529a3efc7a",
         "ebay_55fb61fcc2",
         "ebay_58eede370b",
@@ -1432,13 +1444,14 @@
         "ebay_e55f23561a",
         "ebay_e9919053c2",
         "ebay_ed0a60a400",
+        "ebay_ee8c85bd2a",
         "ebay_f8f7939432",
         "ebay_fe19d05ea9"
       ],
       "productId": "ebay_6c15412d98",
       "productMatched": "Select Road to World Cup",
       "yearUsed": "2025",
-      "knownSets": 32
+      "knownSets": 36
     },
     "topps-signature-class-basketball-2025-26": {
       "processedSets": [
@@ -1546,6 +1559,7 @@
         "ebay_bfb7362bbd",
         "ebay_c307c29690",
         "ebay_c637de51d9",
+        "ebay_cd2355bf8b",
         "ebay_dccb01c20c",
         "ebay_dd259a14de",
         "ebay_e40c6ac041",
@@ -1557,7 +1571,7 @@
       "productId": "ebay_af5c620bd5",
       "productMatched": "Holiday Baseball",
       "yearUsed": "2026",
-      "knownSets": 33
+      "knownSets": 34
     },
     "panini-real-madrid-tribute-2023-24": {
       "processedSets": []
@@ -1660,12 +1674,14 @@
         "ebay_06ee611bee",
         "ebay_07716c3f5f",
         "ebay_079d2b19c9",
+        "ebay_07eb1ba3b3",
         "ebay_0834367b5e",
         "ebay_09435b8cc3",
         "ebay_095b7fb9dc",
         "ebay_09ccd1ff86",
         "ebay_0a77509905",
         "ebay_0ac2ee2d88",
+        "ebay_0d737dc54c",
         "ebay_0e032d6a2c",
         "ebay_0e40c2f70d",
         "ebay_0e4ed7e94a",
@@ -1711,6 +1727,7 @@
         "ebay_2e1bd2e8d2",
         "ebay_2ead3abfe8",
         "ebay_2eec001814",
+        "ebay_2f766982f4",
         "ebay_3077a0d5a6",
         "ebay_30ecb1ea44",
         "ebay_3154563f32",
@@ -1781,6 +1798,7 @@
         "ebay_6392c87743",
         "ebay_63d71be35f",
         "ebay_64526829c7",
+        "ebay_64e00bc350",
         "ebay_66009ed10b",
         "ebay_661b667543",
         "ebay_66c664dc47",
@@ -1821,7 +1839,9 @@
         "ebay_7e53940a25",
         "ebay_7e5478ceda",
         "ebay_7f7245403b",
+        "ebay_7f938d2f11",
         "ebay_80ddbc46d4",
+        "ebay_811bbf5d36",
         "ebay_81362a36a0",
         "ebay_834f994177",
         "ebay_85a47b0f5f",
@@ -1950,6 +1970,7 @@
         "ebay_da281015fc",
         "ebay_db42a06c46",
         "ebay_db99fbc476",
+        "ebay_dd09426079",
         "ebay_de2da3a306",
         "ebay_df848475b0",
         "ebay_e068891be1",
@@ -1959,6 +1980,7 @@
         "ebay_e4122de41c",
         "ebay_e457d9535b",
         "ebay_e53c6e9945",
+        "ebay_e5ade422d8",
         "ebay_e5e55b7df9",
         "ebay_e83ccc24a2",
         "ebay_e8b57041f1",
@@ -1966,6 +1988,7 @@
         "ebay_e9605ab702",
         "ebay_e9735ea6c9",
         "ebay_eb0db50b51",
+        "ebay_ec11007531",
         "ebay_ecfe02551a",
         "ebay_ed022fe677",
         "ebay_edb6b6b2e3",
@@ -1998,7 +2021,7 @@
       "productId": "ebay_34a2a395f2",
       "productMatched": "Topps Chrome",
       "yearUsed": "2026",
-      "knownSets": 344
+      "knownSets": 353
     },
     "panini-obsidian-football-2025": {
       "processedSets": [

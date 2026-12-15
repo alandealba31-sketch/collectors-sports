@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T01:58:36.211Z",
+  "generatedAt": "2026-12-15T07:43:54.613Z",
   "source": "data/user-collection-priority.json",
   "collections": [
     {
@@ -723,22 +723,6 @@
       "status": "needs-images"
     },
     {
-      "collectionId": "panini-select-road-to-world-cup-2025-26",
-      "name": "Panini Select Road to FIFA World Cup",
-      "season": "2025-26",
-      "ownedRows": 1,
-      "catalogPresent": true,
-      "checklistRows": 496,
-      "uniqueIdentities": 495,
-      "baseIdentities": 0,
-      "numberedIdentities": 0,
-      "autographIdentities": 13,
-      "relicIdentities": 10,
-      "exactFrontIdentities": 50,
-      "exactFrontCoveragePct": 10.1,
-      "status": "needs-images"
-    },
-    {
       "collectionId": "topps-now-tennis-2026",
       "name": "Tennis Topps NOW",
       "season": "2026",
@@ -752,6 +736,22 @@
       "relicIdentities": 0,
       "exactFrontIdentities": 3,
       "exactFrontCoveragePct": 11.54,
+      "status": "needs-images"
+    },
+    {
+      "collectionId": "panini-select-road-to-world-cup-2025-26",
+      "name": "Panini Select Road to FIFA World Cup",
+      "season": "2025-26",
+      "ownedRows": 1,
+      "catalogPresent": true,
+      "checklistRows": 501,
+      "uniqueIdentities": 500,
+      "baseIdentities": 0,
+      "numberedIdentities": 0,
+      "autographIdentities": 13,
+      "relicIdentities": 10,
+      "exactFrontIdentities": 58,
+      "exactFrontCoveragePct": 11.6,
       "status": "needs-images"
     },
     {
@@ -776,14 +776,14 @@
       "season": "2025-26",
       "ownedRows": 3,
       "catalogPresent": true,
-      "checklistRows": 69,
-      "uniqueIdentities": 69,
+      "checklistRows": 70,
+      "uniqueIdentities": 70,
       "baseIdentities": 1,
       "numberedIdentities": 0,
       "autographIdentities": 17,
       "relicIdentities": 0,
-      "exactFrontIdentities": 13,
-      "exactFrontCoveragePct": 18.84,
+      "exactFrontIdentities": 14,
+      "exactFrontCoveragePct": 20,
       "status": "needs-images"
     },
     {
@@ -792,14 +792,14 @@
       "season": "2025-26",
       "ownedRows": 5,
       "catalogPresent": true,
-      "checklistRows": 251,
-      "uniqueIdentities": 243,
+      "checklistRows": 254,
+      "uniqueIdentities": 246,
       "baseIdentities": 100,
       "numberedIdentities": 1,
-      "autographIdentities": 6,
+      "autographIdentities": 7,
       "relicIdentities": 0,
-      "exactFrontIdentities": 52,
-      "exactFrontCoveragePct": 21.4,
+      "exactFrontIdentities": 57,
+      "exactFrontCoveragePct": 23.17,
       "status": "needs-images"
     },
     {
@@ -840,14 +840,14 @@
       "season": "2026",
       "ownedRows": 0,
       "catalogPresent": true,
-      "checklistRows": 1915,
-      "uniqueIdentities": 1915,
+      "checklistRows": 1920,
+      "uniqueIdentities": 1920,
       "baseIdentities": 709,
       "numberedIdentities": 3,
       "autographIdentities": 581,
       "relicIdentities": 38,
-      "exactFrontIdentities": 835,
-      "exactFrontCoveragePct": 43.6,
+      "exactFrontIdentities": 840,
+      "exactFrontCoveragePct": 43.75,
       "status": "needs-images"
     },
     {
@@ -1096,13 +1096,13 @@
       "season": "2026",
       "ownedRows": 0,
       "catalogPresent": true,
-      "checklistRows": 426,
-      "uniqueIdentities": 426,
+      "checklistRows": 435,
+      "uniqueIdentities": 435,
       "baseIdentities": 21,
       "numberedIdentities": 1,
-      "autographIdentities": 35,
+      "autographIdentities": 37,
       "relicIdentities": 0,
-      "exactFrontIdentities": 426,
+      "exactFrontIdentities": 435,
       "exactFrontCoveragePct": 100,
       "status": "covered"
     },
@@ -1112,13 +1112,13 @@
       "season": "2026",
       "ownedRows": 0,
       "catalogPresent": true,
-      "checklistRows": 43,
-      "uniqueIdentities": 43,
+      "checklistRows": 44,
+      "uniqueIdentities": 44,
       "baseIdentities": 0,
       "numberedIdentities": 0,
       "autographIdentities": 0,
       "relicIdentities": 0,
-      "exactFrontIdentities": 43,
+      "exactFrontIdentities": 44,
       "exactFrontCoveragePct": 100,
       "status": "covered"
     },
@@ -1239,7 +1239,7 @@
     "ownedPriorityCollections": 77,
     "missingCollections": 11,
     "missingChecklists": 2,
-    "uniqueIdentities": 19569,
-    "exactFrontIdentities": 2203
+    "uniqueIdentities": 19593,
+    "exactFrontIdentities": 2232
   }
 }

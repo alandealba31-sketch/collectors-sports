@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T01:58:35.859Z",
+  "generatedAt": "2026-12-15T07:43:54.397Z",
   "scriptFilesEvaluated": 54,
   "scriptFailures": [
     {
@@ -9,21 +9,21 @@
   ],
   "collectionsWithChecklist": 85,
   "collectionRecords": 96,
-  "searchableIdentities": 22913,
+  "searchableIdentities": 22938,
   "bySport": {
     "NFL": 6327,
-    "Soccer": 4993,
+    "Soccer": 5003,
     "NBA": 4589,
-    "MLB": 3894,
+    "MLB": 3909,
     "WWE": 1115,
     "UFC": 953,
     "Tennis": 795,
     "F1": 247
   },
-  "verifiedExactFrontRecords": 2076,
-  "approximateUniqueExactFrontIdentities": 2076,
-  "searchableIdentitiesWithExactFront": 2411,
-  "exactFrontCoveragePct": 10.52,
+  "verifiedExactFrontRecords": 2101,
+  "approximateUniqueExactFrontIdentities": 2101,
+  "searchableIdentitiesWithExactFront": 2441,
+  "exactFrontCoveragePct": 10.64,
   "topCollections": [
     {
       "id": "topps-chrome-football-2025",
@@ -37,8 +37,8 @@
       "id": "bowman-chrome-baseball-2026",
       "name": "Bowman Chrome 2026",
       "sport": "MLB",
-      "rows": 1915,
-      "identities": 1915,
+      "rows": 1920,
+      "identities": 1920,
       "coverage": "expanded-structured"
     },
     {
@@ -141,8 +141,8 @@
       "id": "panini-select-road-to-world-cup-2025-26",
       "name": "Select Road to World Cup 25/26",
       "sport": "Soccer",
-      "rows": 496,
-      "identities": 495,
+      "rows": 501,
+      "identities": 500,
       "coverage": "base-complete-expanded"
     },
     {
@@ -157,8 +157,8 @@
       "id": "topps-chrome-college-baseball-2026",
       "name": "Chrome College Baseball 2026",
       "sport": "MLB",
-      "rows": 426,
-      "identities": 426,
+      "rows": 435,
+      "identities": 435,
       "coverage": "expanded-structured"
     },
     {
@@ -197,8 +197,8 @@
       "id": "panini-pitch-kings-laliga-2025-26",
       "name": "Pitch Kings LaLiga 25/26",
       "sport": "Soccer",
-      "rows": 251,
-      "identities": 243,
+      "rows": 254,
+      "identities": 246,
       "coverage": "expanded-structured"
     },
     {
@@ -317,16 +317,16 @@
       "id": "topps-finest-ucc-2025-26",
       "name": "Finest UEFA 25/26",
       "sport": "Soccer",
-      "rows": 86,
-      "identities": 86,
+      "rows": 87,
+      "identities": 87,
       "coverage": "expanded-structured"
     },
     {
       "id": "topps-barcelona-collector-tin-2025-26",
       "name": "Barcelona Tin 25/26",
       "sport": "Soccer",
-      "rows": 69,
-      "identities": 69,
+      "rows": 70,
+      "identities": 70,
       "coverage": "expanded-structured"
     },
     {
