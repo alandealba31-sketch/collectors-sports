@@ -1,6 +1,6 @@
 {
   "runner": "sync_mycardfolio_v2.py",
-  "startedAt": "2026-12-16T04:46:03Z",
+  "startedAt": "2026-12-16T19:56:00Z",
   "endpoint": "https://mycardfolio.com/api/mcp",
   "setsPerProductPerRun": 150,
   "requestDelaySeconds": 1.05,
@@ -8,13 +8,17 @@
     "panini-real-madrid-2025-26": {
       "rows": 3,
       "images": 3
+    },
+    "topps-real-madrid-team-set-2025-26": {
+      "rows": 2,
+      "images": 2
     }
   },
   "products": {
     "topps-chrome-tennis-2026": {
-      "setsFetchedThisRun": 1,
-      "rowsAddedThisRun": 1,
-      "imagesAddedThisRun": 1,
+      "setsFetchedThisRun": 0,
+      "rowsAddedThisRun": 0,
+      "imagesAddedThisRun": 0,
       "candidateProducts": [
         {
           "year": "2026",
@@ -146,15 +150,15 @@
       "yearUsed": "2026",
       "productId": "ebay_3553355cdc",
       "productMatched": "Chrome MLS",
-      "knownSets": 32,
-      "processedSetsTotal": 32,
+      "knownSets": 33,
+      "processedSetsTotal": 33,
       "remainingSets": 0,
-      "rowsAccumulated": 33
+      "rowsAccumulated": 34
     },
     "topps-chrome-ucc-2025-26": {
-      "setsFetchedThisRun": 2,
-      "rowsAddedThisRun": 2,
-      "imagesAddedThisRun": 2,
+      "setsFetchedThisRun": 1,
+      "rowsAddedThisRun": 1,
+      "imagesAddedThisRun": 1,
       "candidateProducts": [
         {
           "year": "2025",
@@ -216,10 +220,10 @@
       "yearUsed": "2025",
       "productId": "ebay_18f196bc83",
       "productMatched": "Chrome UEFA Club Competitions",
-      "knownSets": 60,
-      "processedSetsTotal": 60,
+      "knownSets": 61,
+      "processedSetsTotal": 61,
       "remainingSets": 0,
-      "rowsAccumulated": 134
+      "rowsAccumulated": 135
     },
     "panini-prizm-monopoly-world-cup-2026": {
       "setsFetchedThisRun": 0,
@@ -362,9 +366,9 @@
       "rowsAccumulated": 9
     },
     "panini-pitch-kings-laliga-2025-26": {
-      "setsFetchedThisRun": 0,
-      "rowsAddedThisRun": 0,
-      "imagesAddedThisRun": 0,
+      "setsFetchedThisRun": 2,
+      "rowsAddedThisRun": 2,
+      "imagesAddedThisRun": 2,
       "candidateProducts": [
         {
           "year": "2025",
@@ -426,10 +430,10 @@
       "yearUsed": "2025",
       "productId": "ebay_6319193c7f",
       "productMatched": "Pitch Kings",
-      "knownSets": 32,
-      "processedSetsTotal": 32,
+      "knownSets": 34,
+      "processedSetsTotal": 34,
       "remainingSets": 0,
-      "rowsAccumulated": 39
+      "rowsAccumulated": 41
     },
     "panini-prizm-fifa-soccer-2025-26": {
       "setsFetchedThisRun": 0,
@@ -502,9 +506,9 @@
       "rowsAccumulated": 15
     },
     "panini-select-road-to-world-cup-2025-26": {
-      "setsFetchedThisRun": 1,
-      "rowsAddedThisRun": 1,
-      "imagesAddedThisRun": 1,
+      "setsFetchedThisRun": 0,
+      "rowsAddedThisRun": 0,
+      "imagesAddedThisRun": 0,
       "candidateProducts": [
         {
           "year": "2025",
@@ -563,8 +567,6 @@
           "productId": "ebay_2eff0a4a43"
         }
       ],
-      "purgedRowsAfterProductChange": 42,
-      "purgedImagesAfterProductChange": 42,
       "yearUsed": "2025",
       "productId": "ebay_28c0de255e",
       "productMatched": "Panini Select Road to Fifa World Cup",
@@ -574,9 +576,9 @@
       "rowsAccumulated": 1
     },
     "panini-select-la-liga-2024-25": {
-      "setsFetchedThisRun": 1,
-      "rowsAddedThisRun": 1,
-      "imagesAddedThisRun": 1,
+      "setsFetchedThisRun": 0,
+      "rowsAddedThisRun": 0,
+      "imagesAddedThisRun": 0,
       "candidateProducts": [
         {
           "year": "2024",
@@ -657,7 +659,7 @@
         },
         {
           "year": "2025",
-          "label": "Prizm FIFA Club World Cup",
+          "label": "Prizm Fifa Club World Cup",
           "score": 21,
           "strict": true,
           "productId": "ebay_8f3e298520"
@@ -848,9 +850,9 @@
       "error": "strict-product-not-found"
     },
     "topps-argentina-team-set-2026": {
-      "setsFetchedThisRun": 0,
-      "rowsAddedThisRun": 0,
-      "imagesAddedThisRun": 0,
+      "setsFetchedThisRun": 7,
+      "rowsAddedThisRun": 7,
+      "imagesAddedThisRun": 7,
       "candidateProducts": [
         {
           "year": "2026",
@@ -912,10 +914,10 @@
       "yearUsed": "2026",
       "productId": "ebay_a4a2a0f73f",
       "productMatched": "Argentina Team Set",
-      "knownSets": 4,
-      "processedSetsTotal": 4,
+      "knownSets": 11,
+      "processedSetsTotal": 11,
       "remainingSets": 0,
-      "rowsAccumulated": 4
+      "rowsAccumulated": 11
     },
     "topps-atletico-team-set-2025-26": {
       "setsFetchedThisRun": 0,
@@ -1110,9 +1112,9 @@
       "error": "strict-product-not-found"
     },
     "topps-real-madrid-team-set-2025-26": {
-      "setsFetchedThisRun": 1,
-      "rowsAddedThisRun": 2,
-      "imagesAddedThisRun": 2,
+      "setsFetchedThisRun": 8,
+      "rowsAddedThisRun": 9,
+      "imagesAddedThisRun": 9,
       "candidateProducts": [
         {
           "year": "2025",
@@ -1174,10 +1176,10 @@
       "yearUsed": "2025",
       "productId": "ebay_c04325059a",
       "productMatched": "Real Madrid Team Set",
-      "knownSets": 1,
-      "processedSetsTotal": 1,
+      "knownSets": 8,
+      "processedSetsTotal": 8,
       "remainingSets": 0,
-      "rowsAccumulated": 2
+      "rowsAccumulated": 9
     },
     "topps-arsenal-team-set-2025-26": {
       "setsFetchedThisRun": 0,
@@ -1390,9 +1392,9 @@
       "rowsAccumulated": 1
     },
     "topps-argentina-collector-tin-2026": {
-      "setsFetchedThisRun": 0,
-      "rowsAddedThisRun": 0,
-      "imagesAddedThisRun": 0,
+      "setsFetchedThisRun": 2,
+      "rowsAddedThisRun": 2,
+      "imagesAddedThisRun": 2,
       "candidateProducts": [
         {
           "year": "2026",
@@ -1454,10 +1456,10 @@
       "yearUsed": "2026",
       "productId": "ebay_c95346a682",
       "productMatched": "Collector Tin",
-      "knownSets": 5,
-      "processedSetsTotal": 5,
+      "knownSets": 7,
+      "processedSetsTotal": 7,
       "remainingSets": 0,
-      "rowsAccumulated": 6
+      "rowsAccumulated": 8
     },
     "topps-man-utd-collector-tin-2025-26": {
       "setsFetchedThisRun": 0,
@@ -1670,9 +1672,9 @@
       "rowsAccumulated": 13
     },
     "topps-juventus-collector-tin-2025-26": {
-      "setsFetchedThisRun": 4,
-      "rowsAddedThisRun": 7,
-      "imagesAddedThisRun": 7,
+      "setsFetchedThisRun": 0,
+      "rowsAddedThisRun": 0,
+      "imagesAddedThisRun": 0,
       "candidateProducts": [
         {
           "year": "2025",
@@ -3080,10 +3082,10 @@
       "yearUsed": "2026",
       "productId": "ebay_bf1cc1bab9",
       "productMatched": "Bowman Chrome",
-      "knownSets": 457,
-      "processedSetsTotal": 457,
+      "knownSets": 458,
+      "processedSetsTotal": 458,
       "remainingSets": 0,
-      "rowsAccumulated": 717
+      "rowsAccumulated": 718
     },
     "topps-finest-baseball-2026": {
       "setsFetchedThisRun": 0,
@@ -3226,9 +3228,9 @@
       "rowsAccumulated": 1
     },
     "topps-chrome-college-baseball-2026": {
-      "setsFetchedThisRun": 9,
-      "rowsAddedThisRun": 10,
-      "imagesAddedThisRun": 10,
+      "setsFetchedThisRun": 3,
+      "rowsAddedThisRun": 3,
+      "imagesAddedThisRun": 3,
       "candidateProducts": [
         {
           "year": "2026",
@@ -3290,10 +3292,10 @@
       "yearUsed": "2026",
       "productId": "ebay_34a2a395f2",
       "productMatched": "Topps Chrome",
-      "knownSets": 362,
-      "processedSetsTotal": 362,
+      "knownSets": 365,
+      "processedSetsTotal": 365,
       "remainingSets": 0,
-      "rowsAccumulated": 445
+      "rowsAccumulated": 448
     },
     "topps-holiday-baseball-2025": {
       "setsFetchedThisRun": 0,
@@ -3337,6 +3339,13 @@
         },
         {
           "year": "2025",
+          "label": "1990 Topps 35th Anniversary Relics",
+          "score": 1,
+          "strict": true,
+          "productId": "ebay_0c46d8609c"
+        },
+        {
+          "year": "2025",
           "label": "1990 Topps Baseball",
           "score": 1,
           "strict": true,
@@ -3348,13 +3357,6 @@
           "score": 1,
           "strict": true,
           "productId": "ebay_dd734e311a"
-        },
-        {
-          "year": "2025",
-          "label": "1990 Topps Baseball Autographs",
-          "score": 1,
-          "strict": true,
-          "productId": "ebay_75a50f58e7"
         }
       ],
       "yearUsed": "2025",
@@ -3436,9 +3438,9 @@
       "rowsAccumulated": 44
     },
     "topps-update-baseball-2026": {
-      "setsFetchedThisRun": 0,
-      "rowsAddedThisRun": 0,
-      "imagesAddedThisRun": 0,
+      "setsFetchedThisRun": 1,
+      "rowsAddedThisRun": 1,
+      "imagesAddedThisRun": 1,
       "candidateProducts": [
         {
           "year": "2026",
@@ -3500,10 +3502,10 @@
       "yearUsed": "2026",
       "productId": "ebay_bf954bb576",
       "productMatched": "Topps Update Series",
-      "knownSets": 9,
-      "processedSetsTotal": 9,
+      "knownSets": 10,
+      "processedSetsTotal": 10,
       "remainingSets": 0,
-      "rowsAccumulated": 10
+      "rowsAccumulated": 11
     },
     "topps-chrome-logofractor-baseball-2026": {
       "setsFetchedThisRun": 0,
@@ -3576,9 +3578,9 @@
       "rowsAccumulated": 1
     },
     "topps-chrome-football-2025": {
-      "setsFetchedThisRun": 3,
-      "rowsAddedThisRun": 3,
-      "imagesAddedThisRun": 3,
+      "setsFetchedThisRun": 0,
+      "rowsAddedThisRun": 0,
+      "imagesAddedThisRun": 0,
       "candidateProducts": [
         {
           "year": "2025",
@@ -3646,9 +3648,9 @@
       "rowsAccumulated": 109
     },
     "topps-signature-class-football-2025": {
-      "setsFetchedThisRun": 1,
-      "rowsAddedThisRun": 1,
-      "imagesAddedThisRun": 1,
+      "setsFetchedThisRun": 0,
+      "rowsAddedThisRun": 0,
+      "imagesAddedThisRun": 0,
       "candidateProducts": [
         {
           "year": "2025",
@@ -3996,9 +3998,9 @@
       "rowsAccumulated": 44
     },
     "topps-holiday-football-2026": {
-      "setsFetchedThisRun": 0,
-      "rowsAddedThisRun": 0,
-      "imagesAddedThisRun": 0,
+      "setsFetchedThisRun": 1,
+      "rowsAddedThisRun": 1,
+      "imagesAddedThisRun": 1,
       "candidateProducts": [
         {
           "year": "2026",
@@ -4060,10 +4062,10 @@
       "yearUsed": "2026",
       "productId": "ebay_12721e4c02",
       "productMatched": "Holiday Football",
-      "knownSets": 29,
-      "processedSetsTotal": 29,
+      "knownSets": 30,
+      "processedSetsTotal": 30,
       "remainingSets": 0,
-      "rowsAccumulated": 33
+      "rowsAccumulated": 34
     },
     "panini-prizm-basketball-2024-25": {
       "setsFetchedThisRun": 0,
@@ -4430,9 +4432,9 @@
       "rowsAccumulated": 2
     },
     "topps-now-nfl-2026": {
-      "setsFetchedThisRun": 1,
-      "rowsAddedThisRun": 2,
-      "imagesAddedThisRun": 2,
+      "setsFetchedThisRun": 0,
+      "rowsAddedThisRun": 0,
+      "imagesAddedThisRun": 0,
       "candidateProducts": [
         {
           "year": "2026",
@@ -4570,9 +4572,9 @@
       "rowsAccumulated": 1
     },
     "topps-now-f1-2026": {
-      "setsFetchedThisRun": 0,
-      "rowsAddedThisRun": 0,
-      "imagesAddedThisRun": 0,
+      "setsFetchedThisRun": 2,
+      "rowsAddedThisRun": 2,
+      "imagesAddedThisRun": 2,
       "candidateProducts": [
         {
           "year": "2026",
@@ -4634,15 +4636,15 @@
       "yearUsed": "2026",
       "productId": "ebay_bd7553ff4c",
       "productMatched": "Now Formula 1",
-      "knownSets": 13,
-      "processedSetsTotal": 13,
+      "knownSets": 15,
+      "processedSetsTotal": 15,
       "remainingSets": 0,
-      "rowsAccumulated": 14
+      "rowsAccumulated": 16
     },
     "topps-now-soccer-2026": {
-      "setsFetchedThisRun": 1,
-      "rowsAddedThisRun": 2,
-      "imagesAddedThisRun": 2,
+      "setsFetchedThisRun": 0,
+      "rowsAddedThisRun": 0,
+      "imagesAddedThisRun": 0,
       "candidateProducts": [
         {
           "year": "2026",
@@ -5277,9 +5279,9 @@
       "rowsAccumulated": 23
     },
     "topps-finest-ucc-2025-26": {
-      "setsFetchedThisRun": 0,
-      "rowsAddedThisRun": 0,
-      "imagesAddedThisRun": 0,
+      "setsFetchedThisRun": 1,
+      "rowsAddedThisRun": 1,
+      "imagesAddedThisRun": 1,
       "candidateProducts": [
         {
           "year": "2025",
@@ -5341,10 +5343,10 @@
       "yearUsed": "2025",
       "productId": "ebay_16615300e8",
       "productMatched": "Finest Uefa Club Competitions",
-      "knownSets": 56,
-      "processedSetsTotal": 56,
+      "knownSets": 57,
+      "processedSetsTotal": 57,
       "remainingSets": 0,
-      "rowsAccumulated": 87
+      "rowsAccumulated": 88
     },
     "topps-chrome-premier-league-2026": {
       "setsFetchedThisRun": 0,
@@ -5417,9 +5419,9 @@
       "rowsAccumulated": 1
     },
     "topps-manchester-city-collector-tin-2025-26": {
-      "setsFetchedThisRun": 1,
-      "rowsAddedThisRun": 1,
-      "imagesAddedThisRun": 1,
+      "setsFetchedThisRun": 0,
+      "rowsAddedThisRun": 0,
+      "imagesAddedThisRun": 0,
       "candidateProducts": [
         {
           "year": "2025",
@@ -6343,9 +6345,9 @@
       "error": "strict-product-not-found"
     }
   },
-  "finishedAt": "2026-12-16T04:49:11Z",
+  "finishedAt": "2026-12-16T19:59:13Z",
   "collectionsWritten": 76,
-  "rowsWritten": 2092,
-  "exactFrontsWritten": 2076,
-  "runtimeSeconds": 187.7
+  "rowsWritten": 2121,
+  "exactFrontsWritten": 2105,
+  "runtimeSeconds": 193.6
 }

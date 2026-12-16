@@ -278,6 +278,7 @@
         "ebay_8b3495a498",
         "ebay_8b8a34fac7",
         "ebay_8bbd9aa666",
+        "ebay_8dbfb6ce5a",
         "ebay_8e44e1cfb8",
         "ebay_8fd37afc5a",
         "ebay_9086194a36",
@@ -473,7 +474,7 @@
       "productId": "ebay_bf1cc1bab9",
       "productMatched": "Bowman Chrome",
       "yearUsed": "2026",
-      "knownSets": 457
+      "knownSets": 458
     },
     "topps-holiday-baseball-2025": {
       "processedSets": [
@@ -496,6 +497,7 @@
     "topps-update-baseball-2026": {
       "processedSets": [
         "ebay_0bec8b8b08",
+        "ebay_8c79829d5a",
         "ebay_8e34765e17",
         "ebay_8e36814dac",
         "ebay_952832edde",
@@ -508,7 +510,7 @@
       "productMatched": "Topps Update Series",
       "productId": "ebay_bf954bb576",
       "yearUsed": "2026",
-      "knownSets": 9
+      "knownSets": 10
     },
     "topps-chrome-logofractor-baseball-2026": {
       "processedSets": [
@@ -801,6 +803,7 @@
         "ebay_817ae4452c",
         "ebay_8da42c8d59",
         "ebay_9236cc1d4f",
+        "ebay_9b15882f43",
         "ebay_a107026ee4",
         "ebay_a16637dd33",
         "ebay_a3cca90af2",
@@ -827,7 +830,7 @@
       "productId": "ebay_18f196bc83",
       "productMatched": "Chrome UEFA Club Competitions",
       "yearUsed": "2025",
-      "knownSets": 60
+      "knownSets": 61
     },
     "topps-ucc-2025-26": {
       "processedSets": [
@@ -880,6 +883,7 @@
         "ebay_aa2e2e2c1d",
         "ebay_aa8de05455",
         "ebay_ab8dba567b",
+        "ebay_ae5efa2c04",
         "ebay_b1fb84a00f",
         "ebay_b5b250a122",
         "ebay_b7e6844bed",
@@ -902,7 +906,7 @@
       "productMatched": "Finest Uefa Club Competitions",
       "productId": "ebay_16615300e8",
       "yearUsed": "2025",
-      "knownSets": 56
+      "knownSets": 57
     },
     "topps-premier-league-2025-26": {
       "processedSets": [
@@ -941,6 +945,7 @@
         "ebay_29432c1099",
         "ebay_3ae67842e5",
         "ebay_4d4ea2b090",
+        "ebay_4fb1a32be2",
         "ebay_65c853cf83",
         "ebay_67d56482df",
         "ebay_6912e3eed7",
@@ -970,7 +975,7 @@
       "productMatched": "Chrome MLS",
       "productId": "ebay_3553355cdc",
       "yearUsed": "2026",
-      "knownSets": 32
+      "knownSets": 33
     },
     "panini-pitch-kings-laliga-2025-26": {
       "processedSets": [
@@ -999,10 +1004,12 @@
         "ebay_a215c1c790",
         "ebay_aa8218d1a9",
         "ebay_ac98fc097a",
+        "ebay_b3398356f4",
         "ebay_b6cb865386",
         "ebay_bbf8b68a82",
         "ebay_bcd84289e1",
         "ebay_c03b14d90b",
+        "ebay_d48f1f2eb5",
         "ebay_d68c6ca529",
         "ebay_fcaea25bb0",
         "ebay_fe33788ab8"
@@ -1010,7 +1017,7 @@
       "productId": "ebay_6319193c7f",
       "productMatched": "Pitch Kings",
       "yearUsed": "2025",
-      "knownSets": 32
+      "knownSets": 34
     },
     "panini-select-laliga-2024-25": {
       "processedSets": [
@@ -1083,12 +1090,19 @@
     },
     "topps-real-madrid-team-set-2025-26": {
       "processedSets": [
+        "ebay_035fcf44f7",
+        "ebay_3ec0d5b2e8",
+        "ebay_43b265234a",
+        "ebay_47057e71a9",
+        "ebay_4c04c6d271",
+        "ebay_54367f299d",
+        "ebay_78e176b3ee",
         "ebay_8aa681f31d"
       ],
       "productMatched": "Real Madrid Team Set",
       "productId": "ebay_c04325059a",
       "yearUsed": "2025",
-      "knownSets": 1
+      "knownSets": 8
     },
     "topps-atletico-team-set-2025-26": {
       "processedSets": []
@@ -1312,16 +1326,18 @@
         "ebay_6961516ae1",
         "ebay_6e0dd6a0ba",
         "ebay_710f295222",
+        "ebay_826cd09b0f",
         "ebay_b87522a1d2",
         "ebay_bb08cd6e32",
         "ebay_d5ada08765",
         "ebay_eaa82ed8db",
+        "ebay_f62cd000f9",
         "ebay_feb9452fe4"
       ],
       "productId": "ebay_bd7553ff4c",
       "productMatched": "Now Formula 1",
       "yearUsed": "2026",
-      "knownSets": 13
+      "knownSets": 15
     },
     "topps-now-wwe-2026": {
       "processedSets": [
@@ -1494,6 +1510,7 @@
     "topps-holiday-football-2026": {
       "processedSets": [
         "ebay_297398edef",
+        "ebay_2d0333f16a",
         "ebay_323ae7b9ec",
         "ebay_36bee8de68",
         "ebay_3fc651b1c8",
@@ -1526,7 +1543,7 @@
       "productId": "ebay_12721e4c02",
       "productMatched": "Holiday Football",
       "yearUsed": "2026",
-      "knownSets": 29
+      "knownSets": 30
     },
     "topps-holiday-baseball-2026": {
       "processedSets": [
@@ -1684,6 +1701,7 @@
         "ebay_0e4ed7e94a",
         "ebay_0f587a8b43",
         "ebay_11ebb202ca",
+        "ebay_12b2942ae1",
         "ebay_12bdfece6a",
         "ebay_14283a4150",
         "ebay_15b0603db1",
@@ -1939,6 +1957,7 @@
         "ebay_c7738c65ea",
         "ebay_c87ff523aa",
         "ebay_c89354ce53",
+        "ebay_c945b3fefb",
         "ebay_c96271b3de",
         "ebay_c9bdf27eeb",
         "ebay_c9e20a1c0a",
@@ -2015,6 +2034,7 @@
         "ebay_f73b9785e5",
         "ebay_f8ad0d8be7",
         "ebay_f8cca80c32",
+        "ebay_f9a4658615",
         "ebay_f9c5cd3fb3",
         "ebay_fba7d883ea",
         "ebay_fbf6ae7320",
@@ -2027,7 +2047,7 @@
       "productId": "ebay_34a2a395f2",
       "productMatched": "Topps Chrome",
       "yearUsed": "2026",
-      "knownSets": 362
+      "knownSets": 365
     },
     "panini-obsidian-football-2025": {
       "processedSets": [
@@ -2087,27 +2107,36 @@
     "topps-argentina-collector-tin-2026": {
       "processedSets": [
         "ebay_2ca35e3726",
+        "ebay_440864f60e",
         "ebay_6b19e0c2bb",
         "ebay_7ac075c606",
         "ebay_a32c3dae52",
-        "ebay_cb7c2e313a"
+        "ebay_cb7c2e313a",
+        "ebay_eb09751dab"
       ],
       "productMatched": "Collector Tin",
       "productId": "ebay_c95346a682",
       "yearUsed": "2026",
-      "knownSets": 5
+      "knownSets": 7
     },
     "topps-argentina-team-set-2026": {
       "processedSets": [
+        "ebay_0bbddb6889",
         "ebay_0d0f3f27b7",
+        "ebay_0f1a32695d",
         "ebay_2834b7948a",
+        "ebay_367447c3a1",
+        "ebay_76dfb0006b",
         "ebay_923c59be9a",
-        "ebay_cfb2fed0d7"
+        "ebay_b50d2680d5",
+        "ebay_cfb2fed0d7",
+        "ebay_de4e907d80",
+        "ebay_fa42a9be38"
       ],
       "productMatched": "Argentina Team Set",
       "productId": "ebay_a4a2a0f73f",
       "yearUsed": "2026",
-      "knownSets": 4
+      "knownSets": 11
     },
     "topps-stadium-club-chrome-baseball-2026": {
       "processedSets": [
