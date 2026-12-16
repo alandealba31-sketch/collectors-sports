@@ -71,6 +71,7 @@
         "ebay_1fd1477b44",
         "ebay_2056cb1b37",
         "ebay_20623ed305",
+        "ebay_20e0d9ab9d",
         "ebay_21519d0152",
         "ebay_21a68ebdfb",
         "ebay_21ad9b3131",
@@ -472,7 +473,7 @@
       "productId": "ebay_bf1cc1bab9",
       "productMatched": "Bowman Chrome",
       "yearUsed": "2026",
-      "knownSets": 456
+      "knownSets": 457
     },
     "topps-holiday-baseball-2025": {
       "processedSets": [
@@ -549,6 +550,7 @@
         "ebay_316fa8a1ab",
         "ebay_364f639e89",
         "ebay_3da8d81986",
+        "ebay_3db882ccfc",
         "ebay_41c94c848e",
         "ebay_47a2568a39",
         "ebay_4d99a99de8",
@@ -575,7 +577,9 @@
         "ebay_b664abd35b",
         "ebay_b7877ff505",
         "ebay_bb35845234",
+        "ebay_c7fc861357",
         "ebay_c9323f546a",
+        "ebay_ce4cab6bc8",
         "ebay_dc62893594",
         "ebay_e154cb786e",
         "ebay_e7462a20ca",
@@ -589,7 +593,7 @@
       "productId": "ebay_5160e77ba2",
       "productMatched": "Chrome Football",
       "yearUsed": "2025",
-      "knownSets": 54
+      "knownSets": 57
     },
     "topps-signature-class-football-2025": {
       "processedSets": [
@@ -597,12 +601,13 @@
         "ebay_1e47beada3",
         "ebay_4ad924a3a9",
         "ebay_58ab488b4a",
+        "ebay_75b78eb201",
         "ebay_855c1f5cce"
       ],
       "productId": "ebay_b2ae59b447",
       "productMatched": "Topps Signature Class",
       "yearUsed": "2025",
-      "knownSets": 5
+      "knownSets": 6
     },
     "topps-resurgence-football-2025": {
       "processedSets": [
@@ -730,12 +735,13 @@
     "topps-chrome-tennis-2026": {
       "processedSets": [
         "ebay_75430cf36d",
+        "ebay_bb9c8b0720",
         "ebay_e06ad24eea"
       ],
       "productMatched": "Topps Chrome Tennis",
       "productId": "ebay_74dbcbd9f3",
       "yearUsed": "2026",
-      "knownSets": 2
+      "knownSets": 3
     },
     "topps-chrome-f1-2026": {
       "processedSets": [
@@ -785,6 +791,7 @@
         "ebay_7003d3fed4",
         "ebay_7019b5dbc5",
         "ebay_719f5f2baa",
+        "ebay_74047f6472",
         "ebay_7430b20a81",
         "ebay_74934bead2",
         "ebay_76ea2b1684",
@@ -797,6 +804,7 @@
         "ebay_a107026ee4",
         "ebay_a16637dd33",
         "ebay_a3cca90af2",
+        "ebay_a52fcaa4e6",
         "ebay_a7d1c4378d",
         "ebay_a8fdc8eeb1",
         "ebay_b3f786976f",
@@ -819,7 +827,7 @@
       "productId": "ebay_18f196bc83",
       "productMatched": "Chrome UEFA Club Competitions",
       "yearUsed": "2025",
-      "knownSets": 58
+      "knownSets": 60
     },
     "topps-ucc-2025-26": {
       "processedSets": [
@@ -935,6 +943,7 @@
         "ebay_4d4ea2b090",
         "ebay_65c853cf83",
         "ebay_67d56482df",
+        "ebay_6912e3eed7",
         "ebay_6cd979c865",
         "ebay_8026aa61d5",
         "ebay_80546374b0",
@@ -961,7 +970,7 @@
       "productMatched": "Chrome MLS",
       "productId": "ebay_3553355cdc",
       "yearUsed": "2026",
-      "knownSets": 31
+      "knownSets": 32
     },
     "panini-pitch-kings-laliga-2025-26": {
       "processedSets": [
@@ -1073,8 +1082,13 @@
       "knownSets": 1
     },
     "topps-real-madrid-team-set-2025-26": {
-      "processedSets": [],
-      "productMatched": "Real Madrid Team Top of the World"
+      "processedSets": [
+        "ebay_8aa681f31d"
+      ],
+      "productMatched": "Real Madrid Team Set",
+      "productId": "ebay_c04325059a",
+      "yearUsed": "2025",
+      "knownSets": 1
     },
     "topps-atletico-team-set-2025-26": {
       "processedSets": []
@@ -1130,10 +1144,25 @@
       "processedSets": []
     },
     "topps-juventus-collector-tin-2025-26": {
-      "processedSets": []
+      "processedSets": [
+        "ebay_2bdd7a9f7d",
+        "ebay_40d705735a",
+        "ebay_544cadfd19",
+        "ebay_d94c5388e5"
+      ],
+      "productId": "ebay_3995b59eb8",
+      "productMatched": "Juventus",
+      "yearUsed": "2025",
+      "knownSets": 4
     },
     "topps-manchester-city-collector-tin-2025-26": {
-      "processedSets": []
+      "processedSets": [
+        "ebay_e14302cae6"
+      ],
+      "productId": "ebay_a0533bc75d",
+      "productMatched": "Manchester City",
+      "yearUsed": "2025",
+      "knownSets": 1
     },
     "topps-celtic-collector-tin-2025-26": {
       "processedSets": []
@@ -1217,6 +1246,7 @@
         "ebay_1acd89cd80",
         "ebay_1b65710315",
         "ebay_2b99e5499e",
+        "ebay_2f49400b1d",
         "ebay_3c8dfa37e6",
         "ebay_3f873ce335",
         "ebay_48a7f21b4e",
@@ -1236,7 +1266,7 @@
       "productId": "ebay_87fe0a00b6",
       "productMatched": "Topps Now",
       "yearUsed": "2026",
-      "knownSets": 20
+      "knownSets": 21
     },
     "topps-now-nba-2026-27": {
       "processedSets": [
@@ -1309,6 +1339,7 @@
         "ebay_1acd89cd80",
         "ebay_1b65710315",
         "ebay_2b99e5499e",
+        "ebay_2f49400b1d",
         "ebay_3c8dfa37e6",
         "ebay_3f873ce335",
         "ebay_48a7f21b4e",
@@ -1328,7 +1359,7 @@
       "productMatched": "Topps Now",
       "productId": "ebay_87fe0a00b6",
       "yearUsed": "2026",
-      "knownSets": 20
+      "knownSets": 21
     },
     "panini-international-england-2026": {
       "processedSets": []
@@ -1379,12 +1410,13 @@
         "ebay_01ec35e0bc",
         "ebay_181fa8a30d",
         "ebay_5aaa3d4044",
+        "ebay_a55e2bef9c",
         "ebay_ad8d58140c"
       ],
       "productId": "ebay_673c7987b0",
       "productMatched": "Select LaLiga",
       "yearUsed": "2024",
-      "knownSets": 4
+      "knownSets": 5
     },
     "topps-man-utd-collector-tin-2025-26": {
       "processedSets": [
@@ -1411,47 +1443,12 @@
     },
     "panini-select-road-to-world-cup-2025-26": {
       "processedSets": [
-        "ebay_0a83205938",
-        "ebay_199f3c0c8c",
-        "ebay_2065051164",
-        "ebay_28dee924e1",
-        "ebay_2a6e8cbbb2",
-        "ebay_2aceee16b8",
-        "ebay_2d147823b3",
-        "ebay_3931090e37",
-        "ebay_3e23f4ed15",
-        "ebay_45aaf32619",
-        "ebay_47b99a606c",
-        "ebay_480c19a2ad",
-        "ebay_4eb9ab5006",
-        "ebay_4f98fd9fbe",
-        "ebay_529a3efc7a",
-        "ebay_55fb61fcc2",
-        "ebay_58eede370b",
-        "ebay_6bc7c05d03",
-        "ebay_748bb50f9b",
-        "ebay_7e4f6d39d2",
-        "ebay_90791a84b7",
-        "ebay_92afbceeae",
-        "ebay_9cb216373b",
-        "ebay_a88a33f7bd",
-        "ebay_aa0d1bd8f4",
-        "ebay_aef254e263",
-        "ebay_b33e12be2c",
-        "ebay_b68939b953",
-        "ebay_c847b27b2b",
-        "ebay_d074bac1e1",
-        "ebay_e55f23561a",
-        "ebay_e9919053c2",
-        "ebay_ed0a60a400",
-        "ebay_ee8c85bd2a",
-        "ebay_f8f7939432",
-        "ebay_fe19d05ea9"
+        "ebay_fc2ec3aecf"
       ],
-      "productId": "ebay_6c15412d98",
-      "productMatched": "Select Road to World Cup",
+      "productMatched": "Panini Select Road to Fifa World Cup",
+      "productId": "ebay_28c0de255e",
       "yearUsed": "2025",
-      "knownSets": 36
+      "knownSets": 1
     },
     "topps-signature-class-basketball-2025-26": {
       "processedSets": [
@@ -1693,6 +1690,7 @@
         "ebay_17af2e8dd9",
         "ebay_1893956609",
         "ebay_194aa1dc40",
+        "ebay_1add08ac97",
         "ebay_1cbea7588e",
         "ebay_1ce862cbcd",
         "ebay_1d7d3e3ca0",
@@ -1723,6 +1721,7 @@
         "ebay_2bb3321e09",
         "ebay_2c497b25ec",
         "ebay_2d220cddaf",
+        "ebay_2d89b29093",
         "ebay_2dc0b869cc",
         "ebay_2e1bd2e8d2",
         "ebay_2ead3abfe8",
@@ -1749,6 +1748,7 @@
         "ebay_3ba94343a7",
         "ebay_3d593c2406",
         "ebay_3e6ca4b12c",
+        "ebay_3f615f89e6",
         "ebay_3f8d21b157",
         "ebay_3f8f97103d",
         "ebay_4093b16425",
@@ -1758,6 +1758,8 @@
         "ebay_45405363bf",
         "ebay_457f731339",
         "ebay_45e4285b7d",
+        "ebay_471d6fff8e",
+        "ebay_478f0d30ae",
         "ebay_47ab3037b8",
         "ebay_47efb26efa",
         "ebay_47fadfca6c",
@@ -1948,6 +1950,7 @@
         "ebay_cc5b853af2",
         "ebay_cd4ac9be53",
         "ebay_cd680f1051",
+        "ebay_ceabce0a7c",
         "ebay_cf1ee12f17",
         "ebay_cf36cd91b9",
         "ebay_d07b8c9375",
@@ -1959,6 +1962,7 @@
         "ebay_d33ab5d654",
         "ebay_d404e390f8",
         "ebay_d44b9cbe83",
+        "ebay_d4faf938fe",
         "ebay_d58929d2e4",
         "ebay_d6d7182ab5",
         "ebay_d756cf0478",
@@ -1979,6 +1983,7 @@
         "ebay_e2450bd4d8",
         "ebay_e4122de41c",
         "ebay_e457d9535b",
+        "ebay_e4d1c22059",
         "ebay_e53c6e9945",
         "ebay_e5ade422d8",
         "ebay_e5e55b7df9",
@@ -1997,6 +2002,7 @@
         "ebay_f0996aad22",
         "ebay_f0b0aee878",
         "ebay_f0bc8db43f",
+        "ebay_f11221c9d3",
         "ebay_f1334fb751",
         "ebay_f13e7cfe86",
         "ebay_f19adfe422",
@@ -2021,7 +2027,7 @@
       "productId": "ebay_34a2a395f2",
       "productMatched": "Topps Chrome",
       "yearUsed": "2026",
-      "knownSets": 353
+      "knownSets": 362
     },
     "panini-obsidian-football-2025": {
       "processedSets": [
