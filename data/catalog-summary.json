@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T19:59:17.666Z",
+  "generatedAt": "2026-12-17T16:39:30.783Z",
   "scriptFilesEvaluated": 54,
   "scriptFailures": [
     {
@@ -9,21 +9,21 @@
   ],
   "collectionsWithChecklist": 86,
   "collectionRecords": 97,
-  "searchableIdentities": 22960,
+  "searchableIdentities": 22981,
   "bySport": {
     "NFL": 6334,
-    "Soccer": 4999,
+    "Soccer": 5003,
     "NBA": 4589,
-    "MLB": 3925,
+    "MLB": 3942,
     "WWE": 1115,
     "UFC": 953,
     "Tennis": 796,
     "F1": 249
   },
-  "verifiedExactFrontRecords": 2123,
-  "approximateUniqueExactFrontIdentities": 2123,
-  "searchableIdentitiesWithExactFront": 2453,
-  "exactFrontCoveragePct": 10.68,
+  "verifiedExactFrontRecords": 2144,
+  "approximateUniqueExactFrontIdentities": 2144,
+  "searchableIdentitiesWithExactFront": 2476,
+  "exactFrontCoveragePct": 10.77,
   "topCollections": [
     {
       "id": "topps-chrome-football-2025",
@@ -37,8 +37,8 @@
       "id": "bowman-chrome-baseball-2026",
       "name": "Bowman Chrome 2026",
       "sport": "MLB",
-      "rows": 1922,
-      "identities": 1922,
+      "rows": 1925,
+      "identities": 1925,
       "coverage": "expanded-structured"
     },
     {
@@ -157,8 +157,8 @@
       "id": "topps-chrome-college-baseball-2026",
       "name": "Chrome College Baseball 2026",
       "sport": "MLB",
-      "rows": 448,
-      "identities": 448,
+      "rows": 460,
+      "identities": 460,
       "coverage": "expanded-structured"
     },
     {
@@ -181,8 +181,8 @@
       "id": "topps-chrome-ucc-2025-26",
       "name": "Chrome UEFA 25/26",
       "sport": "Soccer",
-      "rows": 335,
-      "identities": 327,
+      "rows": 336,
+      "identities": 328,
       "coverage": "expanded-structured"
     },
     {
@@ -205,8 +205,8 @@
       "id": "topps-chrome-mls-2026",
       "name": "Chrome MLS 2026",
       "sport": "Soccer",
-      "rows": 234,
-      "identities": 234,
+      "rows": 237,
+      "identities": 237,
       "coverage": "expanded-structured"
     },
     {

@@ -1,6 +1,6 @@
 {
   "runner": "sync_mycardfolio_v2.py",
-  "startedAt": "2026-12-16T19:56:00Z",
+  "startedAt": "2026-12-17T16:36:31Z",
   "endpoint": "https://mycardfolio.com/api/mcp",
   "setsPerProductPerRun": 150,
   "requestDelaySeconds": 1.05,
@@ -10,8 +10,8 @@
       "images": 3
     },
     "topps-real-madrid-team-set-2025-26": {
-      "rows": 2,
-      "images": 2
+      "rows": 9,
+      "images": 9
     }
   },
   "products": {
@@ -86,9 +86,9 @@
       "rowsAccumulated": 3
     },
     "topps-chrome-mls-2026": {
-      "setsFetchedThisRun": 1,
-      "rowsAddedThisRun": 1,
-      "imagesAddedThisRun": 1,
+      "setsFetchedThisRun": 3,
+      "rowsAddedThisRun": 3,
+      "imagesAddedThisRun": 3,
       "candidateProducts": [
         {
           "year": "2026",
@@ -150,10 +150,10 @@
       "yearUsed": "2026",
       "productId": "ebay_3553355cdc",
       "productMatched": "Chrome MLS",
-      "knownSets": 33,
-      "processedSetsTotal": 33,
+      "knownSets": 36,
+      "processedSetsTotal": 36,
       "remainingSets": 0,
-      "rowsAccumulated": 34
+      "rowsAccumulated": 37
     },
     "topps-chrome-ucc-2025-26": {
       "setsFetchedThisRun": 1,
@@ -220,10 +220,10 @@
       "yearUsed": "2025",
       "productId": "ebay_18f196bc83",
       "productMatched": "Chrome UEFA Club Competitions",
-      "knownSets": 61,
-      "processedSetsTotal": 61,
+      "knownSets": 62,
+      "processedSetsTotal": 62,
       "remainingSets": 0,
-      "rowsAccumulated": 135
+      "rowsAccumulated": 136
     },
     "panini-prizm-monopoly-world-cup-2026": {
       "setsFetchedThisRun": 0,
@@ -366,9 +366,9 @@
       "rowsAccumulated": 9
     },
     "panini-pitch-kings-laliga-2025-26": {
-      "setsFetchedThisRun": 2,
-      "rowsAddedThisRun": 2,
-      "imagesAddedThisRun": 2,
+      "setsFetchedThisRun": 0,
+      "rowsAddedThisRun": 0,
+      "imagesAddedThisRun": 0,
       "candidateProducts": [
         {
           "year": "2025",
@@ -850,9 +850,9 @@
       "error": "strict-product-not-found"
     },
     "topps-argentina-team-set-2026": {
-      "setsFetchedThisRun": 7,
-      "rowsAddedThisRun": 7,
-      "imagesAddedThisRun": 7,
+      "setsFetchedThisRun": 0,
+      "rowsAddedThisRun": 0,
+      "imagesAddedThisRun": 0,
       "candidateProducts": [
         {
           "year": "2026",
@@ -1392,9 +1392,9 @@
       "rowsAccumulated": 1
     },
     "topps-argentina-collector-tin-2026": {
-      "setsFetchedThisRun": 2,
-      "rowsAddedThisRun": 2,
-      "imagesAddedThisRun": 2,
+      "setsFetchedThisRun": 0,
+      "rowsAddedThisRun": 0,
+      "imagesAddedThisRun": 0,
       "candidateProducts": [
         {
           "year": "2026",
@@ -2482,6 +2482,13 @@
       "candidateProducts": [
         {
           "year": "2026",
+          "label": "FIFA World Cup France",
+          "score": -1,
+          "strict": true,
+          "productId": "ebay_15e171dca3"
+        },
+        {
+          "year": "2026",
           "label": "FW France",
           "score": -1,
           "strict": true,
@@ -2528,13 +2535,6 @@
           "score": -1,
           "strict": true,
           "productId": "ing_8e366caa25"
-        },
-        {
-          "year": "2026",
-          "label": "Panini Monopoly Prizm FIFA World Cup 26",
-          "score": -1,
-          "strict": true,
-          "productId": "ing_a5d8ba4555"
         }
       ],
       "error": "strict-product-not-found"
@@ -2715,6 +2715,13 @@
         },
         {
           "year": "2025",
+          "label": "2025-26 Topps Merlin",
+          "score": 0,
+          "strict": false,
+          "productId": "ebay_681f89247c"
+        },
+        {
+          "year": "2025",
           "label": "2025-26 Topps Soccer",
           "score": 0,
           "strict": false,
@@ -2726,13 +2733,6 @@
           "score": 0,
           "strict": false,
           "productId": "ebay_3f3a66ce50"
-        },
-        {
-          "year": "2025",
-          "label": "Adrenalyn XL LaLiga 2025-26",
-          "score": 0,
-          "strict": false,
-          "productId": "ebay_022491da4b"
         }
       ],
       "error": "strict-product-not-found"
@@ -3018,9 +3018,9 @@
       "rowsAccumulated": 1
     },
     "bowman-chrome-baseball-2026": {
-      "setsFetchedThisRun": 1,
-      "rowsAddedThisRun": 1,
-      "imagesAddedThisRun": 1,
+      "setsFetchedThisRun": 3,
+      "rowsAddedThisRun": 3,
+      "imagesAddedThisRun": 3,
       "candidateProducts": [
         {
           "year": "2026",
@@ -3082,10 +3082,10 @@
       "yearUsed": "2026",
       "productId": "ebay_bf1cc1bab9",
       "productMatched": "Bowman Chrome",
-      "knownSets": 458,
-      "processedSetsTotal": 458,
+      "knownSets": 461,
+      "processedSetsTotal": 461,
       "remainingSets": 0,
-      "rowsAccumulated": 718
+      "rowsAccumulated": 721
     },
     "topps-finest-baseball-2026": {
       "setsFetchedThisRun": 0,
@@ -3228,9 +3228,9 @@
       "rowsAccumulated": 1
     },
     "topps-chrome-college-baseball-2026": {
-      "setsFetchedThisRun": 3,
-      "rowsAddedThisRun": 3,
-      "imagesAddedThisRun": 3,
+      "setsFetchedThisRun": 11,
+      "rowsAddedThisRun": 12,
+      "imagesAddedThisRun": 12,
       "candidateProducts": [
         {
           "year": "2026",
@@ -3292,10 +3292,10 @@
       "yearUsed": "2026",
       "productId": "ebay_34a2a395f2",
       "productMatched": "Topps Chrome",
-      "knownSets": 365,
-      "processedSetsTotal": 365,
+      "knownSets": 376,
+      "processedSetsTotal": 376,
       "remainingSets": 0,
-      "rowsAccumulated": 448
+      "rowsAccumulated": 460
     },
     "topps-holiday-baseball-2025": {
       "setsFetchedThisRun": 0,
@@ -3502,10 +3502,10 @@
       "yearUsed": "2026",
       "productId": "ebay_bf954bb576",
       "productMatched": "Topps Update Series",
-      "knownSets": 10,
-      "processedSetsTotal": 10,
+      "knownSets": 11,
+      "processedSetsTotal": 11,
       "remainingSets": 0,
-      "rowsAccumulated": 11
+      "rowsAccumulated": 12
     },
     "topps-chrome-logofractor-baseball-2026": {
       "setsFetchedThisRun": 0,
@@ -3998,9 +3998,9 @@
       "rowsAccumulated": 44
     },
     "topps-holiday-football-2026": {
-      "setsFetchedThisRun": 1,
-      "rowsAddedThisRun": 1,
-      "imagesAddedThisRun": 1,
+      "setsFetchedThisRun": 0,
+      "rowsAddedThisRun": 0,
+      "imagesAddedThisRun": 0,
       "candidateProducts": [
         {
           "year": "2026",
@@ -4572,9 +4572,9 @@
       "rowsAccumulated": 1
     },
     "topps-now-f1-2026": {
-      "setsFetchedThisRun": 2,
-      "rowsAddedThisRun": 2,
-      "imagesAddedThisRun": 2,
+      "setsFetchedThisRun": 0,
+      "rowsAddedThisRun": 0,
+      "imagesAddedThisRun": 0,
       "candidateProducts": [
         {
           "year": "2026",
@@ -4712,9 +4712,9 @@
       "rowsAccumulated": 28
     },
     "topps-archives-snapshots-baseball-2021": {
-      "setsFetchedThisRun": 0,
-      "rowsAddedThisRun": 0,
-      "imagesAddedThisRun": 0,
+      "setsFetchedThisRun": 1,
+      "rowsAddedThisRun": 1,
+      "imagesAddedThisRun": 1,
       "candidateProducts": [
         {
           "year": "2021",
@@ -4776,10 +4776,10 @@
       "yearUsed": "2021",
       "productId": "ebay_81aa8d721c",
       "productMatched": "Archives Snapshots",
-      "knownSets": 3,
-      "processedSetsTotal": 3,
+      "knownSets": 4,
+      "processedSetsTotal": 4,
       "remainingSets": 0,
-      "rowsAccumulated": 3
+      "rowsAccumulated": 4
     },
     "topps-now-wbc-2026": {
       "setsFetchedThisRun": 0,
@@ -5279,9 +5279,9 @@
       "rowsAccumulated": 23
     },
     "topps-finest-ucc-2025-26": {
-      "setsFetchedThisRun": 1,
-      "rowsAddedThisRun": 1,
-      "imagesAddedThisRun": 1,
+      "setsFetchedThisRun": 0,
+      "rowsAddedThisRun": 0,
+      "imagesAddedThisRun": 0,
       "candidateProducts": [
         {
           "year": "2025",
@@ -6244,6 +6244,13 @@
         },
         {
           "year": "2026",
+          "label": "Champions League",
+          "score": 4,
+          "strict": false,
+          "productId": "ebay_5f1439956f"
+        },
+        {
+          "year": "2026",
           "label": "Now",
           "score": 3,
           "strict": false,
@@ -6269,13 +6276,6 @@
           "score": 3,
           "strict": false,
           "productId": "ing_666294998d"
-        },
-        {
-          "year": "2026",
-          "label": "UCL",
-          "score": 3,
-          "strict": false,
-          "productId": "ebay_cbb98ed916"
         }
       ],
       "error": "strict-product-not-found"
@@ -6345,9 +6345,9 @@
       "error": "strict-product-not-found"
     }
   },
-  "finishedAt": "2026-12-16T19:59:13Z",
+  "finishedAt": "2026-12-17T16:39:28Z",
   "collectionsWritten": 76,
-  "rowsWritten": 2121,
-  "exactFrontsWritten": 2105,
-  "runtimeSeconds": 193.6
+  "rowsWritten": 2142,
+  "exactFrontsWritten": 2126,
+  "runtimeSeconds": 177.5
 }
