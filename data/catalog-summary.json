@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T16:39:30.783Z",
+  "generatedAt": "2026-12-18T16:18:28.739Z",
   "scriptFilesEvaluated": 54,
   "scriptFailures": [
     {
@@ -9,21 +9,21 @@
   ],
   "collectionsWithChecklist": 86,
   "collectionRecords": 97,
-  "searchableIdentities": 22981,
+  "searchableIdentities": 22987,
   "bySport": {
-    "NFL": 6334,
-    "Soccer": 5003,
+    "NFL": 6335,
+    "Soccer": 5007,
     "NBA": 4589,
-    "MLB": 3942,
+    "MLB": 3943,
     "WWE": 1115,
     "UFC": 953,
     "Tennis": 796,
     "F1": 249
   },
-  "verifiedExactFrontRecords": 2144,
-  "approximateUniqueExactFrontIdentities": 2144,
-  "searchableIdentitiesWithExactFront": 2476,
-  "exactFrontCoveragePct": 10.77,
+  "verifiedExactFrontRecords": 2150,
+  "approximateUniqueExactFrontIdentities": 2150,
+  "searchableIdentitiesWithExactFront": 2482,
+  "exactFrontCoveragePct": 10.8,
   "topCollections": [
     {
       "id": "topps-chrome-football-2025",
@@ -146,20 +146,20 @@
       "coverage": "expanded-structured"
     },
     {
+      "id": "topps-chrome-college-baseball-2026",
+      "name": "Chrome College Baseball 2026",
+      "sport": "MLB",
+      "rows": 461,
+      "identities": 461,
+      "coverage": "expanded-structured"
+    },
+    {
       "id": "panini-select-road-to-world-cup-2025-26",
       "name": "Select Road to World Cup 25/26",
       "sport": "Soccer",
       "rows": 461,
       "identities": 461,
       "coverage": "base-complete-expanded"
-    },
-    {
-      "id": "topps-chrome-college-baseball-2026",
-      "name": "Chrome College Baseball 2026",
-      "sport": "MLB",
-      "rows": 460,
-      "identities": 460,
-      "coverage": "expanded-structured"
     },
     {
       "id": "topps-flagship-football-2026",
@@ -181,8 +181,8 @@
       "id": "topps-chrome-ucc-2025-26",
       "name": "Chrome UEFA 25/26",
       "sport": "Soccer",
-      "rows": 336,
-      "identities": 328,
+      "rows": 337,
+      "identities": 329,
       "coverage": "expanded-structured"
     },
     {
@@ -197,8 +197,8 @@
       "id": "panini-pitch-kings-laliga-2025-26",
       "name": "Pitch Kings LaLiga 25/26",
       "sport": "Soccer",
-      "rows": 256,
-      "identities": 248,
+      "rows": 258,
+      "identities": 250,
       "coverage": "expanded-structured"
     },
     {
@@ -405,8 +405,8 @@
       "id": "topps-now-nfl-2026",
       "name": "NFL Topps NOW 2026",
       "sport": "NFL",
-      "rows": 51,
-      "identities": 51,
+      "rows": 52,
+      "identities": 52,
       "coverage": "expanded-structured"
     },
     {

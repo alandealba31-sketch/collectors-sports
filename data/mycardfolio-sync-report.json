@@ -1,6 +1,6 @@
 {
   "runner": "sync_mycardfolio_v2.py",
-  "startedAt": "2026-12-17T16:36:31Z",
+  "startedAt": "2026-12-18T16:15:32Z",
   "endpoint": "https://mycardfolio.com/api/mcp",
   "setsPerProductPerRun": 150,
   "requestDelaySeconds": 1.05,
@@ -86,9 +86,9 @@
       "rowsAccumulated": 3
     },
     "topps-chrome-mls-2026": {
-      "setsFetchedThisRun": 3,
-      "rowsAddedThisRun": 3,
-      "imagesAddedThisRun": 3,
+      "setsFetchedThisRun": 0,
+      "rowsAddedThisRun": 0,
+      "imagesAddedThisRun": 0,
       "candidateProducts": [
         {
           "year": "2026",
@@ -220,10 +220,10 @@
       "yearUsed": "2025",
       "productId": "ebay_18f196bc83",
       "productMatched": "Chrome UEFA Club Competitions",
-      "knownSets": 62,
-      "processedSetsTotal": 62,
+      "knownSets": 63,
+      "processedSetsTotal": 63,
       "remainingSets": 0,
-      "rowsAccumulated": 136
+      "rowsAccumulated": 137
     },
     "panini-prizm-monopoly-world-cup-2026": {
       "setsFetchedThisRun": 0,
@@ -366,9 +366,9 @@
       "rowsAccumulated": 9
     },
     "panini-pitch-kings-laliga-2025-26": {
-      "setsFetchedThisRun": 0,
-      "rowsAddedThisRun": 0,
-      "imagesAddedThisRun": 0,
+      "setsFetchedThisRun": 1,
+      "rowsAddedThisRun": 2,
+      "imagesAddedThisRun": 2,
       "candidateProducts": [
         {
           "year": "2025",
@@ -430,10 +430,10 @@
       "yearUsed": "2025",
       "productId": "ebay_6319193c7f",
       "productMatched": "Pitch Kings",
-      "knownSets": 34,
-      "processedSetsTotal": 34,
+      "knownSets": 35,
+      "processedSetsTotal": 35,
       "remainingSets": 0,
-      "rowsAccumulated": 41
+      "rowsAccumulated": 43
     },
     "panini-prizm-fifa-soccer-2025-26": {
       "setsFetchedThisRun": 0,
@@ -3018,9 +3018,9 @@
       "rowsAccumulated": 1
     },
     "bowman-chrome-baseball-2026": {
-      "setsFetchedThisRun": 3,
-      "rowsAddedThisRun": 3,
-      "imagesAddedThisRun": 3,
+      "setsFetchedThisRun": 0,
+      "rowsAddedThisRun": 0,
+      "imagesAddedThisRun": 0,
       "candidateProducts": [
         {
           "year": "2026",
@@ -3228,9 +3228,9 @@
       "rowsAccumulated": 1
     },
     "topps-chrome-college-baseball-2026": {
-      "setsFetchedThisRun": 11,
-      "rowsAddedThisRun": 12,
-      "imagesAddedThisRun": 12,
+      "setsFetchedThisRun": 1,
+      "rowsAddedThisRun": 1,
+      "imagesAddedThisRun": 1,
       "candidateProducts": [
         {
           "year": "2026",
@@ -3292,10 +3292,10 @@
       "yearUsed": "2026",
       "productId": "ebay_34a2a395f2",
       "productMatched": "Topps Chrome",
-      "knownSets": 376,
-      "processedSetsTotal": 376,
+      "knownSets": 377,
+      "processedSetsTotal": 377,
       "remainingSets": 0,
-      "rowsAccumulated": 460
+      "rowsAccumulated": 461
     },
     "topps-holiday-baseball-2025": {
       "setsFetchedThisRun": 0,
@@ -3438,9 +3438,9 @@
       "rowsAccumulated": 44
     },
     "topps-update-baseball-2026": {
-      "setsFetchedThisRun": 1,
-      "rowsAddedThisRun": 1,
-      "imagesAddedThisRun": 1,
+      "setsFetchedThisRun": 0,
+      "rowsAddedThisRun": 0,
+      "imagesAddedThisRun": 0,
       "candidateProducts": [
         {
           "year": "2026",
@@ -4432,9 +4432,9 @@
       "rowsAccumulated": 2
     },
     "topps-now-nfl-2026": {
-      "setsFetchedThisRun": 0,
-      "rowsAddedThisRun": 0,
-      "imagesAddedThisRun": 0,
+      "setsFetchedThisRun": 1,
+      "rowsAddedThisRun": 1,
+      "imagesAddedThisRun": 1,
       "candidateProducts": [
         {
           "year": "2026",
@@ -4496,10 +4496,10 @@
       "yearUsed": "2026",
       "productId": "ebay_87fe0a00b6",
       "productMatched": "Topps Now",
-      "knownSets": 21,
-      "processedSetsTotal": 21,
+      "knownSets": 22,
+      "processedSetsTotal": 22,
       "remainingSets": 0,
-      "rowsAccumulated": 25
+      "rowsAccumulated": 26
     },
     "topps-now-tennis-2026": {
       "setsFetchedThisRun": 0,
@@ -4642,9 +4642,9 @@
       "rowsAccumulated": 16
     },
     "topps-now-soccer-2026": {
-      "setsFetchedThisRun": 0,
-      "rowsAddedThisRun": 0,
-      "imagesAddedThisRun": 0,
+      "setsFetchedThisRun": 1,
+      "rowsAddedThisRun": 1,
+      "imagesAddedThisRun": 1,
       "candidateProducts": [
         {
           "year": "2026",
@@ -4706,15 +4706,15 @@
       "yearUsed": "2026",
       "productId": "ebay_87fe0a00b6",
       "productMatched": "Topps Now",
-      "knownSets": 21,
-      "processedSetsTotal": 21,
+      "knownSets": 22,
+      "processedSetsTotal": 22,
       "remainingSets": 0,
-      "rowsAccumulated": 28
+      "rowsAccumulated": 29
     },
     "topps-archives-snapshots-baseball-2021": {
-      "setsFetchedThisRun": 1,
-      "rowsAddedThisRun": 1,
-      "imagesAddedThisRun": 1,
+      "setsFetchedThisRun": 0,
+      "rowsAddedThisRun": 0,
+      "imagesAddedThisRun": 0,
       "candidateProducts": [
         {
           "year": "2021",
@@ -6345,9 +6345,9 @@
       "error": "strict-product-not-found"
     }
   },
-  "finishedAt": "2026-12-17T16:39:28Z",
+  "finishedAt": "2026-12-18T16:18:26Z",
   "collectionsWritten": 76,
-  "rowsWritten": 2142,
-  "exactFrontsWritten": 2126,
-  "runtimeSeconds": 177.5
+  "rowsWritten": 2148,
+  "exactFrontsWritten": 2132,
+  "runtimeSeconds": 174.5
 }

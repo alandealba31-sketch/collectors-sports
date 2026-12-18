@@ -793,6 +793,7 @@
         "ebay_4fa0a0c604",
         "ebay_502c67a6ec",
         "ebay_548a2f0063",
+        "ebay_57d784afed",
         "ebay_621fa490d3",
         "ebay_6e774093c3",
         "ebay_7003d3fed4",
@@ -836,7 +837,7 @@
       "productId": "ebay_18f196bc83",
       "productMatched": "Chrome UEFA Club Competitions",
       "yearUsed": "2025",
-      "knownSets": 62
+      "knownSets": 63
     },
     "topps-ucc-2025-26": {
       "processedSets": [
@@ -996,6 +997,7 @@
         "ebay_290db241a1",
         "ebay_2d7a2e4180",
         "ebay_342db5844a",
+        "ebay_35d4ec340d",
         "ebay_3625fb7b81",
         "ebay_3f4b0b5b2a",
         "ebay_41c8668e50",
@@ -1026,7 +1028,7 @@
       "productId": "ebay_6319193c7f",
       "productMatched": "Pitch Kings",
       "yearUsed": "2025",
-      "knownSets": 34
+      "knownSets": 35
     },
     "panini-select-laliga-2024-25": {
       "processedSets": [
@@ -1283,13 +1285,14 @@
         "ebay_b588d8dd24",
         "ebay_b7ff542dc0",
         "ebay_cfa16ece37",
+        "ebay_d10820ecbc",
         "ebay_f4c4ec07bc",
         "ebay_fc76e85f2b"
       ],
       "productId": "ebay_87fe0a00b6",
       "productMatched": "Topps Now",
       "yearUsed": "2026",
-      "knownSets": 21
+      "knownSets": 22
     },
     "topps-now-nba-2026-27": {
       "processedSets": [
@@ -1378,13 +1381,14 @@
         "ebay_b588d8dd24",
         "ebay_b7ff542dc0",
         "ebay_cfa16ece37",
+        "ebay_d10820ecbc",
         "ebay_f4c4ec07bc",
         "ebay_fc76e85f2b"
       ],
       "productMatched": "Topps Now",
       "productId": "ebay_87fe0a00b6",
       "yearUsed": "2026",
-      "knownSets": 21
+      "knownSets": 22
     },
     "panini-international-england-2026": {
       "processedSets": []
@@ -1961,6 +1965,7 @@
         "ebay_c12eda65e5",
         "ebay_c1afa8fbf4",
         "ebay_c1d1e70cbe",
+        "ebay_c29b5b7576",
         "ebay_c2fb2c6b3f",
         "ebay_c3f26f704b",
         "ebay_c4390a8491",
@@ -2067,7 +2072,7 @@
       "productId": "ebay_34a2a395f2",
       "productMatched": "Topps Chrome",
       "yearUsed": "2026",
-      "knownSets": 376
+      "knownSets": 377
     },
     "panini-obsidian-football-2025": {
       "processedSets": [
