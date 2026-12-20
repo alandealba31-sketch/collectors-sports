@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T15:33:00.186Z",
+  "generatedAt": "2026-12-20T15:48:32.348Z",
   "source": "data/user-collection-priority.json",
   "collections": [
     {
@@ -307,22 +307,6 @@
       "status": "needs-images"
     },
     {
-      "collectionId": "panini-select-basketball-2024-25",
-      "name": "Panini Select Basketball",
-      "season": "2024-25",
-      "ownedRows": 0,
-      "catalogPresent": true,
-      "checklistRows": 1168,
-      "uniqueIdentities": 1168,
-      "baseIdentities": 0,
-      "numberedIdentities": 304,
-      "autographIdentities": 408,
-      "relicIdentities": 187,
-      "exactFrontIdentities": 1,
-      "exactFrontCoveragePct": 0.09,
-      "status": "needs-images"
-    },
-    {
       "collectionId": "panini-select-road-to-world-cup-2025-26",
       "name": "Panini Select Road to FIFA World Cup",
       "season": "2025-26",
@@ -336,38 +320,6 @@
       "relicIdentities": 10,
       "exactFrontIdentities": 1,
       "exactFrontCoveragePct": 0.22,
-      "status": "needs-images"
-    },
-    {
-      "collectionId": "panini-donruss-optic-basketball-2024-25",
-      "name": "Panini Donruss Optic Basketball",
-      "season": "2024-25",
-      "ownedRows": 0,
-      "catalogPresent": true,
-      "checklistRows": 1077,
-      "uniqueIdentities": 1077,
-      "baseIdentities": 250,
-      "numberedIdentities": 196,
-      "autographIdentities": 389,
-      "relicIdentities": 0,
-      "exactFrontIdentities": 3,
-      "exactFrontCoveragePct": 0.28,
-      "status": "needs-images"
-    },
-    {
-      "collectionId": "topps-chrome-tennis-2026",
-      "name": "Topps Chrome Tennis",
-      "season": "2026",
-      "ownedRows": 0,
-      "catalogPresent": true,
-      "checklistRows": 682,
-      "uniqueIdentities": 682,
-      "baseIdentities": 0,
-      "numberedIdentities": 0,
-      "autographIdentities": 277,
-      "relicIdentities": 0,
-      "exactFrontIdentities": 3,
-      "exactFrontCoveragePct": 0.44,
       "status": "needs-images"
     },
     {
@@ -435,6 +387,22 @@
       "status": "needs-images"
     },
     {
+      "collectionId": "topps-chrome-tennis-2026",
+      "name": "Topps Chrome Tennis",
+      "season": "2026",
+      "ownedRows": 0,
+      "catalogPresent": true,
+      "checklistRows": 683,
+      "uniqueIdentities": 683,
+      "baseIdentities": 0,
+      "numberedIdentities": 0,
+      "autographIdentities": 277,
+      "relicIdentities": 0,
+      "exactFrontIdentities": 5,
+      "exactFrontCoveragePct": 0.73,
+      "status": "needs-images"
+    },
+    {
       "collectionId": "panini-prizm-club-world-cup-2025",
       "name": "Panini Prizm FIFA Club World Cup",
       "season": "2025",
@@ -448,38 +416,6 @@
       "relicIdentities": 0,
       "exactFrontIdentities": 6,
       "exactFrontCoveragePct": 1,
-      "status": "needs-images"
-    },
-    {
-      "collectionId": "panini-prizm-basketball-2024-25",
-      "name": "Panini Prizm Basketball",
-      "season": "2024-25",
-      "ownedRows": 0,
-      "catalogPresent": true,
-      "checklistRows": 1035,
-      "uniqueIdentities": 1035,
-      "baseIdentities": 300,
-      "numberedIdentities": 3,
-      "autographIdentities": 298,
-      "relicIdentities": 0,
-      "exactFrontIdentities": 11,
-      "exactFrontCoveragePct": 1.06,
-      "status": "needs-images"
-    },
-    {
-      "collectionId": "panini-donruss-optic-football-2025",
-      "name": "Panini Donruss Optic Football",
-      "season": "2025",
-      "ownedRows": 0,
-      "catalogPresent": true,
-      "checklistRows": 1068,
-      "uniqueIdentities": 1068,
-      "baseIdentities": 200,
-      "numberedIdentities": 234,
-      "autographIdentities": 293,
-      "relicIdentities": 166,
-      "exactFrontIdentities": 13,
-      "exactFrontCoveragePct": 1.22,
       "status": "needs-images"
     },
     {
@@ -1096,13 +1032,13 @@
       "season": "2026",
       "ownedRows": 0,
       "catalogPresent": true,
-      "checklistRows": 461,
-      "uniqueIdentities": 461,
+      "checklistRows": 464,
+      "uniqueIdentities": 464,
       "baseIdentities": 21,
       "numberedIdentities": 1,
       "autographIdentities": 40,
       "relicIdentities": 0,
-      "exactFrontIdentities": 461,
+      "exactFrontIdentities": 464,
       "exactFrontCoveragePct": 100,
       "status": "covered"
     },
@@ -1155,6 +1091,22 @@
       "status": "covered"
     },
     {
+      "collectionId": "panini-donruss-optic-football-2025",
+      "name": "Panini Donruss Optic Football",
+      "season": "2025",
+      "ownedRows": 0,
+      "catalogPresent": true,
+      "checklistRows": 10,
+      "uniqueIdentities": 10,
+      "baseIdentities": 1,
+      "numberedIdentities": 0,
+      "autographIdentities": 1,
+      "relicIdentities": 0,
+      "exactFrontIdentities": 10,
+      "exactFrontCoveragePct": 100,
+      "status": "covered"
+    },
+    {
       "collectionId": "panini-obsidian-football-2025",
       "name": "Panini Obsidian Football",
       "season": "2025",
@@ -1183,6 +1135,54 @@
       "autographIdentities": 2,
       "relicIdentities": 0,
       "exactFrontIdentities": 34,
+      "exactFrontCoveragePct": 100,
+      "status": "covered"
+    },
+    {
+      "collectionId": "panini-prizm-basketball-2024-25",
+      "name": "Panini Prizm Basketball",
+      "season": "2024-25",
+      "ownedRows": 0,
+      "catalogPresent": true,
+      "checklistRows": 9,
+      "uniqueIdentities": 9,
+      "baseIdentities": 2,
+      "numberedIdentities": 0,
+      "autographIdentities": 0,
+      "relicIdentities": 0,
+      "exactFrontIdentities": 9,
+      "exactFrontCoveragePct": 100,
+      "status": "covered"
+    },
+    {
+      "collectionId": "panini-select-basketball-2024-25",
+      "name": "Panini Select Basketball",
+      "season": "2024-25",
+      "ownedRows": 0,
+      "catalogPresent": true,
+      "checklistRows": 1,
+      "uniqueIdentities": 1,
+      "baseIdentities": 0,
+      "numberedIdentities": 0,
+      "autographIdentities": 0,
+      "relicIdentities": 0,
+      "exactFrontIdentities": 1,
+      "exactFrontCoveragePct": 100,
+      "status": "covered"
+    },
+    {
+      "collectionId": "panini-donruss-optic-basketball-2024-25",
+      "name": "Panini Donruss Optic Basketball",
+      "season": "2024-25",
+      "ownedRows": 0,
+      "catalogPresent": true,
+      "checklistRows": 2,
+      "uniqueIdentities": 2,
+      "baseIdentities": 0,
+      "numberedIdentities": 0,
+      "autographIdentities": 0,
+      "relicIdentities": 0,
+      "exactFrontIdentities": 2,
       "exactFrontCoveragePct": 100,
       "status": "covered"
     },
@@ -1239,7 +1239,7 @@
     "ownedPriorityCollections": 77,
     "missingCollections": 11,
     "missingChecklists": 2,
-    "uniqueIdentities": 19639,
-    "exactFrontIdentities": 2270
+    "uniqueIdentities": 15317,
+    "exactFrontIdentities": 2269
   }
 }
