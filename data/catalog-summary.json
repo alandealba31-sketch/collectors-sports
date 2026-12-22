@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T20:00:26.405Z",
+  "generatedAt": "2026-12-22T17:38:08.760Z",
   "scriptFilesEvaluated": 54,
   "scriptFailures": [
     {
@@ -7,38 +7,38 @@
       "error": "document is not defined"
     }
   ],
-  "collectionsWithChecklist": 85,
-  "collectionRecords": 96,
-  "searchableIdentities": 22982,
+  "collectionsWithChecklist": 86,
+  "collectionRecords": 97,
+  "searchableIdentities": 23007,
   "bySport": {
-    "NFL": 6335,
-    "Soccer": 4998,
+    "NFL": 6339,
+    "Soccer": 5010,
     "NBA": 4589,
-    "MLB": 3946,
+    "MLB": 3953,
     "WWE": 1115,
     "UFC": 953,
     "Tennis": 797,
-    "F1": 249
+    "F1": 251
   },
-  "verifiedExactFrontRecords": 2143,
-  "approximateUniqueExactFrontIdentities": 2143,
-  "searchableIdentitiesWithExactFront": 2475,
-  "exactFrontCoveragePct": 10.77,
+  "verifiedExactFrontRecords": 2170,
+  "approximateUniqueExactFrontIdentities": 2170,
+  "searchableIdentitiesWithExactFront": 2506,
+  "exactFrontCoveragePct": 10.89,
   "topCollections": [
     {
       "id": "topps-chrome-football-2025",
       "name": "Chrome Football 2025",
       "sport": "NFL",
-      "rows": 2481,
-      "identities": 2481,
+      "rows": 2483,
+      "identities": 2483,
       "coverage": "expanded-structured"
     },
     {
       "id": "bowman-chrome-baseball-2026",
       "name": "Bowman Chrome 2026",
       "sport": "MLB",
-      "rows": 1925,
-      "identities": 1925,
+      "rows": 1929,
+      "identities": 1929,
       "coverage": "expanded-structured"
     },
     {
@@ -149,8 +149,8 @@
       "id": "topps-chrome-college-baseball-2026",
       "name": "Chrome College Baseball 2026",
       "sport": "MLB",
-      "rows": 464,
-      "identities": 464,
+      "rows": 467,
+      "identities": 467,
       "coverage": "expanded-structured"
     },
     {
@@ -181,8 +181,8 @@
       "id": "topps-chrome-ucc-2025-26",
       "name": "Chrome UEFA 25/26",
       "sport": "Soccer",
-      "rows": 337,
-      "identities": 329,
+      "rows": 339,
+      "identities": 331,
       "coverage": "expanded-structured"
     },
     {
@@ -277,9 +277,9 @@
       "id": "topps-real-madrid-team-set-2025-26",
       "name": "Real Madrid Team Set 25/26",
       "sport": "Soccer",
-      "rows": 122,
-      "identities": 122,
-      "coverage": "full-core-checklist"
+      "rows": 131,
+      "identities": 129,
+      "coverage": "expanded-structured"
     },
     {
       "id": "topps-benfica-team-set-2025-26",
@@ -410,19 +410,19 @@
       "coverage": "expanded-structured"
     },
     {
-      "id": "topps-now-ufc-2026",
-      "name": "UFC Topps NOW 2026",
-      "sport": "UFC",
+      "id": "topps-now-f1-2026",
+      "name": "Formula 1 Topps NOW 2026",
+      "sport": "F1",
       "rows": 51,
       "identities": 51,
       "coverage": "expanded-structured"
     },
     {
-      "id": "topps-now-f1-2026",
-      "name": "Formula 1 Topps NOW 2026",
-      "sport": "F1",
-      "rows": 49,
-      "identities": 49,
+      "id": "topps-now-ufc-2026",
+      "name": "UFC Topps NOW 2026",
+      "sport": "UFC",
+      "rows": 51,
+      "identities": 51,
       "coverage": "expanded-structured"
     }
   ]
