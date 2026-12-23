@@ -53,10 +53,36 @@
     return clean[clean.length - 1].value;
   }
 
+  function saleKey(raw) {
+    if (!raw) return '';
+    try {
+      const url=new URL(raw);
+      if(url.protocol!=='https:' || url.username || url.password)return '';
+      const item=url.pathname.match(/^\/itm\/(?:[^/]+\/)?(\d{9,15})\/?$/);
+      if(item && /(^|\.)ebay\.(com|com\.mx|co\.uk|ca|de|fr|es|it|com\.au)$/.test(url.hostname)){
+        return 'ebay:'+item[1]+':'+(url.searchParams.get('var')||'');
+      }
+      for(const k of [...url.searchParams.keys()])if(/^utm_|^(gclid|fbclid)$/i.test(k))url.searchParams.delete(k);
+      url.searchParams.sort();
+      return url.href;
+    } catch {return '';}
+  }
+  function usableSales(rows,today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Cancun'})){
+    const keys=new Set();
+    return (Array.isArray(rows)?rows:[]).filter(c=>{
+      if(!c || !(num(c.price)>0) || !['USD','MXN'].includes(c.currency))return false;
+      const date=new Date(c.date);
+      if(!Number.isFinite(+date)||date.toISOString().slice(0,10)!==c.date||c.date>today)return false;
+      const key=saleKey(c.url);
+      if(!key||keys.has(key))return false;
+      keys.add(key);
+      return true;
+    });
+  }
   function estimateFor(card) {
     if (!card) return null;
     const guide = MARKET.guides?.[guideKey(card)] || null;
-    const comps = Array.isArray(card.marketComps) ? card.marketComps.filter(c => num(c.price) > 0) : [];
+    const comps = usableSales(card.marketComps);
     const override = num(card.marketOverrideMxn);
     if (override > 0) {
       return { estimateMxn: override, lowMxn: override, highMxn: override, confidence: 'custom', guide, comps, basis: 'custom' };
@@ -253,6 +279,10 @@
     modal.innerHTML = `<div class="market-modal-backdrop" data-close-market></div><div class="market-modal-sheet"><div class="market-modal-top"><div><div class="eyebrow">VENTAS COMPARABLES</div><h3>${esc(card.player)} ${card.cardNumber ? `#${esc(card.cardNumber)}` : ''}</h3><div class="muted">${esc(card.parallel || 'Base')} · ${esc(card.condition || 'Raw')}</div></div><button class="market-modal-close" data-close-market>×</button></div>${result ? `<div class="market-modal-estimate"><span>Estimación actual</span><strong>${marketMoney(result.estimateMxn)}</strong><em>Confianza ${confidenceLabel(result.confidence)}</em></div>` : ''}${result?.guide ? `<div class="market-guide"><div><strong>${esc(result.guide.source)}</strong><span>${esc(result.guide.note || 'Guía basada en ventas históricas.')}</span></div>${result.guide.sourceUrl ? `<a href="${esc(result.guide.sourceUrl)}" target="_blank" rel="noopener">Ver ↗</a>` : ''}</div>` : ''}<div class="market-comps-list">${comps.length ? comps.map(compRow).join('') : '<div class="market-no-comps">Todavía no has agregado ventas individuales.</div>'}</div><form id="marketCompForm" class="market-comp-form"><h4>Agregar venta</h4><div class="market-form-grid"><label>Precio<input name="price" type="number" min="0" step="0.01" required placeholder="19.99"></label><label>Moneda<select name="currency"><option>USD</option><option>MXN</option></select></label><label>Plataforma<input name="source" type="text" placeholder="eBay"></label><label>Fecha<input name="date" type="date"></label><label>Coincidencia<select name="quality"><option value="exact">Exacta</option><option value="close">Cercana</option><option value="broad">Amplia</option></select></label><label class="market-url-field">Enlace<input name="url" type="url" placeholder="https://..."></label></div><button class="btn full" type="submit">Agregar y recalcular</button></form><div class="market-modal-search"><a class="btn secondary link-btn full" href="${esc(ebaySoldUrl(card))}" target="_blank" rel="noopener">Buscar ventas completadas en eBay ↗</a></div></div>`;
     document.body.appendChild(modal);
     modal.querySelectorAll('[data-close-market]').forEach(el => el.addEventListener('click', () => modal.remove()));
+    const note=document.createElement('p');
+    note.className='muted';
+    note.textContent='Ventas declaradas por el usuario. Se cuentan '+usableSales(comps).length+' de '+comps.length+'. Se excluyen duplicados y registros sin fecha válida, precio positivo, moneda admitida o enlace HTTPS. El enlace no acredita la venta.';
+    modal.querySelector('#marketCompForm').before(note);
     modal.querySelector('#marketCompForm')?.addEventListener('submit', e => {
       e.preventDefault();
       const fd = new FormData(e.currentTarget);
@@ -266,6 +296,8 @@
         url: String(fd.get('url') || ''),
         addedAt: new Date().toISOString()
       };
+      if(!usableSales([comp]).length)return alert('Revisa fecha, precio, moneda y enlace HTTPS de la venta cerrada.');
+      if(usableSales(comps).some(c=>saleKey(c.url)===saleKey(comp.url)))return alert('Esta venta ya figura en la estimación.');
       card.marketComps = [...(Array.isArray(card.marketComps) ? card.marketComps : []), comp];
       card.marketUpdatedAt = new Date().toISOString();
       saveCards();
@@ -292,6 +324,6 @@
     relabelManualValue();
   };
 
-  window.CS_PRICING = { estimateFor, guideKey, ebaySoldUrl };
+  window.CS_PRICING = { estimateFor, guideKey, ebaySoldUrl, saleKey, usableSales };
   render();
 })();
