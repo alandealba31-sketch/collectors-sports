@@ -1,6 +1,7 @@
 const CACHE='collectors-sports-v12a';
 const IMAGE_CACHE='collectors-sports-images-v6';
 const CORE=[
+  './v05.css?v=09a','./v06.css?v=09a','./v06-polish.css?v=09a','./v07.css?v=09a','./catalog-owned-priority-expanded.js?v=12a',
   './','./index.html','./styles.css?v=12a','./mobile-background.css?v=12a','./card-visuals.css?v=12a',
   './catalog.js?v=09a','./catalog-extra.js?v=09a','./catalog-imported.js?v=12a','./catalog-tennis.js?v=12a','./catalog-premier.js?v=12a',
   './catalog-owned.js?v=09a','./catalog-intl-expanded.js?v=12a','./catalog-teamsets-expanded.js?v=12a','./catalog-select-laliga-expanded.js?v=12a','./catalog-select-laliga-inserts.js?v=12a','./catalog-prizm-cwc-expanded.js?v=12a','./catalog-prizm-cwc-inserts.js?v=12a','./catalog-prizm-monopoly-wc-expanded.js?v=12a','./catalog-fc-tins-expanded.js?v=12a','./catalog-owned-batch2.js?v=09a','./catalog-owned-batch3.js?v=09a','./catalog-owned-batch4.js?v=12a','./catalog-owned-batch5.js?v=12a','./catalog-owned-batch6.js?v=12a','./catalog-owned-batch8.js?v=12a','./catalog-owned-batch9.js?v=12a',
