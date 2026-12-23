@@ -79,11 +79,11 @@
   <script src="app-v11-catalog-normalize.js?v=12b"></script>
   <script src="card-visuals.js?v=12b"></script>
   <script src="app-v09-data-guard.js?v=12b"></script>
-  <script src="catalog-tins-12.js?v=12b"></script>
-  <script src="catalog-pokemon.js?v=12b"></script>
+  <script src="catalog-tins-12.js?v=12c"></script>
+  <script src="catalog-pokemon.js?v=12c"></script>
   <script src="market-seed.js?v=09a"></script>
-  <script src="app-v05.js?v=12b"></script>
-  <script src="app-v06-addon.js?v=12b"></script>
+  <script src="app-v05.js?v=12c"></script>
+  <script src="app-v06-addon.js?v=12c"></script>
   <script src="app-v06-polish.js?v=09a"></script>
   <script src="app-v06-fix.js?v=09a"></script>
   <script src="pricing-engine.js?v=09a"></script>
@@ -100,7 +100,7 @@
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', async () => {
         try {
-          const registration = await navigator.serviceWorker.register('./sw.js?v=12b', { updateViaCache: 'none' });
+          const registration = await navigator.serviceWorker.register('./sw.js?v=12c', { updateViaCache: 'none' });
           await registration.update();
         } catch (error) { console.warn('Service worker update failed', error); }
       });
@@ -108,3 +108,4 @@
   </script>
 </body>
 </html>
+
