@@ -1110,20 +1110,8 @@
       "knownSets": 1
     },
     "topps-real-madrid-team-set-2025-26": {
-      "processedSets": [
-        "ebay_035fcf44f7",
-        "ebay_3ec0d5b2e8",
-        "ebay_43b265234a",
-        "ebay_47057e71a9",
-        "ebay_4c04c6d271",
-        "ebay_54367f299d",
-        "ebay_78e176b3ee",
-        "ebay_8aa681f31d"
-      ],
-      "productMatched": "Real Madrid Team Set",
-      "productId": "ebay_c04325059a",
-      "yearUsed": "2025",
-      "knownSets": 8
+      "processedSets": [],
+      "productMatched": "Real Madrid Team Set"
     },
     "topps-atletico-team-set-2025-26": {
       "processedSets": []
@@ -1619,14 +1607,8 @@
       "processedSets": []
     },
     "panini-real-madrid-2025-26": {
-      "processedSets": [
-        "ebay_5a02567f0c",
-        "ebay_eac69a88cf"
-      ],
-      "productMatched": "Real Madrid",
-      "productId": "ebay_1e5684417e",
-      "yearUsed": "2025",
-      "knownSets": 2
+      "processedSets": [],
+      "productMatched": "Real Madrid"
     },
     "panini-intl-mexico-2026": {
       "processedSets": [

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T17:38:08.760Z",
+  "generatedAt": "2026-12-23T17:29:26.925Z",
   "scriptFilesEvaluated": 54,
   "scriptFailures": [
     {
@@ -7,12 +7,12 @@
       "error": "document is not defined"
     }
   ],
-  "collectionsWithChecklist": 86,
-  "collectionRecords": 97,
-  "searchableIdentities": 23007,
+  "collectionsWithChecklist": 85,
+  "collectionRecords": 96,
+  "searchableIdentities": 22997,
   "bySport": {
     "NFL": 6339,
-    "Soccer": 5010,
+    "Soccer": 5000,
     "NBA": 4589,
     "MLB": 3953,
     "WWE": 1115,
@@ -20,10 +20,10 @@
     "Tennis": 797,
     "F1": 251
   },
-  "verifiedExactFrontRecords": 2170,
-  "approximateUniqueExactFrontIdentities": 2170,
-  "searchableIdentitiesWithExactFront": 2506,
-  "exactFrontCoveragePct": 10.89,
+  "verifiedExactFrontRecords": 2164,
+  "approximateUniqueExactFrontIdentities": 2164,
+  "searchableIdentitiesWithExactFront": 2495,
+  "exactFrontCoveragePct": 10.85,
   "topCollections": [
     {
       "id": "topps-chrome-football-2025",
@@ -277,9 +277,9 @@
       "id": "topps-real-madrid-team-set-2025-26",
       "name": "Real Madrid Team Set 25/26",
       "sport": "Soccer",
-      "rows": 131,
-      "identities": 129,
-      "coverage": "expanded-structured"
+      "rows": 122,
+      "identities": 122,
+      "coverage": "full-core-checklist"
     },
     {
       "id": "topps-benfica-team-set-2025-26",
