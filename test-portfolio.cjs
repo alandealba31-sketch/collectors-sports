@@ -23,3 +23,16 @@ test('Offline cache includes scripts and styles with current versions',()=>{
     assert.ok(sw.includes('./'+url+"'"),url);
   }
 });
+test('Tin checklists keep parallel records and support repeat loading',()=>{
+  for(const club of ['arsenal','psg']){
+    const id='topps-'+club+'-collector-tin-2026-27';
+    const catalog={collections:[{id}],checklists:{[id]:[['16','Test','',false,'Pink','parallel']]}};
+    for(let i=0;i<2;i++)vm.runInNewContext(fs.readFileSync('catalog-tins-12.js','utf8'),{window:{CS_CATALOG:catalog}});
+    const rows=catalog.checklists[id];
+    assert.equal(rows.length,50);
+    assert.equal(new Set(rows.slice(1).map(r=>r[0])).size,49);
+    assert.equal(rows.filter(r=>r[5]==='base').length,29);
+    assert.equal(rows.filter(r=>r[5]==='autograph').length,10);
+    assert.equal(rows.filter(r=>r[5]==='insert').length,10);
+  }
+});
