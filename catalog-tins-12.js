@@ -504,7 +504,254 @@
     "Paris Saint-Germain"
    ]
   ]
+ ],
+[
+ "inter",
+ "https://cartophilic-info-exch.blogspot.com/2026/11/topps-2026-27-collector-tin-fc.html?m=0",
+ 23,
+ [
+  [
+   "1",
+   "Aleksandar Stanković",
+   "FC Internazionale Milano"
+  ],
+  [
+   "2",
+   "John Stones",
+   "FC Internazionale Milano"
+  ],
+  [
+   "3",
+   "Henrikh Mkhitaryan",
+   "FC Internazionale Milano"
+  ],
+  [
+   "4",
+   "Manuel Akanji",
+   "FC Internazionale Milano"
+  ],
+  [
+   "5",
+   "Leon Jakirović",
+   "FC Internazionale Milano"
+  ],
+  [
+   "6",
+   "Josep Martínez",
+   "FC Internazionale Milano"
+  ],
+  [
+   "7",
+   "Yann-Aurel Bisseck",
+   "FC Internazionale Milano"
+  ],
+  [
+   "8",
+   "Federico Dimarco",
+   "FC Internazionale Milano"
+  ],
+  [
+   "9",
+   "Alessandro Bastoni",
+   "FC Internazionale Milano"
+  ],
+  [
+   "10",
+   "Carlos Augusto",
+   "FC Internazionale Milano"
+  ],
+  [
+   "11",
+   "Curtis Jones",
+   "FC Internazionale Milano"
+  ],
+  [
+   "12",
+   "Nicolò Barella",
+   "FC Internazionale Milano"
+  ],
+  [
+   "13",
+   "Piotr Zieliński",
+   "FC Internazionale Milano"
+  ],
+  [
+   "14",
+   "Jamal Iddrissou",
+   "FC Internazionale Milano"
+  ],
+  [
+   "15",
+   "Andy Diouf",
+   "FC Internazionale Milano"
+  ],
+  [
+   "16",
+   "Luis Henrique",
+   "FC Internazionale Milano"
+  ],
+  [
+   "17",
+   "Petar Sučić",
+   "FC Internazionale Milano"
+  ],
+  [
+   "18",
+   "Hakan Çalhanoğlu",
+   "FC Internazionale Milano"
+  ],
+  [
+   "19",
+   "Marcus Thuram",
+   "FC Internazionale Milano"
+  ],
+  [
+   "20",
+   "Lautaro Martínez",
+   "FC Internazionale Milano"
+  ],
+  [
+   "21",
+   "Pio Esposito",
+   "FC Internazionale Milano"
+  ],
+  [
+   "22",
+   "Ange-Yoan Bonny",
+   "FC Internazionale Milano"
+  ],
+  [
+   "23",
+   "Matteo Lavelli",
+   "FC Internazionale Milano"
+  ],
+  [
+   "24",
+   "Lautaro Martínez",
+   "FC Internazionale Milano"
+  ],
+  [
+   "25",
+   "Nicolò Barella",
+   "FC Internazionale Milano"
+  ],
+  [
+   "26",
+   "Ronaldo Nazário",
+   "FC Internazionale Milano"
+  ],
+  [
+   "27",
+   "Adriano",
+   "FC Internazionale Milano"
+  ],
+  [
+   "28",
+   "Javier Zanetti",
+   "FC Internazionale Milano"
+  ],
+  [
+   "29",
+   "Alessandro Bastoni",
+   "FC Internazionale Milano"
+  ],
+  [
+   "GV-1",
+   "Lautaro Martínez",
+   "FC Internazionale Milano"
+  ],
+  [
+   "GV-2",
+   "Marcus Thuram",
+   "FC Internazionale Milano"
+  ],
+  [
+   "GV-3",
+   "Pio Esposito",
+   "FC Internazionale Milano"
+  ],
+  [
+   "GV-4",
+   "Wesley Sneijder",
+   "FC Internazionale Milano"
+  ],
+  [
+   "GV-5",
+   "Mario Balotelli",
+   "FC Internazionale Milano"
+  ],
+  [
+   "GV-6",
+   "Alexis Sánchez",
+   "FC Internazionale Milano"
+  ],
+  [
+   "GV-7",
+   "Federico Dimarco",
+   "FC Internazionale Milano"
+  ],
+  [
+   "GV-8",
+   "Javier Zanetti",
+   "FC Internazionale Milano"
+  ],
+  [
+   "GV-9",
+   "Samuel Eto'o",
+   "FC Internazionale Milano"
+  ],
+  [
+   "GV-10",
+   "Obafemi Martins",
+   "FC Internazionale Milano"
+  ],
+  [
+   "BC-AD",
+   "Adriano",
+   "FC Internazionale Milano"
+  ],
+  [
+   "BC-AS",
+   "Alexis Sánchez",
+   "FC Internazionale Milano"
+  ],
+  [
+   "BC-DM",
+   "Federico Dimarco",
+   "FC Internazionale Milano"
+  ],
+  [
+   "BC-LM",
+   "Lautaro Martínez",
+   "FC Internazionale Milano"
+  ],
+  [
+   "BC-MA",
+   "Manuel Akanji",
+   "FC Internazionale Milano"
+  ],
+  [
+   "BC-OM",
+   "Obafemi Martins",
+   "FC Internazionale Milano"
+  ],
+  [
+   "BC-PC",
+   "Philippe Coutinho",
+   "FC Internazionale Milano"
+  ],
+  [
+   "BC-PI",
+   "Paul Ince",
+   "FC Internazionale Milano"
+  ],
+  [
+   "BC-R9",
+   "Ronaldo Nazário",
+   "FC Internazionale Milano"
+  ]
  ]
+]
 ];
   for(const [club,url,firstTeam,entries] of sets){
     const id='topps-'+club+'-collector-tin-2026-27';
