@@ -177,12 +177,43 @@ function catalogRow(c){
   const full=c.coverage==='base-complete'; const owned=ownedCardsForCollection(c.id).length;
   return `<button class="catalog-item" data-catalog-id="${esc(c.id)}"><div class="catalog-item-top"><span class="badge green">${esc(c.sport)}</span><span class="badge ${full?'gold':''}">${full?'Base cargada':'Colección cargada'}</span></div><strong>${esc(c.shortName||c.name)}</strong><div class="muted">${esc(c.manufacturer)} · ${esc(c.year)}</div><div class="catalog-stats"><span>${c.baseCount?`${c.baseCount} cartas base`:'Checklist en preparación'}</span>${owned?`<strong>✓ ${owned} registrada${owned===1?'':'s'}</strong>`:''}</div></button>`;
 }
+function catalogReference(collectionId, row) {
+  return window.CSVisual?.resolve(collectionId, row[0], row[6] || '', row[7], row[1]);
+}
+
+function catalogChecklistRows(collection, checklist, query) {
+  const filters = ['all', 'owned', 'reference', 'missing'];
+  const filter = state.catalogChecklistFilter?.collectionId === collection.id
+    && filters.includes(state.catalogChecklistFilter.value)
+    ? state.catalogChecklistFilter.value : 'all';
+  const normalize = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
+  const counts = {all: checklist.length, owned: 0, reference: 0, missing: 0};
+  const rows = [];
+  checklist.forEach((row, index) => {
+    const owned = Boolean(findOwnedCatalogCard(collection.id, row));
+    const visual = catalogReference(collection.id, row);
+    const reference = visual?.kind === 'exact' && Boolean(visual.front);
+    if (owned) counts.owned++;
+    counts[reference ? 'reference' : 'missing']++;
+    if (filter === 'owned' && !owned || filter === 'reference' && !reference || filter === 'missing' && reference) return;
+    const searchable = normalize([row[0], row[1], row[2], row[4], row[6]].join(' '));
+    if (terms.every(term => searchable.includes(term))) rows.push({row, index});
+  });
+  return {rows, counts, filter};
+}
+
 function catalogDetail(){
   const c=collectionById(state.catalogSelectedId); if(!c){state.view='catalog';return catalog();}
-  const checklist=checklistFor(c.id), q=state.catalogCardQuery.trim().toLowerCase();
-  const rows=checklist.map((row,index)=>({row,index})).filter(x=>!q || [x.row[0],x.row[1],x.row[2]].join(' ').toLowerCase().includes(q));
+  const checklist = checklistFor(c.id);
+  const {rows, counts, filter} = catalogChecklistRows(c, checklist, state.catalogCardQuery);
+  const labels = {all:'Todas', owned:'En mi inventario', reference:'Con referencia exacta', missing:'Sin referencia exacta'};
+  const filterControl = `<div class="search-row"><label for="catalogChecklistFilter">Mostrar</label>
+    <select id="catalogChecklistFilter">${Object.entries(labels).map(([key,label]) =>
+      `<option value="${key}" ${key===filter?'selected':''}>${label} (${counts[key]})</option>`).join('')}</select>
+    <span class="muted" role="status">${rows.length} resultado${rows.length===1?'':'s'}</span></div>`;
   const owned=ownedCardsForCollection(c.id); const uniqueBase=new Set(owned.map(x=>`${x.cardNumber}|${String(x.player||'').toLowerCase()}`)).size;
-  return layout(`<button class="back" data-nav="catalog">← Volver al catálogo</button><div class="section-title"><div><h2>${esc(c.shortName||c.name)}</h2><div class="muted">${esc(c.manufacturer)} · ${esc(c.year)} · ${esc(c.sport)}</div></div></div><section class="card catalog-detail-card"><div class="catalog-progress"><strong>${owned.length} carta${owned.length===1?'':'s'} de esta colección en tu inventario</strong>${checklist.length?`<span>${uniqueBase} número${uniqueBase===1?'':'s'} distinto${uniqueBase===1?'':'s'} registrado${uniqueBase===1?'':'s'}</span>`:''}</div><div class="catalog-detail-actions"><button class="btn" data-use-collection="${esc(c.id)}">Usar para agregar carta</button><a class="btn secondary link-btn" href="${esc(c.checklistUrl||c.sourceUrl)}" target="_blank" rel="noopener">Checklist oficial ↗</a></div><div class="muted tiny">Fuente oficial del fabricante. Registrar una carta aquí no implica que guardemos todas las bases; solo tu inventario relevante.</div></section>${checklist.length?`<div class="section-title"><div><h2>Base checklist</h2><div class="muted">${checklist.length} cartas cargadas</div></div></div><div class="search-row"><input id="catalogCardSearch" class="search" type="search" autocomplete="off" placeholder="Buscar jugador, equipo o número…" value="${esc(state.catalogCardQuery)}">${state.catalogCardQuery?'<button class="btn secondary" id="clearCatalogCardSearch">✕</button>':''}</div><section class="catalog-cards">${rows.map(x=>catalogCardRow(c,x.row,x.index)).join('')}</section>`:`<section class="card empty catalog-pending"><strong>La colección ya está precargada.</strong><br><br>La carga carta-por-carta de este checklist es el siguiente lote de importación. Mientras tanto puedes usar la colección para autocompletar deporte, fabricante, año y producto.</section>`}`);
+  return layout(`<button class="back" data-nav="catalog">← Volver al catálogo</button><div class="section-title"><div><h2>${esc(c.shortName||c.name)}</h2><div class="muted">${esc(c.manufacturer)} · ${esc(c.year)} · ${esc(c.sport)}</div></div></div><section class="card catalog-detail-card"><div class="catalog-progress"><strong>${owned.length} carta${owned.length===1?'':'s'} de esta colección en tu inventario</strong>${checklist.length?`<span>${uniqueBase} número${uniqueBase===1?'':'s'} distinto${uniqueBase===1?'':'s'} registrado${uniqueBase===1?'':'s'}</span>`:''}</div><div class="catalog-detail-actions"><button class="btn" data-use-collection="${esc(c.id)}">Usar para agregar carta</button><a class="btn secondary link-btn" href="${esc(c.checklistUrl||c.sourceUrl)}" target="_blank" rel="noopener">Fuente del checklist ↗</a></div><div class="muted tiny">Las referencias exactas corresponden a la edición y variante del checklist.</div></section>${checklist.length?`<div class="section-title"><div><h2>Base checklist</h2><div class="muted">${checklist.length} cartas cargadas</div></div></div><div class="search-row"><input id="catalogCardSearch" class="search" type="search" autocomplete="off" placeholder="Buscar jugador, número, grupo o variante…" value="${esc(state.catalogCardQuery)}">${state.catalogCardQuery?'<button class="btn secondary" id="clearCatalogCardSearch">✕</button>':''}</div>${filterControl}<section class="catalog-cards">${rows.length ? rows.map(x=>catalogCardRow(c,x.row,x.index)).join('') : '<p class="muted">No hay cartas para esta búsqueda y filtro.</p>'}</section>`:`<section class="card empty catalog-pending"><strong>La colección ya está precargada.</strong><br><br>La carga carta-por-carta de este checklist es el siguiente lote de importación. Mientras tanto puedes usar la colección para autocompletar deporte, fabricante, año y producto.</section>`}`);
 }
 function catalogCardRow(c,row,index){
   const [number,player,team,rookie]=row; const owned=findOwnedCatalogCard(c.id,row);
@@ -218,7 +249,7 @@ function cardForm(card){
   const selectedCollectionId=seed?.catalogCollectionId||'', selectedCollection=collectionById(selectedCollectionId), checklist=selectedCollection?checklistFor(selectedCollection.id):[];
   const selectedIndex=selectedCollection&&seed?.cardNumber?checklist.findIndex(r=>String(r[0])===String(seed.cardNumber)&&String(r[1])===String(seed.player||r[1])&&(!seed.catalogEntryKey||r[7]===seed.catalogEntryKey)):-1;
   return layout(`<button class="back" data-nav="${editing?'detail':'collection'}">← ${editing?'Cancelar edición':'Volver a colección'}</button><div class="section-title"><div><h2>${editing?'Editar carta':'Agregar carta'}</h2><div class="muted">Captura manual o parte del catálogo oficial.</div></div></div><form id="cardForm" class="form form-grid">
-    <div class="field wide catalog-picker"><label for="catalogCollectionSelect">Colección precargada</label><select id="catalogCollectionSelect"><option value="">Captura manual</option>${CATALOG.collections.map(c=>`<option value="${esc(c.id)}" ${selectedCollectionId===c.id?'selected':''}>${esc(c.shortName||c.name)}</option>`).join('')}</select>${selectedCollection?`<div class="catalog-picker-meta"><span>${esc(selectedCollection.manufacturer)} · ${esc(selectedCollection.year)}</span><a href="${esc(selectedCollection.checklistUrl||selectedCollection.sourceUrl)}" target="_blank" rel="noopener">Checklist oficial ↗</a></div>`:''}</div>
+    <div class="field wide catalog-picker"><label for="catalogCollectionSelect">Colección precargada</label><select id="catalogCollectionSelect"><option value="">Captura manual</option>${CATALOG.collections.map(c=>`<option value="${esc(c.id)}" ${selectedCollectionId===c.id?'selected':''}>${esc(c.shortName||c.name)}</option>`).join('')}</select>${selectedCollection?`<div class="catalog-picker-meta"><span>${esc(selectedCollection.manufacturer)} · ${esc(selectedCollection.year)}</span><a href="${esc(selectedCollection.checklistUrl||selectedCollection.sourceUrl)}" target="_blank" rel="noopener">Fuente del checklist ↗</a></div>`:''}</div>
     ${selectedCollection&&checklist.length?`<div class="field wide"><label for="catalogCardSelect">Carta base de esta colección</label><select id="catalogCardSelect"><option value="">Selecciona una carta</option>${checklist.map((r,i)=>`<option value="${i}" ${selectedIndex===i?'selected':''}>#${esc(r[0])} · ${esc(r[1])} · ${esc(r[2])}${r[3]?' · RC':''}</option>`).join('')}</select></div>`:''}
     <input type="hidden" name="catalogSubset" value="${v('catalogSubset')}"><input type="hidden" name="catalogEntryKey" value="${v('catalogEntryKey')}"><input type="hidden" name="catalogCollectionId" value="${esc(selectedCollectionId)}"><input type="hidden" name="sourceUrl" value="${esc(seed?.sourceUrl||selectedCollection?.sourceUrl||'')}">
     ${selectField('sport','Deporte','Selecciona deporte',SPORTS,true,seed?.sport)}${inputField('player','Jugador / Pokémon','Ej. Lamine Yamal',true,'text',v('player'))}${inputField('team','Equipo / escudería','Ej. FC Barcelona',false,'text',v('team'))}${inputField('year','Año / temporada','2025/26',false,'text',v('year'))}${inputField('manufacturer','Fabricante','Topps / Panini',false,'text',v('manufacturer'))}${inputField('product','Colección / producto','Topps Chrome UEFA',false,'text',v('product'))}${inputField('cardNumber','Número de carta','75',false,'text',v('cardNumber'))}${inputField('parallel','Paralelo / variante','Gold Refractor',false,'text',v('parallel'))}${inputField('serial','Numeración del ejemplar','12/50',false,'text',v('serial'))}${selectField('currency','Moneda','Selecciona moneda',CURRENCIES,true,seed?.currency||'MXN')}${inputField('purchasePrice','Precio de compra','0',false,'number',v('purchasePrice'),'0.01')}${inputField('currentValue','Valor estimado actual','0',false,'number',v('currentValue'),'0.01')}${selectField('condition','Estado','Selecciona estado',['Raw','PSA 10','PSA 9','BGS 10','BGS 9.5','SGC 10','Otro'],false,seed?.condition)}${selectField('storage','Protección','Selecciona',['One Touch','Top Loader','Slab','Carpeta','Otra'],false,seed?.storage)}${inputField('location','Ubicación física','Ej. Vault · Caja 2 · Fila 1',false,'text',v('location'))}
@@ -273,6 +304,11 @@ function bind(){
   const catalogSearch=document.querySelector('#catalogSearch'); if(catalogSearch)catalogSearch.addEventListener('input',e=>{state.catalogQuery=e.target.value;const pos=e.target.selectionStart;render();const next=document.querySelector('#catalogSearch');if(next){next.focus();next.setSelectionRange(pos,pos);}});
   document.querySelector('#clearCatalogSearch')?.addEventListener('click',()=>{state.catalogQuery='';render();});
   const catalogCardSearch=document.querySelector('#catalogCardSearch'); if(catalogCardSearch)catalogCardSearch.addEventListener('input',e=>{state.catalogCardQuery=e.target.value;const pos=e.target.selectionStart;render();const next=document.querySelector('#catalogCardSearch');if(next){next.focus();next.setSelectionRange(pos,pos);}});
+  document.querySelector('#catalogChecklistFilter')?.addEventListener('change', e => {
+    state.catalogChecklistFilter = {collectionId: state.catalogSelectedId, value: e.target.value};
+    render();
+    document.querySelector('#catalogChecklistFilter')?.focus();
+  });
   document.querySelector('#clearCatalogCardSearch')?.addEventListener('click',()=>{state.catalogCardQuery='';render();});
   document.querySelector('#catalogCollectionSelect')?.addEventListener('change',e=>{state.prefill=e.target.value?seedFromCollection(e.target.value):null;render();});
   document.querySelector('#catalogCardSelect')?.addEventListener('change',e=>{const id=document.querySelector('#catalogCollectionSelect')?.value;if(id&&e.target.value!==''){state.prefill=seedFromCatalogCard(id,e.target.value);render();}});
@@ -295,4 +331,5 @@ function bind(){
 }
 
 render();
+
 
