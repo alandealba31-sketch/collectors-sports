@@ -132,7 +132,7 @@
       const msg=panel.querySelector('p[role]');
       const rows=$('#salesRows').value.trim().split(/\r?\n/);
       const original=card.marketComps||[];
-      const seen=new Set(original.map(c=>c.url));
+      const seen=new Set(window.CS_PRICING.usableSales(original).map(c=>window.CS_PRICING.saleKey(c.url)));
       const batch=[];
       const today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Cancun'});
       for(const [i,line] of rows.entries()){
@@ -144,8 +144,10 @@
           !/^https:\/\/[^\s"<>'`]+$/.test(url) || !URL.canParse(url)){
           msg.textContent='Revisa la fila '+(i+1)+'. No se importó ninguna venta.';return;
         }
-        if(seen.has(url)) continue;
-        seen.add(url);
+        const key=window.CS_PRICING.saleKey(url);
+        if(!key){msg.textContent='Enlace no válido en la fila '+(i+1);return;}
+        if(seen.has(key)) continue;
+        seen.add(key);
         batch.push({id:uuid(),date,currency,price:+price,url,source:'Importación',quality:'exact',addedAt:new Date().toISOString()});
       }
       if(!batch.length){msg.textContent='Estos enlaces ya están registrados.';return;}
