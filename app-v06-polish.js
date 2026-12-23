@@ -54,16 +54,10 @@
     }
   }
 
-  function repairHiddenMedia() {
-    document.querySelectorAll('.photo-slot img[hidden], .photo-empty[hidden]').forEach(el => {
-      el.style.setProperty('display', 'none', 'important');
-    });
-  }
-
   const previousRender = render;
   render = function() {
     previousRender();
-    repairHiddenMedia();
+
     polishDetailGallery();
   };
 
