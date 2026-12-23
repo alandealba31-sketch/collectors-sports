@@ -68,6 +68,31 @@
   }
   exportBackup=()=>download().catch(()=>alert('No se pudo crear el respaldo con fotos.'));
   importBackup=file=>merge(file).catch(()=>alert('No pude completar la importación. Revisa el archivo, el espacio disponible y que no haya cambios en otra pestaña.'));
+  // Search the whole checklist before applying the text search's display limit.
+  function excelCandidates(card,catalog){
+    const words=s=>canon(s).replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean);
+    const person=s=>words(s).join(' ');
+    const code=s=>canon(s).replace(/^#/,'');
+    const number=code(card.excelNumber??card.cardNumber);
+    const product=new Set(words(card.product));
+    const player=person(card.player);
+    if(!player)return [];
+    const matches=[];
+    for(const collection of catalog.collections){
+      if(collection.sport!==card.sport)continue;
+      const tokens=new Set(words([collection.id,collection.name,collection.year].join(' ')));
+      const year=String(card.year||'').match(/^\d{4}/)?.[0];
+      if(year && /^\d{4}/.test(collection.year) && !tokens.has(year))continue;
+      const overlap=[...product].filter(w=>tokens.has(w)).length;
+      if(!number && overlap<2)continue;
+      for(const [index,row] of (catalog.checklists[collection.id]||[]).entries()){
+        if(number && code(row[0])!==number)continue;
+        if(person(row[1])!==player)continue;
+        matches.push({collection,index,row,number:row[0],player:row[1],subset:row[4],overlap});
+      }
+    }
+    return matches.sort((a,b)=>b.overlap-a.overlap);
+  }
   function linkPanel(){
     const card=state.cards.find(c=>c.id===state.selectedId);
     const title=document.querySelector('.detail-title');
@@ -97,13 +122,20 @@
       panel.append(unlink);
     }
     panel.querySelector('button').onclick=()=>{
-      const found=CSCatalogSearch.findMatches(panel.querySelector('input').value,25,card.sport);
-      results.textContent=found.length?'':'Sin resultados. Conserva la ficha del Excel hasta confirmar la edición.';
+      const query=panel.querySelector('input').value;
+      const exact=canon(query)===canon(card.player)?excelCandidates(card,CATALOG):[];
+      const found=exact.length?exact:CSCatalogSearch.findMatches(query,25,card.sport);
+      results.textContent=found.length?(exact.length?'Candidatas por jugador y datos disponibles. Verifica la variante.':'Búsqueda amplia. Puede haber diferencias de nombre o número.'):'Sin resultados. Conserva la ficha del Excel hasta confirmar la edición.';
       for(const hit of found){
         const button=document.createElement('button');
         button.className='item';
         button.textContent=[hit.player,hit.collection.shortName||hit.collection.name,hit.collection.year,'#'+hit.number,hit.subset,hit.row[6]].filter(Boolean).join(' · ');
         button.onclick=()=>{
+          const original=card.excelNumber??card.cardNumber;
+          if(original && canon(original).replace(/^#/,'')!==canon(hit.number).replace(/^#/,'')){
+            alert('El número del Excel ('+original+') difiere del catálogo ('+hit.number+'). Conservamos la ficha original.');
+            return;
+          }
           if(!confirm('¿Vincular '+card.player+' con '+button.textContent+'?'))return;
           update({excelNumber:card.excelNumber??card.cardNumber,catalogCollectionId:hit.collection.id,catalogEntryKey:hit.row[7]||'',catalogSubset:hit.subset||'',cardNumber:String(hit.number)});
         };
