@@ -60,7 +60,7 @@
   catalogCardRow = function(c, row, index) {
     const [number, player, team, rookie] = row;
     const owned = findOwnedCatalogCard(c.id, row);
-    const visual = exactVisual(c.id, number, row[7]);
+    const visual = catalogReference(c.id, row);
     return `<button class="catalog-card-row visual-row ${owned ? 'owned' : ''}" ${owned ? `data-card="${esc(owned.id)}"` : `data-use-catalog-card="${esc(c.id)}" data-catalog-card-index="${index}"`}>${visualThumb(visual, c.id, number, player, row[7])}<span class="catalog-number">#${esc(number)}</span><span class="catalog-player"><strong>${esc(player)}</strong><em>${esc(team)}</em>${visual ? `<small class="${kindClass(visual.kind)}">${kindLabel(visual.kind)}</small>` : ''}</span>${rookie ? '<span class="badge gold">RC</span>' : ''}${owned ? '<span class="catalog-owned">✓</span>' : '<span class="catalog-plus">＋</span>'}</button>`;
   };
 
@@ -213,4 +213,5 @@
 
   render();
 })();
+
 
