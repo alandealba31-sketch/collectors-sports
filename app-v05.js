@@ -158,7 +158,7 @@ function home(){
   const recent=[...state.cards].sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||''))).slice(0,4);
   const fullCatalog=CATALOG.collections.filter(c=>c.coverage==='base-complete').length;
   return layout(`
-    <section class="card hero"><div class="eyebrow">VALOR ESTIMADO</div><div class="hero-value">${money(value,'MXN')}</div><div class="hero-subrow"><span>Costo registrado: <strong>${money(cost,'MXN')}</strong></span><span class="${gain>=0?'positive':'negative'}">Dif.: ${money(gain,'MXN')}</span></div><div class="muted tiny">Dashboard normalizado a MXN · tipo de cambio provisional ${FX_USD_MXN} MXN/USD</div></section>
+    <section class="card hero"><div class="eyebrow">VALOR ESTIMADO</div><div class="hero-value">${money(value,'MXN')}</div><div class="hero-subrow"><span>Costo registrado: <strong>${money(cost,'MXN')}</strong></span><span class="${gain>=0?'positive':'negative'}">${cost ? 'Diferencia: '+money(gain,'MXN') : 'Sin costos de compra'}</span></div><div class="muted tiny">Dashboard normalizado a MXN · tipo de cambio provisional ${FX_USD_MXN} MXN/USD</div></section>
     <section class="grid metrics-grid"><div class="card metric"><span class="muted">Cartas registradas</span><strong>${state.cards.length}</strong></div><div class="card metric"><span class="muted">Hits</span><strong>${hits}</strong></div><div class="card metric"><span class="muted">One Touch</span><strong>${state.cards.filter(c=>c.storage==='One Touch').length}</strong></div><div class="card metric"><span class="muted">Top Loader</span><strong>${state.cards.filter(c=>c.storage==='Top Loader').length}</strong></div></section>
     <div class="section-title"><h2>Catálogo oficial</h2><button class="text-btn" data-nav="catalog">Abrir</button></div>
     <section class="card catalog-summary"><div><strong>${CATALOG.collections.length} colecciones precargadas</strong><div class="muted">Fuentes oficiales de fabricantes · ${fullCatalog} checklist base completo por ahora.</div></div><button class="btn small" data-nav="catalog">Explorar</button></section>
@@ -166,7 +166,7 @@ function home(){
     <section class="sport-grid">${SPORTS.map(s=>`<button class="sport-card" data-filter-sport="${s}"><span>${sportIcon(s)}</span><strong>${sportLabel(s)}</strong><em>${counts[s]} carta${counts[s]===1?'':'s'}</em></button>`).join('')}</section>
     <div class="section-title"><h2>Últimas agregadas</h2></div>
     ${recent.length?`<section class="list">${recent.map(cardRow).join('')}</section>`:`<section class="card empty"><strong>La colección está vacía.</strong><br><br>Aquí solo registraremos las cartas que realmente vale la pena inventariar: Top Loader, One Touch y piezas relevantes.<br><br><button class="btn" data-nav="add">Agregar primera carta</button></section>`}
-    <div class="section-title"><h2>Respaldo</h2></div><section class="card backup-card"><div><strong>Protege tu inventario</strong><div class="muted">El respaldo JSON incluye los datos de las cartas. Las fotos permanecen en este dispositivo durante esta fase.</div></div><div class="backup-actions"><button class="btn secondary" id="importBtn">Importar</button><button class="btn" id="exportBtnInline">Exportar</button></div></section>`);
+    <div class="section-title"><h2>Respaldo</h2></div><section class="card backup-card"><div><strong>Protege tu inventario</strong><div class="muted">El respaldo privado incluye cartas y fotos. Importar agrega cartas nuevas sin reemplazar las que ya tienes.</div></div><div class="backup-actions"><button class="btn secondary" id="importBtn">Importar</button><button class="btn" id="exportBtnInline">Exportar</button></div></section>`);
 }
 
 function catalog(){
@@ -186,7 +186,7 @@ function catalogDetail(){
 }
 function catalogCardRow(c,row,index){
   const [number,player,team,rookie]=row; const owned=findOwnedCatalogCard(c.id,row);
-  return `<button class="catalog-card-row ${owned?'owned':''}" ${owned?`data-card="${esc(owned.id)}"`:`data-use-catalog-card="${esc(c.id)}" data-catalog-card-index="${index}"`}><span class="catalog-number">#${esc(number)}</span><span class="catalog-player"><strong>${esc(player)}</strong><em>${esc(team)}</em></span>${rookie?'<span class="badge gold">RC</span>':''}${owned?'<span class="catalog-owned">✓</span>':'<span class="catalog-plus">＋</span>'}</button>`;
+  return `<button class="catalog-card-row ${owned?'owned':''}" ${owned?`data-card="${esc(owned.id)}"`:`data-use-catalog-card="${esc(c.id)}" data-catalog-card-index="${index}"`}><span class="catalog-number">#${esc(number)}</span><span class="catalog-player"><strong>${esc(player)}</strong><em>${esc(team)}</em></span>${((Array.isArray(rookie)?rookie.includes("RC"):rookie))?'<span class="badge gold">RC</span>':''}${owned?'<span class="catalog-owned">✓</span>':'<span class="catalog-plus">＋</span>'}</button>`;
 }
 
 function collection(){
@@ -206,7 +206,7 @@ function seedFromCollection(id){
 }
 function seedFromCatalogCard(collectionId,index){
   const c=collectionById(collectionId), row=checklistFor(collectionId)[Number(index)]; if(!c||!row)return seedFromCollection(collectionId);
-  const [cardNumber,player,team,rookie]=row; return {...seedFromCollection(collectionId),cardNumber:String(cardNumber),player,team,rc:Boolean(rookie),catalogSubset:row[4]||'',catalogEntryKey:row[7]||'',...(row[6]?{parallel:row[6]}:{}),...(row[5] ? {auto:row[5]==='autograph'||row[5]==='autograph-relic',relic:row[5]==='autograph-relic'||row[5]==='relic',insert:row[5]==='insert',sp:/short print/i.test(row[4]||'')&&!/super short/i.test(row[4]||''),ssp:/super short/i.test(row[4]||'')} : {})};
+  const [cardNumber,player,team,rookie]=row; return {...seedFromCollection(collectionId),cardNumber:String(cardNumber),player,team,rc:Array.isArray(rookie)?rookie.includes("RC"):Boolean(rookie),catalogSubset:row[4]||'',catalogEntryKey:row[7]||'',...(row[6]?{parallel:row[6]}:{}),...(row[5] ? {auto:row[5]==='autograph'||row[5]==='autograph-relic',relic:row[5]==='autograph-relic'||row[5]==='relic',insert:row[5]==='insert',sp:/short print/i.test(row[4]||'')&&!/super short/i.test(row[4]||''),ssp:/super short/i.test(row[4]||'')} : {})};
 }
 function add(){return cardForm(null);}
 function edit(){const card=state.cards.find(c=>c.id===state.editId);if(!card){state.view='collection';state.editId=null;return collection();}return cardForm(card);}
