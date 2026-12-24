@@ -751,20 +751,179 @@
    "FC Internazionale Milano"
   ]
  ]
-]
+],
+ ["real-madrid", "https://cdn.shopify.com/s/files/1/0662/9749/5709/files/CheckList_T27Real_Madrid.pdf?v=1794496043", 24, [
+  ["1","Ibrahima Konaté","Real Madrid CF",false],
+  ["2","Éder Militão","Real Madrid CF",false],
+  ["3","Trent Alexander-Arnold","Real Madrid CF",false],
+  ["4","Marc Cucurella","Real Madrid CF",false],
+  ["5","Denzel Dumfries","Real Madrid CF",false],
+  ["6","Dean Huijsen","Real Madrid CF",false],
+  ["7","Jude Bellingham","Real Madrid CF",false],
+  ["8","Aurélien Tchouaméni","Real Madrid CF",false],
+  ["9","Eduardo Camavinga","Real Madrid CF",false],
+  ["10","Federico Valverde","Real Madrid CF",false],
+  ["11","Arda Güler","Real Madrid CF",false],
+  ["12","Bernardo Silva","Real Madrid CF",false],
+  ["13","Yan Diomandé","Real Madrid CF",false],
+  ["14","Thibaut Courtois","Real Madrid CF",false],
+  ["15","Jorge Cestero","Real Madrid CF",true],
+  ["16","Vini Jr.","Real Madrid CF",false],
+  ["17","Kylian Mbappé","Real Madrid CF",false],
+  ["18","Rodrygo","Real Madrid CF",false],
+  ["19","Felicia Schröder","Real Madrid CF",false],
+  ["20","Brahim Díaz","Real Madrid CF",false],
+  ["21","Carlos Espí","Real Madrid CF",true],
+  ["22","Enzo Alves","Real Madrid CF",true],
+  ["23","Athenea del Castillo","Real Madrid CF",false],
+  ["24","Linda Caicedo","Real Madrid CF",false],
+  ["25","Jude Bellingham","Real Madrid CF",false],
+  ["26","Kylian Mbappé","Real Madrid CF",false],
+  ["27","Vini Jr.","Real Madrid CF",false],
+  ["28","Ronaldo Nazário","Real Madrid CF",false],
+  ["29","Luka Modrić","Real Madrid CF",false],
+  ["GV-1","Trent Alexander-Arnold","Real Madrid CF",false],
+  ["GV-2","Kylian Mbappé","Real Madrid CF",false],
+  ["GV-3","Vini Jr.","Real Madrid CF",false],
+  ["GV-4","Karim Benzema","Real Madrid CF",false],
+  ["GV-5","Rodrygo","Real Madrid CF",false],
+  ["GV-6","Toni Kroos","Real Madrid CF",false],
+  ["GV-7","Ángel Di María","Real Madrid CF",false],
+  ["GV-8","Kaká","Real Madrid CF",false],
+  ["GV-9","Arda Güler","Real Madrid CF",false],
+  ["GV-10","Eduardo Camavinga","Real Madrid CF",false],
+  ["BC-CS","Clarence Seedorf","Real Madrid CF",false],
+  ["BC-FR","Fernando Redondo","Real Madrid CF",false],
+  ["BC-IK","Iker Casillas","Real Madrid CF",false],
+  ["BC-JC","Jorge Cestero","Real Madrid CF",true],
+  ["BC-KB","Karim Benzema","Real Madrid CF",false],
+  ["BC-MA","Marco Asensio","Real Madrid CF",false],
+  ["BC-MM","María Méndez","Real Madrid CF",false],
+  ["BC-TC","Thibaut Courtois","Real Madrid CF",false],
+  ["BC-VJ","Vini Jr.","Real Madrid CF",false],
+  ["BC-VV","Rafael van der Vaart","Real Madrid CF",false]
+ ]],
+ ["liverpool", "https://cdn.sanity.io/files/hj34sz77/production/15fce0ac5453f8773e2ffc0a6d9d97cd30014c0d.pdf", 23, [
+  ["1","Alisson Becker","Liverpool FC",false],
+  ["2","Virgil van Dijk","Liverpool FC",false],
+  ["3","Ronald Araújo","Liverpool FC",false],
+  ["4","Jérémy Jacquet","Liverpool FC",true],
+  ["5","Joe Gomez","Liverpool FC",false],
+  ["6","Milos Kerkez","Liverpool FC",false],
+  ["7","Giovanni Leoni","Liverpool FC",false],
+  ["8","Jeremie Frimpong","Liverpool FC",false],
+  ["9","Florian Wirtz","Liverpool FC",false],
+  ["10","Wataru Endō","Liverpool FC",false],
+  ["11","Dominik Szoboszlai","Liverpool FC",false],
+  ["12","Alexis Mac Allister","Liverpool FC",false],
+  ["13","Kostas Tsimikas","Liverpool FC",false],
+  ["14","Ryan Gravenberch","Liverpool FC",false],
+  ["15","Trey Nyoni","Liverpool FC",false],
+  ["16","Alexander Isak","Liverpool FC",false],
+  ["17","Cody Gakpo","Liverpool FC",false],
+  ["18","Hugo Ekitike","Liverpool FC",false],
+  ["19","Rio Ngumoha","Liverpool FC",false],
+  ["20","Federico Chiesa","Liverpool FC",false],
+  ["21","Lewis Koumas","Liverpool FC",false],
+  ["22","Víctor Muñoz","Liverpool FC",false],
+  ["23","Bradley Barcola","Liverpool FC",false],
+  ["24","Mohamed Salah","Liverpool FC",false],
+  ["25","Steven Gerrard","Liverpool FC",false],
+  ["26","Robbie Fowler","Liverpool FC",false],
+  ["27","Dominik Szoboszlai","Liverpool FC",false],
+  ["28","Jamie Carragher","Liverpool FC",false],
+  ["29","Ryan Gravenberch","Liverpool FC",false],
+  ["GV-1","Mohamed Salah","Liverpool FC",false],
+  ["GV-2","Virgil van Dijk","Liverpool FC",false],
+  ["GV-3","Steven Gerrard","Liverpool FC",false],
+  ["GV-4","Luis Suárez","Liverpool FC",false],
+  ["GV-5","Sadio Mané","Liverpool FC",false],
+  ["GV-6","Alexander Isak","Liverpool FC",false],
+  ["GV-7","Hugo Ekitike","Liverpool FC",false],
+  ["GV-8","Roberto Firmino","Liverpool FC",false],
+  ["GV-9","Philippe Coutinho","Liverpool FC",false],
+  ["GV-10","Rio Ngumoha","Liverpool FC",false],
+  ["BC-CI","Djibril Cissé","Liverpool FC",false],
+  ["BC-DK","Dirk Kuyt","Liverpool FC",false],
+  ["BC-GM","Giorgi Mamardashvili","Liverpool FC",false],
+  ["BC-JF","Jeremie Frimpong","Liverpool FC",false],
+  ["BC-JR","Jamie Redknapp","Liverpool FC",false],
+  ["BC-MB","Milan Baroš","Liverpool FC",false],
+  ["BC-MS","Mohamed Salah","Liverpool FC",false],
+  ["BC-SG","Steven Gerrard","Liverpool FC",false],
+  ["BC-TN","Trey Nyoni","Liverpool FC",false],
+  ["BC-YB","Yossi Benayoun","Liverpool FC",false]
+ ]],
+ ["barcelona", "https://cdn.shopify.com/s/files/1/0662/9749/5709/files/CheckList_T27Barcelona.pdf?v=1794495849", 24, [
+  ["1","Alejandro Balde","FC Barcelona",false],
+  ["2","Pau Cubarsí","FC Barcelona",false],
+  ["3","Jules Koundé","FC Barcelona",false],
+  ["4","Xavi Espart","FC Barcelona",true],
+  ["5","Ebrima Tunkara","FC Barcelona",true],
+  ["6","Gavi","FC Barcelona",false],
+  ["7","Pedri","FC Barcelona",false],
+  ["8","Fermín López","FC Barcelona",false],
+  ["9","Dani Olmo","FC Barcelona",false],
+  ["10","Frenkie de Jong","FC Barcelona",false],
+  ["11","Marc Bernal","FC Barcelona",false],
+  ["12","Rodri","FC Barcelona",false],
+  ["13","Juan Hernández","FC Barcelona",true],
+  ["14","Jesse Bisiwu","FC Barcelona",true],
+  ["15","Lamine Yamal","FC Barcelona",false],
+  ["16","Anthony Gordon","FC Barcelona",false],
+  ["17","Raphinha","FC Barcelona",false],
+  ["18","Roony Bardghji","FC Barcelona",false],
+  ["19","Karim Adeyemi","FC Barcelona",false],
+  ["20","Hamza Abdelkarim","FC Barcelona",true],
+  ["21","Clara Serrajordi","FC Barcelona Femení",false],
+  ["22","Vicky López","FC Barcelona Femení",false],
+  ["23","Ewa Pajor","FC Barcelona Femení",false],
+  ["24","Aitana Bonmatí","FC Barcelona Femení",false],
+  ["25","Lionel Messi","FC Barcelona",false],
+  ["26","Raphinha","FC Barcelona",false],
+  ["27","Lamine Yamal","FC Barcelona",false],
+  ["28","Neymar Jr","FC Barcelona",false],
+  ["29","Ronaldinho","FC Barcelona",false],
+  ["GV-1","Lamine Yamal","FC Barcelona",false],
+  ["GV-2","Andrés Iniesta","FC Barcelona",false],
+  ["GV-3","Xavi Hernández","FC Barcelona",false],
+  ["GV-4","Gavi","FC Barcelona",false],
+  ["GV-5","Ronaldo Nazário","FC Barcelona",false],
+  ["GV-6","Pedri","FC Barcelona",false],
+  ["GV-7","Alexia Putellas","FC Barcelona Femení",false],
+  ["GV-8","David Villa","FC Barcelona",false],
+  ["GV-9","Luis Suárez","FC Barcelona",false],
+  ["GV-10","Lionel Messi","FC Barcelona",false],
+  ["BC-AS","Alexis Sánchez","FC Barcelona",false],
+  ["BC-EA","Eric Abidal","FC Barcelona",false],
+  ["BC-EP","Ewa Pajor","FC Barcelona Femení",false],
+  ["BC-IK","Ivan Rakitić","FC Barcelona",false],
+  ["BC-KN","Kika Nazareth","FC Barcelona Femení",false],
+  ["BC-LM","Lionel Messi","FC Barcelona",false],
+  ["BC-LY","Lamine Yamal","FC Barcelona",false],
+  ["BC-PC","Phillip Cocu","FC Barcelona",false],
+  ["BC-PG","Patricia Guijarro","FC Barcelona Femení",false],
+  ["BC-RB","Roony Bardghji","FC Barcelona",false]
+ ]]
 ];
+  const clubNames = {'real-madrid':'Real Madrid', liverpool:'Liverpool FC', barcelona:'FC Barcelona'};
   for(const [club,url,firstTeam,entries] of sets){
     const id='topps-'+club+'-collector-tin-2026-27';
-    const c=catalog.collections.find(x=>x.id===id);
+    let c=catalog.collections.find(x=>x.id===id);
+    if(!c && clubNames[club]){
+      const name=clubNames[club]+' Collector Tin 2026/27';
+      c={id,name,shortName:name,sport:'Soccer',manufacturer:'Topps',sourceUrl:url};
+      catalog.collections.push(c);
+    }
     if(!c) continue;
     const rows=catalog.checklists[id] ||= [];
-    for(const [number,player,team] of entries){
+    for(const [number,player,team,rookie=false] of entries){
       const auto=number.startsWith('BC-'), insert=number.startsWith('GV-');
       const subset=auto?'First Team Autographs':insert?'Gold Vault Limited Edition':Number(number)<=firstTeam?'First Team':'For The Badge';
       const type=auto?'autograph':insert?'insert':'base';
       const key=id+':'+number;
       if(rows.some(r=>r[7]===key || (String(r[0])===number && r[1]===player && r[5]===type && r[4]===subset))) continue;
-      rows.push([number,player,team,false,subset,type,'',key]);
+      rows.push([number,player,team,rookie,subset,type,'',key]);
     }
     Object.assign(c,{year:'2026/27',checklistUrl:url,coverage:'base-complete',baseCount:29,expandedCount:rows.length,checklistCount:rows.length});
   }
