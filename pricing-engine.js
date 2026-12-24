@@ -64,6 +64,7 @@
       }
       for(const k of [...url.searchParams.keys()])if(/^utm_|^(gclid|fbclid)$/i.test(k))url.searchParams.delete(k);
       url.searchParams.sort();
+      url.hash='';
       return url.href;
     } catch {return '';}
   }
@@ -88,13 +89,16 @@
       return { estimateMxn: override, lowMxn: override, highMxn: override, confidence: 'custom', guide, comps, basis: 'custom' };
     }
 
-    const points = comps.map(comp => ({
+    const exactComps = comps.filter(comp => comp.quality === 'exact');
+    const guideMxn = num(guide?.estimateMxn);
+    const guideValue = guideMxn > 0 ? guideMxn : usdToMxn(guide?.estimateUsd);
+    const basis = exactComps.length ? 'exact-sales' : guideValue > 0 ? 'guide' : 'similar-sales';
+    const usedSales = basis === 'exact-sales' ? exactComps : basis === 'similar-sales' ? comps : [];
+    const points = usedSales.map(comp => ({
       value: compToMxn(comp),
-      weight: recencyWeight(comp.date) * qualityWeight(comp.quality),
-      kind: 'comp'
+      weight: recencyWeight(comp.date) * qualityWeight(comp.quality)
     }));
-    if (guide?.estimateUsd) points.push({ value: usdToMxn(guide.estimateUsd), weight: comps.length ? 0.7 : 1, kind: 'guide' });
-    if (guide?.estimateMxn) points.push({ value: num(guide.estimateMxn), weight: comps.length ? 0.7 : 1, kind: 'guide' });
+    if (basis === 'guide') points.push({value:guideValue,weight:1});
 
     if (!points.length) {
       const manual = toManualMxn(card);
@@ -112,13 +116,14 @@
       highMxn = Math.max(...points.map(x => x.value));
     }
 
-    const exact = comps.filter(c => c.quality === 'exact').length;
-    let confidence = guide?.confidence || 'low';
-    if (exact >= 5) confidence = 'high';
-    else if (exact >= 3 || comps.length >= 4) confidence = 'medium';
-    else if (comps.length) confidence = 'low';
+    const recentExact = exactComps.filter(c => Date.now() - Date.parse(c.date) <= 90 * DAY).length;
+    let confidence = 'low';
+    if (basis === 'exact-sales' && recentExact >= 5) confidence = 'high';
+    else if (basis === 'exact-sales' && recentExact >= 3) confidence = 'medium';
+    else if (basis === 'guide' && guide?.confidence) confidence = guide.confidence;
 
-    return { estimateMxn, lowMxn, highMxn, confidence, guide, comps, basis: comps.length ? 'comps' : 'guide' };
+    return { estimateMxn, lowMxn, highMxn, confidence, guide, comps, basis, usedSales };
+
   }
 
   function toManualMxn(card) {
@@ -152,7 +157,8 @@
     if (!result) return 'Sin estimación';
     if (result.basis === 'custom') return 'Valor personalizado';
     if (result.basis === 'manual') return 'Valor manual registrado';
-    if (result.basis === 'comps') return `${result.comps.length} comparable${result.comps.length === 1 ? '' : 's'} registrado${result.comps.length === 1 ? '' : 's'}`;
+    if (result.basis === 'exact-sales') return `Coincidencias exactas registradas (${result.usedSales.length})`;
+    if (result.basis === 'similar-sales') return `Ventas de cartas similares (${result.usedSales.length})`;
     if (result.guide?.source) return `${result.guide.source} · historial de ventas`;
     return 'Mercado';
   }
@@ -190,8 +196,8 @@
     }
 
     const range = result.highMxn > result.lowMxn ? `${marketMoney(result.lowMxn)}–${marketMoney(result.highMxn)}` : '';
-    const guideUsd = result.guide?.estimateUsd ? `US ${money(result.guide.estimateUsd, 'USD')}` : '';
-    const checked = result.guide?.checkedAt ? new Date(`${result.guide.checkedAt}T12:00:00`).toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'}) : '';
+    const guideUsd = result.basis === 'guide' && result.guide?.estimateUsd ? `US ${money(result.guide.estimateUsd, 'USD')}` : '';
+    const checked = result.basis === 'guide' && result.guide?.checkedAt ? new Date(`${result.guide.checkedAt}T12:00:00`).toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'}) : '';
     return `<section class="market-panel"><div class="market-panel-head"><div><div class="eyebrow">ESTIMACIÓN DE MERCADO</div><div class="market-main-value">${marketMoney(result.estimateMxn)}</div></div><span class="market-confidence ${confidenceClass(result.confidence)}">Confianza ${confidenceLabel(result.confidence)}</span></div>${range ? `<div class="market-range">Rango observado <strong>${range}</strong></div>` : ''}<div class="market-source-row"><span>${esc(cardSourceSummary(result))}</span>${guideUsd ? `<strong>${esc(guideUsd)}</strong>` : ''}</div>${checked ? `<div class="muted tiny">Fuente revisada: ${esc(checked)} · FX provisional ${FX_USD_MXN} MXN/USD</div>` : `<div class="muted tiny">FX provisional ${FX_USD_MXN} MXN/USD</div>`}<div class="market-actions"><button class="btn" id="openMarketModal">Ventas y cálculo</button><a class="btn secondary link-btn" href="${esc(ebaySoldUrl(card))}" target="_blank" rel="noopener">Buscar ventas ↗</a>${result.guide?.sourceUrl ? `<a class="btn secondary link-btn" href="${esc(result.guide.sourceUrl)}" target="_blank" rel="noopener">Fuente ↗</a>` : ''}</div></section>`;
   }
 
@@ -281,7 +287,7 @@
     modal.querySelectorAll('[data-close-market]').forEach(el => el.addEventListener('click', () => modal.remove()));
     const note=document.createElement('p');
     note.className='muted';
-    note.textContent='Ventas declaradas por el usuario. Se cuentan '+usableSales(comps).length+' de '+comps.length+'. Se excluyen duplicados y registros sin fecha válida, precio positivo, moneda admitida o enlace HTTPS. El enlace no acredita la venta.';
+    note.textContent='Ventas declaradas por el usuario. El cálculo usa '+(result?.usedSales?.length||0)+' de '+comps.length+' registros. Se excluyen duplicados y registros sin fecha válida, precio positivo, moneda admitida o enlace HTTPS. El enlace no acredita la venta.';
     modal.querySelector('#marketCompForm').before(note);
     modal.querySelector('#marketCompForm')?.addEventListener('submit', e => {
       e.preventDefault();
