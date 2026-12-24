@@ -265,9 +265,13 @@ function detail(){
 }
 function meta(label,value){return value?`<div class="meta-row"><span>${label}</span><strong>${esc(value)}</strong></div>`:'';}
 async function hydrateDetailPhotos(cardId){
-  for(const side of ['front','back']){
-    const blob=await getPhoto(cardId,side); if(!blob)continue;
-    const slot=document.querySelector(`#${side}PhotoSlot`); if(!slot)continue;
+  const slots = ['front','back'].map(side => [side, document.querySelector(`#${side}PhotoSlot`)]);
+  for(const [side,slot] of slots){
+    if (!slot) continue;
+    if (!slot.isConnected || state.view !== 'detail' || state.selectedId !== cardId) return;
+    const blob=await getPhoto(cardId,side);
+    if (!slot.isConnected || state.view !== 'detail' || state.selectedId !== cardId) return;
+    if(!blob)continue;
     const img=slot.querySelector('img'), empty=slot.querySelector('.photo-empty'), url=URL.createObjectURL(blob);
     img.src=url; img.hidden=false; if(empty)empty.hidden=true; img.onload=()=>setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
@@ -331,5 +335,3 @@ function bind(){
 }
 
 render();
-
-
