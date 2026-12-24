@@ -143,10 +143,13 @@
     if (state.view !== 'detail' || !state.selectedId) return;
     const card = state.cards.find(c => c.id === state.selectedId);
     if (!card) return;
+    const originalSlot = document.querySelector('#frontPhotoSlot');
+    if (!originalSlot) return;
     try {
       const localFront = await getPhoto(card.id, 'front');
       if (localFront) return;
     } catch {}
+    if (!originalSlot.isConnected || state.view !== 'detail' || state.selectedId !== card.id) return;
     const visual = card.referenceImageUrl
       ? {
           front: card.referenceImageUrl,
@@ -155,7 +158,7 @@
           sourcePage: card.referenceImageSourcePage || '',
           label: card.referenceImageLabel || ''
         }
-      : visualFor(card.catalogCollectionId, card.cardNumber, true, card.catalogEntryKey);
+      : window.CSVisual.resolve(card.catalogCollectionId, card.cardNumber, card.parallel, card.catalogEntryKey, card.player);
     if (!visual?.front) return;
     const slot = document.querySelector('#frontPhotoSlot');
     if (!slot) return;
@@ -216,5 +219,3 @@
 
   render();
 })();
-
-
