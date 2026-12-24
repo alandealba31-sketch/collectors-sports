@@ -36,3 +36,22 @@ test('Tin checklists keep parallel records and support repeat loading',()=>{
     assert.equal(rows.filter(r=>r[5]==='insert').length,10);
   }
 });
+
+test('Official tins create independent editions with stable entries and Rookie flags',()=>{
+  const prior={id:'topps-real-madrid-collector-tin-2025-26',year:'2025/26'};
+  const catalog={collections:[prior],checklists:{[prior.id]:[['1','Previous edition']]}};
+  for(let i=0;i<2;i++)vm.runInNewContext(fs.readFileSync('catalog-tins-12.js','utf8'),{window:{CS_CATALOG:catalog}});
+  assert.equal(catalog.collections.length,4);
+  assert.equal(catalog.checklists[prior.id].length,1);
+  for(const [club,rookies] of [['real-madrid',4],['liverpool',1],['barcelona',5]]){
+    const id='topps-'+club+'-collector-tin-2026-27';
+    const rows=catalog.checklists[id];
+    assert.equal(rows.length,49);
+    assert.equal(rows.filter(r=>r[5]==='base').length,29);
+    assert.equal(rows.filter(r=>r[5]==='insert').length,10);
+    assert.equal(rows.filter(r=>r[5]==='autograph').length,10);
+    assert.equal(rows.filter(r=>r[3]).length,rookies);
+    assert.equal(new Set(rows.map(r=>r[7])).size,49);
+    assert.match(catalog.collections.find(c=>c.id===id).checklistUrl,/\.pdf/);
+  }
+});
