@@ -35,3 +35,24 @@ test('search finds accents and variants without changing original checklist inde
 test('different collection starts with all entries',()=>{
   assert.equal(select('missing','','other').rows.length,3);
 });
+
+test('catalog rendering keeps the selected variant and repairs unambiguous legacy indexes',()=>{
+  const runtime = readFileSync('catalog-runtime.js', 'utf8');
+  function button(number, player, index) {
+    return {
+      dataset: {useCatalogCard:'demo', catalogCardIndex:index},
+      querySelector: selector => ({textContent: selector === '.catalog-number' ? '#'+number : player})
+    };
+  }
+  const gold = button('001', 'Aléx', '1');
+  const ambiguous = button('001', 'Aléx', undefined);
+  const insert = button('GV-1', 'Bea', undefined);
+  const document = {querySelectorAll:()=>[gold,ambiguous,insert],documentElement:{}};
+  runInNewContext(runtime,{
+    document,window:{CS_CATALOG:{checklists:{demo:checklist}}},
+    MutationObserver: class { observe(){} }
+  });
+  assert.equal(gold.dataset.catalogCardIndex,'1');
+  assert.equal(ambiguous.dataset.catalogCardIndex,undefined);
+  assert.equal(insert.dataset.catalogCardIndex,'2');
+});
