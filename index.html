@@ -43,7 +43,7 @@
   <script src="catalog-owned-batch6.js?v=12b"></script>
   <script src="catalog-owned-batch8.js?v=12b"></script>
   <script src="catalog-owned-batch9.js?v=12b"></script>
-  <script src="catalog-runtime.js?v=09a"></script>
+  <script src="catalog-runtime.js?v=12d"></script>
   <script src="catalog-now.js?v=12b"></script>
   <script src="catalog-now-extra.js?v=12b"></script>
   <script src="catalog-v11-fixes.js?v=12b"></script>
@@ -83,7 +83,7 @@
   <script src="catalog-pokemon.js?v=12c"></script>
   <script src="market-seed.js?v=09a"></script>
   <script src="app-v05.js?v=12c"></script>
-  <script src="app-v06-addon.js?v=12c"></script>
+  <script src="app-v06-addon.js?v=12d"></script>
   <script src="app-v06-polish.js?v=09a"></script>
   <script src="app-v06-fix.js?v=09a"></script>
   <script src="pricing-engine.js?v=09a"></script>
@@ -100,7 +100,7 @@
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', async () => {
         try {
-          const registration = await navigator.serviceWorker.register('./sw.js?v=12c', { updateViaCache: 'none' });
+          const registration = await navigator.serviceWorker.register('./sw.js?v=12d', { updateViaCache: 'none' });
           await registration.update();
         } catch (error) { console.warn('Service worker update failed', error); }
       });
