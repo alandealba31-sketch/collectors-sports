@@ -8,8 +8,11 @@
       const checklist = catalog.checklists?.[collectionId] || [];
       const numberText = button.querySelector('.catalog-number')?.textContent?.replace('#','').trim();
       const playerText = button.querySelector('.catalog-player strong')?.textContent?.trim();
-      const idx = checklist.findIndex(row => String(row[0]) === String(numberText) && String(row[1]) === String(playerText));
-      if (idx >= 0) button.dataset.catalogCardIndex = String(idx);
+      const matches = row => row && String(row[0]) === numberText && String(row[1]) === playerText;
+      const currentIndex = Number(button.dataset.catalogCardIndex);
+      if (matches(checklist[currentIndex])) return;
+      const candidates = checklist.flatMap((row, index) => matches(row) ? [index] : []);
+      if (candidates.length === 1) button.dataset.catalogCardIndex = String(candidates[0]);
     });
   }
 
@@ -23,3 +26,4 @@
   });
   observer.observe(document.documentElement, {subtree:true, childList:true});
 })();
+
