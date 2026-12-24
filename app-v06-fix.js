@@ -70,6 +70,8 @@
     if (state.view !== 'detail' || !state.selectedId) return;
     const card = state.cards.find(c => c.id === state.selectedId);
     if (!card) return;
+    const originalSlot = document.querySelector('#frontPhotoSlot');
+    if (!originalSlot) return;
 
     // A photo of the user's actual specimen always has priority over the catalog image.
     try {
@@ -77,6 +79,7 @@
       if (local) return;
     } catch {}
 
+    if (!originalSlot.isConnected || state.view !== 'detail' || state.selectedId !== card.id) return;
     const cached = cachedFrontFor(card);
     if (!cached) return;
     const slot = document.querySelector('#frontPhotoSlot');
