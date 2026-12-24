@@ -15,3 +15,31 @@ test('invalid evidence cannot influence prices',()=>{
  for(const x of [{date:'2025-02-29'},{date:'2025-03-03'},{url:''},{url:'http://example.org'},{currency:'EUR'},{price:0}])assert.equal(count(x),0);
  assert.equal(count({price:0},{}),1);
 });
+
+function estimate(comps, guide={estimateUsd:100}, extra={}){
+ const context={...ctx,MARKET:{guides:{'set|001|base|ungraded':guide}},FX_USD_MXN:20,DAY:86400000};
+ const body=code.slice(code.indexOf('  function norm'),code.indexOf('  function confidenceLabel'));
+ vm.runInNewContext(body,context);
+ return context.estimateFor({catalogCollectionId:'set',cardNumber:'001',marketComps:comps,...extra});
+}
+function comparable(price,quality,date,id=1){
+ return {...sale,price,currency:'MXN',quality,date,url:'https://example.org/sold/'+id};
+}
+test('separates exact comparables from guides, related sales and manual overrides',()=>{
+ const date=new Date(Date.now()-86400000).toISOString().slice(0,10);
+ const exact=comparable(500,'exact',date), close=comparable(6000,'close',date,2);
+ const result=estimate([exact,close],{estimateUsd:100,estimateMxn:2400});
+ assert.equal(result.estimateMxn,500);
+ assert.equal(result.usedSales.length,1);
+ assert.equal(estimate([close],{estimateUsd:100,estimateMxn:2400}).estimateMxn,2400);
+ assert.equal(estimate([close],null).basis,'similar-sales');
+ assert.equal(estimate([exact],null,{marketOverrideMxn:200}).estimateMxn,200);
+ assert.equal(estimate([],null,{currentValue:124,currency:'MXN'}).estimateMxn,124);
+});
+test('old exact sales and recent loose matches do not raise confidence',()=>{
+ const date=new Date(Date.now()-86400000).toISOString().slice(0,10);
+ const rows=Array.from({length:5},(_,i)=>comparable(500+i,'exact','2020-01-01',i));
+ assert.equal(estimate(rows).confidence,'low');
+ assert.equal(estimate(rows.map(x=>({...x,date}))).confidence,'high');
+ assert.equal(estimate(rows.map(x=>({...x,date,quality:'broad'})),null).confidence,'low');
+});
