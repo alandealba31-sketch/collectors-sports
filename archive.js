@@ -25,29 +25,45 @@
   const canon=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
   function similar(a,b){
     if(canon(a.sport)!==canon(b.sport)||canon(a.player)!==canon(b.player))return false;
-    if(a.serial && b.serial && a.serial===b.serial && !a.serial.includes('?'))return true;
-    return canon(a.product)===canon(b.product)&&canon(a.cardNumber)===canon(b.cardNumber)&&
-      canon(a.parallel)===canon(b.parallel)&&canon(a.serial)===canon(b.serial);
+    const aCode=canon(a.cardNumber).replace(/^#/,'');
+    const bCode=canon(b.cardNumber).replace(/^#/,'');
+    const serial=canon(a.serial);
+    if(serial!==canon(b.serial)||serial.includes('?'))return false;
+    if(a.catalogCollectionId && b.catalogCollectionId && a.catalogCollectionId!==b.catalogCollectionId)return false;
+    if(a.catalogEntryKey && b.catalogEntryKey && a.catalogEntryKey!==b.catalogEntryKey)return false;
+    if(a.year && b.year && canon(a.year).replace(/[-–]/g,'/')!==canon(b.year).replace(/[-–]/g,'/'))return false;
+    const sameCatalog=a.catalogCollectionId && a.catalogCollectionId===b.catalogCollectionId;
+    const sameProduct=canon(a.product) && canon(a.product)===canon(b.product);
+    return Boolean((sameCatalog||sameProduct) && aCode && aCode===bCode && canon(a.parallel)===canon(b.parallel));
+  }
+  function planMerge(current,incoming){
+    const ids=new Set(current.map(card=>card.id));
+    const excelIds=new Set(current.map(card=>canon(card.excelId)).filter(Boolean));
+    const extra=[];
+    let possible=0, existing=0;
+    for(const card of incoming){
+      if(!card || !/^[\w-]{1,120}$/.test(card.id)||typeof card.player!=='string'||typeof card.sport!=='string')throw Error();
+      const excelId=canon(card.excelId);
+      if(ids.has(card.id)||(excelId && excelIds.has(excelId))){existing++;continue;}
+      if(current.some(other=>similar(other,card))||extra.some(other=>similar(other,card))){possible++;continue;}
+      ids.add(card.id);
+      if(excelId)excelIds.add(excelId);
+      extra.push(card);
+    }
+    return {extra,possible,existing};
   }
   async function merge(file){
     const data=JSON.parse(await file.text());
     if(data.app!=='Collectors Sports'||!Array.isArray(data.cards))throw Error();
-    const ids=new Set(state.cards.map(c=>c.id));
-    const extra=[];
-    let possible=0;
-    for(const card of data.cards){
-      if(!card || !/^[\w-]{1,120}$/.test(card.id)||typeof card.player!=='string'||typeof card.sport!=='string')throw Error();
-      if(ids.has(card.id))continue;
-      ids.add(card.id);
-      if(state.cards.some(c=>similar(c,card))){possible++;continue;}
+    const {extra,possible,existing}=planMerge(state.cards,data.cards);
+    for(const card of extra){
       for(const key of ['sourceUrl','referenceImageUrl','referenceImageSourcePage']){
         if(card[key]&&!/^https:\/\//.test(card[key]))delete card[key];
       }
       if(!Array.isArray(card.marketComps))delete card.marketComps;
       for(const sale of card.marketComps||[])if(sale.url&&!/^https:\/\//.test(sale.url))delete sale.url;
-      extra.push(card);
     }
-    const report=extra.length+' nuevas · '+possible+' posibles duplicados omitidos · '+(data.cards.length-extra.length-possible)+' ID existentes.';
+    const report=extra.length+' nuevas · '+possible+' posibles duplicados omitidos · '+existing+' ID existentes (app o Excel).';
     if(!extra.length){alert(report);return;}
     if(!confirm(report+' Se conservarán tus cartas actuales. ¿Agregar las nuevas?'))return;
     const before=JSON.stringify(state.cards);
