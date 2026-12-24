@@ -58,12 +58,15 @@
     if (state.view !== 'detail' || !state.selectedId) return;
     const card = state.cards.find(c => c.id === state.selectedId);
     if (!card) return;
+    const originalSlot = document.querySelector('#frontPhotoSlot');
+    if (!originalSlot) return;
 
     try {
       const ownPhoto = await getPhoto(card.id, 'front');
       if (ownPhoto) return;
     } catch {}
 
+    if (!originalSlot.isConnected || state.view !== 'detail' || state.selectedId !== card.id) return;
     const explicit = card.referenceImageUrl && ['exact','reference'].includes(card.referenceImageKind)
       ? { front: card.referenceImageUrl, kind: card.referenceImageKind }
       : verifiedCardVisual(card);
@@ -106,4 +109,3 @@
 
   render();
 })();
-
