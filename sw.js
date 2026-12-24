@@ -1,8 +1,8 @@
-const CACHE='collectors-sports-v12d';
+const CACHE='collectors-sports-v12e';
 const IMAGE_CACHE='collectors-sports-images-v6';
 const CORE=[
   './archive.js?v=12b',
-  './catalog-tins-12.js?v=12c',
+  './catalog-tins-12.js?v=12e',
   './v05.css?v=09a','./v06.css?v=09a','./v06-polish.css?v=09a','./v07.css?v=09a','./catalog-owned-priority-expanded.js?v=12b',
   './','./index.html','./styles.css?v=12b','./mobile-background.css?v=12b','./card-visuals.css?v=12b',
   './catalog.js?v=09a','./catalog-extra.js?v=09a','./catalog-imported.js?v=12b','./catalog-tennis.js?v=12b','./catalog-premier.js?v=12b',
@@ -15,4 +15,3 @@ async function safeCachePut(cache,request,response){try{await cache.put(request,
 self.addEventListener('install',event=>{self.skipWaiting();event.waitUntil(caches.open(CACHE).then(async cache=>{await cache.add('./index.html');await Promise.allSettled(CORE.filter(url=>url!=='./index.html').map(url=>cache.add(url)));}));});
 self.addEventListener('activate',event=>{event.waitUntil(Promise.all([self.clients.claim(),caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("collectors-sports-v")&&k!==CACHE&&k!==IMAGE_CACHE).map(k=>caches.delete(k))))]));});
 self.addEventListener('fetch',event=>{if(event.request.method!=='GET')return;const url=new URL(event.request.url);if(url.origin===self.location.origin){event.respondWith(fetch(event.request).then(response=>{if(response&&response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>safeCachePut(cache,event.request,copy)));}return response;}).catch(()=>caches.match(event.request)));return;}const imageHost=['images.topps.com','cdn.shopify.com','hobbyscan-images-prod.s3.us-east-2.amazonaws.com','i.ebayimg.com','http2.mlstatic.com','m.media-amazon.com','images-na.ssl-images-amazon.com','media.mycardfolio.com'].includes(url.hostname);if(imageHost){event.respondWith(caches.open(IMAGE_CACHE).then(async cache=>{const cached=await cache.match(event.request);try{const response=await fetch(event.request);if(response&&(response.ok||response.type==='opaque'))event.waitUntil(safeCachePut(cache,event.request,response.clone()));return response;}catch(error){if(cached)return cached;throw error;}}));return;}event.respondWith(fetch(event.request).catch(()=>caches.match(event.request)));});
-
