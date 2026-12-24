@@ -20,8 +20,10 @@
     const backSlot = document.querySelector('#backPhotoSlot');
     if (!gallery || !backSlot) return;
 
+    const cardId = state.selectedId;
     let back = null;
-    try { back = await getPhoto(state.selectedId, 'back'); } catch {}
+    try { back = await getPhoto(cardId, 'back'); } catch {}
+    if (!gallery.isConnected || state.view !== 'detail' || state.selectedId !== cardId) return;
 
     if (!back) {
       gallery.classList.add('single-photo');
