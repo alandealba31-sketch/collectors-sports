@@ -87,16 +87,38 @@
   const words = value => canon(value).replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean);
   const personKey = value => words(value).join(' ');
   const numberKey = value => canon(value).replace(/^#/,'');
+  function seasonRange(value){
+    const range=String(value??'').match(/\b(20\d{2}|\d{2})\s*[-/–—]\s*(20\d{2}|\d{2})\b/);
+    if(!range)return null;
+    const start=Number(range[1])+(range[1].length===2?2000:0);
+    const end=Number(range[2])+(range[2].length===2?2000:0);
+    return end===start+1 ? {start,end} : null;
+  }
+  function edition(year,product){
+    const explicit=seasonRange(year)||seasonRange(product);
+    if(explicit)return explicit;
+    const calendar=String(year??'').trim().match(/^20\d{2}$/);
+    return calendar ? {start:Number(calendar[0]),end:null} : null;
+  }
+  function editionsConflict(saved,candidate){
+    if(!saved||!candidate)return false;
+    if(saved.end&&candidate.end)return saved.start!==candidate.start;
+    if(!saved.end&&!candidate.end)return saved.start!==candidate.start;
+    const range=saved.end?saved:candidate;
+    const year=(saved.end?candidate:saved).start;
+    return year<range.start||year>range.end;
+  }
   function indexCatalogPlayers(catalog){
     const players=new Map();
     for(const collection of catalog.collections){
       const tokens=new Set(words([collection.id,collection.name,collection.year].join(' ')));
+      const season=edition(collection.year,collection.name);
       for(const [index,row] of (catalog.checklists[collection.id]||[]).entries()){
         const player=personKey(row[1]);
         if(!player)continue;
         const key=collection.sport+'|'+player;
         if(!players.has(key))players.set(key,[]);
-        players.get(key).push({collection,index,row,tokens,number:row[0],player:row[1],subset:row[4]});
+        players.get(key).push({collection,index,row,tokens,season,number:row[0],player:row[1],subset:row[4]});
       }
     }
     return players;
@@ -105,12 +127,12 @@
   function excelCandidates(card,catalog,players=indexCatalogPlayers(catalog)){
     const number=numberKey(card.excelNumber??card.cardNumber);
     const product=new Set(words(card.product));
-    const year=String(card.year||'').match(/^\d{4}/)?.[0];
+    const savedEdition=edition(card.year,card.product);
     const matches=[];
     for(const entry of players.get(card.sport+'|'+personKey(card.player))||[]){
-      const {collection,tokens,...match}=entry;
+      const {collection,tokens,season,...match}=entry;
       if(number && numberKey(match.number)!==number)continue;
-      if(year && /^\d{4}/.test(collection.year) && !tokens.has(year))continue;
+      if(editionsConflict(savedEdition,season))continue;
       const overlap=[...product].filter(w=>tokens.has(w)).length;
       if(!number && overlap<2)continue;
       matches.push({collection,...match,overlap});
@@ -119,7 +141,8 @@
   }
   function hasCatalogLink(card,catalog){
     const rows=catalog.checklists[card.catalogCollectionId];
-    if(!card.catalogCollectionId || !rows || !catalog.collections.some(c=>c.id===card.catalogCollectionId))return false;
+    const collection=catalog.collections.find(c=>c.id===card.catalogCollectionId);
+    if(!collection || !rows || editionsConflict(edition(card.year,card.product),edition(collection.year,collection.name)))return false;
     const number=numberKey(card.cardNumber);
     if(!number)return false;
     if(card.catalogEntryKey){
@@ -185,6 +208,10 @@
           const original=card.excelNumber??card.cardNumber;
           if(original && canon(original).replace(/^#/,'')!==canon(hit.number).replace(/^#/,'')){
             alert('El número del Excel ('+original+') difiere del catálogo ('+hit.number+'). Conservamos la ficha original.');
+            return;
+          }
+          if(editionsConflict(edition(card.year,card.product),edition(hit.collection.year,hit.collection.name))){
+            alert('La temporada del catálogo difiere de la ficha del Excel. El vínculo no se guardó.');
             return;
           }
           if(!confirm('¿Vincular '+card.player+' con '+button.textContent+'?'))return;
