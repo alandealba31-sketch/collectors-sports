@@ -14,15 +14,12 @@
   }
   function variantMatches(entry, variant){
     const wanted=norm(variant);
-    if(genericVariant.has(wanted)) return genericVariant.has(norm(entry?.variant||'Base'));
-    const hay=norm([entry?.variant, entry?.label, ...(entry?.verified||[])].join(' '));
-    const sig=wanted.split(' ').filter(t=>!['base','cards','card','the','and'].includes(t));
-    if(!sig.length) return true;
-    const ht=new Set(hay.split(' '));
-    return sig.every(t=>ht.has(t));
+    const recorded=norm(entry?.variant||'Base');
+    if(genericVariant.has(wanted)) return genericVariant.has(recorded);
+    return wanted===recorded;
   }
   function makeVisual(entry,key,cache){
-    const visual={...entry,front:safeUrl(cache[key]||entry.front)};
+    const visual={...entry,front:safeUrl(cache[key])||safeUrl(entry.front)};
     if(!visual.front) return null;
     visual.kind='exact'; visual._resolvedKey=key;
     return visual;
@@ -50,7 +47,7 @@
     for(const [key,entry] of Object.entries(catalog)){
       if(key!==baseKey && !key.startsWith(prefix)) continue;
       if(!exactEntry(entry) || !playerMatches(entry,player) || !variantMatches(entry,variant)) continue;
-      if(!safeUrl(cache[key]||entry.front)) continue;
+      if(!safeUrl(cache[key]) && !safeUrl(entry.front)) continue;
       candidates.push([key,entry]);
     }
     if(candidates.length===1) return makeVisual(candidates[0][1],candidates[0][0],cache);
@@ -59,7 +56,7 @@
     if(candidates.length>1){
       const byIdentity=new Map();
       for(const [key,entry] of candidates){
-        const fingerprint=[norm(entry.variant||'Base'),norm(entry.label),safeUrl(cache[key]||entry.front)].join('|');
+        const fingerprint=[norm(entry.variant||'Base'),norm(entry.label),(safeUrl(cache[key])||safeUrl(entry.front))].join('|');
         if(!byIdentity.has(fingerprint)) byIdentity.set(fingerprint,[key,entry]);
       }
       if(byIdentity.size===1){const [key,entry]=[...byIdentity.values()][0];return makeVisual(entry,key,cache);}
