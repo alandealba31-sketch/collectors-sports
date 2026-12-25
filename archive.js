@@ -84,30 +84,49 @@
   }
   exportBackup=()=>download().catch(()=>alert('No se pudo crear el respaldo con fotos.'));
   importBackup=file=>merge(file).catch(()=>alert('No pude completar la importación. Revisa el archivo, el espacio disponible y que no haya cambios en otra pestaña.'));
-  // Search the whole checklist before applying the text search's display limit.
-  function excelCandidates(card,catalog){
-    const words=s=>canon(s).replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean);
-    const person=s=>words(s).join(' ');
-    const code=s=>canon(s).replace(/^#/,'');
-    const number=code(card.excelNumber??card.cardNumber);
-    const product=new Set(words(card.product));
-    const player=person(card.player);
-    if(!player)return [];
-    const matches=[];
+  const words = value => canon(value).replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean);
+  const personKey = value => words(value).join(' ');
+  const numberKey = value => canon(value).replace(/^#/,'');
+  function indexCatalogPlayers(catalog){
+    const players=new Map();
     for(const collection of catalog.collections){
-      if(collection.sport!==card.sport)continue;
       const tokens=new Set(words([collection.id,collection.name,collection.year].join(' ')));
-      const year=String(card.year||'').match(/^\d{4}/)?.[0];
+      for(const [index,row] of (catalog.checklists[collection.id]||[]).entries()){
+        const player=personKey(row[1]);
+        if(!player)continue;
+        const key=collection.sport+'|'+player;
+        if(!players.has(key))players.set(key,[]);
+        players.get(key).push({collection,index,row,tokens,number:row[0],player:row[1],subset:row[4]});
+      }
+    }
+    return players;
+  }
+  // Search the whole checklist before applying the text search's display limit.
+  function excelCandidates(card,catalog,players=indexCatalogPlayers(catalog)){
+    const number=numberKey(card.excelNumber??card.cardNumber);
+    const product=new Set(words(card.product));
+    const year=String(card.year||'').match(/^\d{4}/)?.[0];
+    const matches=[];
+    for(const entry of players.get(card.sport+'|'+personKey(card.player))||[]){
+      const {collection,tokens,...match}=entry;
+      if(number && numberKey(match.number)!==number)continue;
       if(year && /^\d{4}/.test(collection.year) && !tokens.has(year))continue;
       const overlap=[...product].filter(w=>tokens.has(w)).length;
       if(!number && overlap<2)continue;
-      for(const [index,row] of (catalog.checklists[collection.id]||[]).entries()){
-        if(number && code(row[0])!==number)continue;
-        if(person(row[1])!==player)continue;
-        matches.push({collection,index,row,number:row[0],player:row[1],subset:row[4],overlap});
-      }
+      matches.push({collection,...match,overlap});
     }
     return matches.sort((a,b)=>b.overlap-a.overlap);
+  }
+  function reviewGroups(cards,catalog){
+    const pending=cards.filter(card=>card.excelId&&!card.catalogCollectionId);
+    const groups={one:new Set(),multiple:new Set(),none:new Set()};
+    if(!pending.length)return groups;
+    const players=indexCatalogPlayers(catalog);
+    for(const card of pending){
+      const count=excelCandidates(card,catalog,players).length;
+      groups[count===0?'none':count===1?'one':'multiple'].add(card.id);
+    }
+    return groups;
   }
   function linkPanel(){
     const card=state.cards.find(c=>c.id===state.selectedId);
@@ -159,8 +178,11 @@
       }
     };
   }
+  let currentReview;
   const prior=render;
   render=function(){
+    currentReview=state.view==='collection' && state.archiveFilter==='Por vincular'
+      ? reviewGroups(state.cards,CATALOG) : null;
     prior();
     if(state.view==='detail')linkPanel();
     const title=document.querySelector('.brand .muted');
@@ -176,17 +198,42 @@
         const btn=document.createElement('button');
         btn.className='chip'+(state.archiveFilter===label?' active':'');
         btn.textContent=label+' · '+group.length;
-        btn.onclick=()=>{state.archiveFilter=state.archiveFilter===label?'':label;state.sport='Todos';state.query='';render();};
+        btn.onclick=()=>{state.archiveFilter=state.archiveFilter===label?'':label;state.archiveReviewFilter='';state.sport='Todos';state.query='';render();};
         box.append(btn);
       }
       summary.after(box);
-    }else state.archiveFilter='';
+      if(currentReview){
+        const controls=document.createElement('div');
+        controls.className='filters';
+        controls.setAttribute('aria-label','Candidatas del catálogo');
+        const labels={one:'Una candidata',multiple:'Varias candidatas',none:'Sin candidatas'};
+        for(const [key,label] of Object.entries(labels)){
+          const btn=document.createElement('button');
+          btn.type='button';
+          const active=state.archiveReviewFilter===key;
+          btn.className='chip'+(active?' active':'');
+          btn.setAttribute('aria-pressed',String(active));
+          btn.textContent=label+' · '+currentReview[key].size;
+          btn.onclick=()=>{
+            state.archiveReviewFilter=active?'':key;
+            render();
+            document.querySelector('[data-review-filter="'+key+'"]')?.focus();
+          };
+          btn.dataset.reviewFilter=key;
+          controls.append(btn);
+        }
+        box.after(controls);
+      }
+    }else if(state.view!=='detail'){state.archiveFilter='';state.archiveReviewFilter='';}
   };
   const all=filteredCards;
   filteredCards=function(){
     const cards=all();
     const f=state.archiveFilter;
-    return !f?cards:cards.filter(c=>c.excelId&&(f==='Excel'||(f==='Vinculadas')===!!c.catalogCollectionId));
+    if(!f)return cards;
+    const candidates=currentReview?.[state.archiveReviewFilter];
+    return cards.filter(c=>c.excelId && (f==='Excel'||(f==='Vinculadas')===!!c.catalogCollectionId)
+      && (!candidates||candidates.has(c.id)));
   };
   render();
 })();
