@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const vm=require('node:vm');
 const fs=require('node:fs');
 const context={render(){},filteredCards(){return []},state:{},document:{querySelector(){return null}}};
-vm.runInNewContext(fs.readFileSync('archive.js','utf8').replace('function linkPanel(){','globalThis.find=excelCandidates;globalThis.plan=planMerge;globalThis.review=reviewGroups;function linkPanel(){'),context);
+vm.runInNewContext(fs.readFileSync('archive.js','utf8').replace('function linkPanel(){','globalThis.find=excelCandidates;globalThis.plan=planMerge;globalThis.review=reviewGroups;globalThis.hasLink=hasCatalogLink;function linkPanel(){'),context);
 const card={player:'María Test',sport:'Tennis',year:'2026',product:'Series Alpha 2026',cardNumber:'#AB-1'};
 const catalog={collections:[{id:'alpha',sport:'Tennis',name:'Series Alpha',year:'2026'}],checklists:{alpha:[['AB-10','Maria Test'],['AB-1','Maria Test'],['AB-1','Maria Test','',false,'Gold'],['AB-1','Maria Test Jr']]}};
 test('preserves distinct variants and matches full numbers and names',()=>{
@@ -43,7 +43,7 @@ test('review separates unique, ambiguous and missing suggestions without linking
   {...card,id:'ambiguous',excelId:'x1'},
   {...card,id:'unique',excelId:'x2',cardNumber:'AB-10'},
   {...card,id:'missing',excelId:'x3',cardNumber:'AB-11'},
-  {...card,id:'linked',excelId:'x4',catalogCollectionId:'alpha'},
+  {...card,id:'linked',excelId:'x4',catalogCollectionId:'alpha',cardNumber:'AB-10'},
   {...card,id:'manual'}
  ].map(Object.freeze);
  const result=context.review(cards,catalog);
@@ -51,4 +51,41 @@ test('review separates unique, ambiguous and missing suggestions without linking
  assert.deepEqual([...result.multiple],['ambiguous']);
  assert.deepEqual([...result.none],['missing']);
  assert.equal(cards[0].catalogCollectionId,undefined);
+});
+
+test('review lists broken and ambiguous links while keeping original card data',()=>{
+ const edited={...card,id:'gone',excelId:'z1',catalogCollectionId:'deleted',currentValue:92};
+ const legacy={...card,id:'legacy',excelId:'z2',catalogCollectionId:'alpha'};
+ const pending=context.review([Object.freeze(edited),Object.freeze(legacy)],catalog);
+ assert.deepEqual([...pending.multiple],['gone','legacy']);
+ assert.equal(edited.catalogCollectionId,'deleted');
+ assert.equal(edited.currentValue,92);
+});
+test('a stable link must match the saved code and entry key',()=>{
+ const linked={...card,catalogCollectionId:'alpha',cardNumber:'AB-10',catalogEntryKey:'stable'};
+ const before={...catalog,checklists:{alpha:[['AB-10','Maria Test','',false,'Base','base','','stable']]}};
+ assert.equal(context.hasLink(linked,before),true);
+ assert.equal(context.hasLink(linked,catalog),false);
+ assert.equal(context.hasLink({...linked,cardNumber:'AB-1'},before),false);
+});
+
+test('failed link save restores the original card and its metadata',()=>{
+ const saved={...card,id:'saved',excelId:'x1',catalogCollectionId:'removed',currentValue:300,notes:'original'};
+ const search={};
+ const status={};
+ const panel={querySelector:s=>s==='button'?search:status,append(button){this.unlink=button}};
+ const document={
+  querySelector:s=>s==='.detail-title'?{after(){}}:null,
+  createElement:tag=>tag==='details'?panel:{}
+ };
+ const state={selectedId:'saved',cards:[Object.freeze(saved)]};
+ const alerts=[];
+ const local={render(){},filteredCards(){return[]},state,document,CATALOG:catalog,esc:String,
+  collectionById:()=>null,saveCards(){throw Error('quota')},alert:msg=>alerts.push(msg)};
+ vm.runInNewContext(fs.readFileSync('archive.js','utf8').replace('const prior=render;','globalThis.open=linkPanel;const prior=render;'),local);
+ local.open();
+ panel.unlink.onclick();
+ assert.equal(state.cards[0],saved);
+ assert.equal(saved.currentValue,300);
+ assert.equal(alerts.length,1);
 });
