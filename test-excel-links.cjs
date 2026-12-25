@@ -89,3 +89,17 @@ test('failed link save restores the original card and its metadata',()=>{
  assert.equal(saved.currentValue,300);
  assert.equal(alerts.length,1);
 });
+
+test('season-aware candidates separate overlapping editions and accept equivalent season notation',()=>{
+ const editions={
+  collections:[
+   {id:'tin-25-26',sport:'Tennis',year:'2025/26',name:'Series Alpha'},
+   {id:'tin-26-27',sport:'Tennis',year:'2026–2027',name:'Series Alpha'}
+  ],
+  checklists:{'tin-25-26':[['AB-1','Maria Test']],'tin-26-27':[['AB-1','Maria Test']]}
+ };
+ const ids=input=>Array.from(context.find(input,editions),x=>x.collection.id);
+ assert.deepEqual(ids({...card,year:'26-27'}),['tin-26-27']);
+ assert.deepEqual(ids({...card,year:'2026',product:'Series Alpha 25/26'}),['tin-25-26']);
+ assert.deepEqual(ids({...card,year:'2026'}).sort(),['tin-25-26','tin-26-27']);
+});
