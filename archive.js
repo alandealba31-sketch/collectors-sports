@@ -117,8 +117,21 @@
     }
     return matches.sort((a,b)=>b.overlap-a.overlap);
   }
+  function hasCatalogLink(card,catalog){
+    const rows=catalog.checklists[card.catalogCollectionId];
+    if(!card.catalogCollectionId || !rows || !catalog.collections.some(c=>c.id===card.catalogCollectionId))return false;
+    const number=numberKey(card.cardNumber);
+    if(!number)return false;
+    if(card.catalogEntryKey){
+      return rows.some(row=>row[7]===card.catalogEntryKey && numberKey(row[0])===number);
+    }
+    const player=personKey(card.player);
+    const matches=rows.filter(row=>numberKey(row[0])===number && personKey(row[1])===player &&
+      (!card.catalogSubset||canon(row[4])===canon(card.catalogSubset)));
+    return matches.length===1;
+  }
   function reviewGroups(cards,catalog){
-    const pending=cards.filter(card=>card.excelId&&!card.catalogCollectionId);
+    const pending=cards.filter(card=>card.excelId&&!hasCatalogLink(card,catalog));
     const groups={one:new Set(),multiple:new Set(),none:new Set()};
     if(!pending.length)return groups;
     const players=indexCatalogPlayers(catalog);
@@ -135,8 +148,10 @@
     const panel=document.createElement('details');
     panel.className='card';
     panel.id='catalogLink';
-    const linked=collectionById(card.catalogCollectionId);
-    panel.innerHTML=`<summary>${linked?'Vinculada · '+esc(linked.shortName||linked.name):'Vincular con el catálogo'}</summary>
+    const linked=hasCatalogLink(card,CATALOG) ? collectionById(card.catalogCollectionId) : null;
+    const stale=Boolean(card.catalogCollectionId && !linked);
+    panel.innerHTML=`<summary>${linked?'Vinculada · '+esc(linked.shortName||linked.name):stale?'Vínculo por revisar':'Vincular con el catálogo'}</summary>
+      ${stale?'<p class="muted">La entrada guardada ya no se puede confirmar en el catálogo actual. Revisa las candidatas o quita el vínculo.</p>':''}
       <p class="muted">${esc(card.excelId)} · ${esc(card.product)} · ${esc(card.parallel)} · ${esc(card.serial||'')}</p>
       <p>Confirma colección, año y número. Se conservarán tus fotos, precio y variante.</p>
       <input class="search" aria-label="Buscar en el catálogo" value="${esc(card.player)}">
@@ -145,12 +160,13 @@
     title.after(panel);
     const results=panel.querySelector('[role=status]');
     function update(changes){
-      const previous={...card};
-      Object.assign(card,changes);
-      try{saveCards();}catch{state.cards[state.cards.indexOf(card)]=previous;alert('No se pudo guardar.');render();return;}
+      const index=state.cards.indexOf(card);
+      if(index<0)return;
+      state.cards[index]={...card,...changes};
+      try{saveCards();}catch{state.cards[index]=card;alert('No se pudo guardar.');render();return;}
       render();
     }
-    if(linked){
+    if(card.catalogCollectionId){
       const unlink=document.createElement('button');
       unlink.className='btn secondary';unlink.textContent='Quitar vínculo';
       unlink.onclick=()=>update({catalogCollectionId:'',catalogEntryKey:'',catalogSubset:'',cardNumber:card.excelNumber??card.cardNumber});
@@ -193,8 +209,8 @@
       box.className='filters';
       const registered=state.cards.filter(c=>c.excelId);
       if(!registered.length)return;
-      const linked=registered.filter(c=>c.catalogCollectionId);
-      for(const [label,group] of [['Excel',registered],['Vinculadas',linked],['Por vincular',registered.filter(c=>!c.catalogCollectionId)]]){
+      const linked=registered.filter(c=>hasCatalogLink(c,CATALOG));
+      for(const [label,group] of [['Excel',registered],['Vinculadas',linked],['Por vincular',registered.filter(c=>!hasCatalogLink(c,CATALOG))]]){
         const btn=document.createElement('button');
         btn.className='chip'+(state.archiveFilter===label?' active':'');
         btn.textContent=label+' · '+group.length;
@@ -232,7 +248,7 @@
     const f=state.archiveFilter;
     if(!f)return cards;
     const candidates=currentReview?.[state.archiveReviewFilter];
-    return cards.filter(c=>c.excelId && (f==='Excel'||(f==='Vinculadas')===!!c.catalogCollectionId)
+    return cards.filter(c=>c.excelId && (f==='Excel'||(f==='Vinculadas')===hasCatalogLink(c,CATALOG))
       && (!candidates||candidates.has(c.id)));
   };
   render();
