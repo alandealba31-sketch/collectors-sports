@@ -68,14 +68,24 @@
       return url.href;
     } catch {return '';}
   }
+  function evidenceType(record){
+    // Backups from before this field only allowed recording sales.
+    return record?.evidenceType ?? 'sold';
+  }
+  function validEvidence(record,today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Cancun'})){
+    if(!record || !['sold','asking','lot','unconfirmed'].includes(evidenceType(record)))return false;
+    const price=num(record.price);
+    if(!Number.isFinite(price)||price<=0||!['USD','MXN'].includes(record.currency))return false;
+    const date=new Date(record.date);
+    return Number.isFinite(+date) && date.toISOString().slice(0,10)===record.date &&
+      record.date<=today && Boolean(saleKey(record.url));
+  }
   function usableSales(rows,today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Cancun'})){
     const keys=new Set();
-    return (Array.isArray(rows)?rows:[]).filter(c=>{
-      if(!c || !(num(c.price)>0) || !['USD','MXN'].includes(c.currency))return false;
-      const date=new Date(c.date);
-      if(!Number.isFinite(+date)||date.toISOString().slice(0,10)!==c.date||c.date>today)return false;
-      const key=saleKey(c.url);
-      if(!key||keys.has(key))return false;
+    return (Array.isArray(rows)?rows:[]).filter(record=>{
+      if(evidenceType(record)!=='sold'||!validEvidence(record,today))return false;
+      const key=saleKey(record.url);
+      if(keys.has(key))return false;
       keys.add(key);
       return true;
     });
@@ -271,7 +281,8 @@
     const price = String(comp.currency || 'USD').toUpperCase() === 'MXN' ? money(comp.price,'MXN') : money(comp.price,'USD');
     const date = comp.date ? new Date(`${comp.date}T12:00:00`).toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'}) : 'Sin fecha';
     const quality = ({exact:'Exacta',close:'Cercana',broad:'Amplia'})[comp.quality] || 'Cercana';
-    return `<div class="market-comp"><div><strong>${esc(price)}</strong><span>${esc(comp.source || 'Venta')} · ${esc(date)} · ${quality}</span></div><div class="market-comp-actions">${comp.url ? `<a href="${esc(comp.url)}" target="_blank" rel="noopener">↗</a>` : ''}<button type="button" data-delete-comp="${esc(comp.id)}">×</button></div></div>`;
+    const type = ({sold:'Venta individual',asking:'Precio anunciado',lot:'Lote',unconfirmed:'Cierre sin confirmar'})[evidenceType(comp)] || 'Tipo desconocido';
+    return `<div class="market-comp"><div><strong>${esc(price)}</strong><span>${esc(comp.source || 'Venta')} · ${esc(date)} · ${esc(type)} · ${quality}</span></div><div class="market-comp-actions">${comp.url ? `<a href="${esc(comp.url)}" target="_blank" rel="noopener">↗</a>` : ''}<button type="button" data-delete-comp="${esc(comp.id)}">×</button></div></div>`;
   }
 
   function openMarketModal(cardId) {
@@ -282,12 +293,12 @@
     const comps = Array.isArray(card.marketComps) ? card.marketComps : [];
     const modal = document.createElement('div');
     modal.className = 'market-modal';
-    modal.innerHTML = `<div class="market-modal-backdrop" data-close-market></div><div class="market-modal-sheet"><div class="market-modal-top"><div><div class="eyebrow">VENTAS COMPARABLES</div><h3>${esc(card.player)} ${card.cardNumber ? `#${esc(card.cardNumber)}` : ''}</h3><div class="muted">${esc(card.parallel || 'Base')} · ${esc(card.condition || 'Raw')}</div></div><button class="market-modal-close" data-close-market>×</button></div>${result ? `<div class="market-modal-estimate"><span>Estimación actual</span><strong>${marketMoney(result.estimateMxn)}</strong><em>Confianza ${confidenceLabel(result.confidence)}</em></div>` : ''}${result?.guide ? `<div class="market-guide"><div><strong>${esc(result.guide.source)}</strong><span>${esc(result.guide.note || 'Guía basada en ventas históricas.')}</span></div>${result.guide.sourceUrl ? `<a href="${esc(result.guide.sourceUrl)}" target="_blank" rel="noopener">Ver ↗</a>` : ''}</div>` : ''}<div class="market-comps-list">${comps.length ? comps.map(compRow).join('') : '<div class="market-no-comps">Todavía no has agregado ventas individuales.</div>'}</div><form id="marketCompForm" class="market-comp-form"><h4>Agregar venta</h4><div class="market-form-grid"><label>Precio<input name="price" type="number" min="0" step="0.01" required placeholder="19.99"></label><label>Moneda<select name="currency"><option>USD</option><option>MXN</option></select></label><label>Plataforma<input name="source" type="text" placeholder="eBay"></label><label>Fecha<input name="date" type="date"></label><label>Coincidencia<select name="quality"><option value="exact">Exacta</option><option value="close">Cercana</option><option value="broad">Amplia</option></select></label><label class="market-url-field">Enlace<input name="url" type="url" placeholder="https://..."></label></div><button class="btn full" type="submit">Agregar y recalcular</button></form><div class="market-modal-search"><a class="btn secondary link-btn full" href="${esc(ebaySoldUrl(card))}" target="_blank" rel="noopener">Buscar ventas completadas en eBay ↗</a></div></div>`;
+    modal.innerHTML = `<div class="market-modal-backdrop" data-close-market></div><div class="market-modal-sheet"><div class="market-modal-top"><div><div class="eyebrow">VENTAS COMPARABLES</div><h3>${esc(card.player)} ${card.cardNumber ? `#${esc(card.cardNumber)}` : ''}</h3><div class="muted">${esc(card.parallel || 'Base')} · ${esc(card.condition || 'Raw')}</div></div><button class="market-modal-close" data-close-market>×</button></div>${result ? `<div class="market-modal-estimate"><span>Estimación actual</span><strong>${marketMoney(result.estimateMxn)}</strong><em>Confianza ${confidenceLabel(result.confidence)}</em></div>` : ''}${result?.guide ? `<div class="market-guide"><div><strong>${esc(result.guide.source)}</strong><span>${esc(result.guide.note || 'Guía basada en ventas históricas.')}</span></div>${result.guide.sourceUrl ? `<a href="${esc(result.guide.sourceUrl)}" target="_blank" rel="noopener">Ver ↗</a>` : ''}</div>` : ''}<div class="market-comps-list">${comps.length ? comps.map(compRow).join('') : '<div class="market-no-comps">Todavía no has agregado ventas individuales.</div>'}</div><form id="marketCompForm" class="market-comp-form"><h4>Agregar registro de mercado</h4><div class="market-form-grid"><label>Precio<input name="price" type="number" min="0.01" step="0.01" required placeholder="19.99"></label><label>Moneda<select name="currency"><option>USD</option><option>MXN</option></select></label><label>Plataforma<input name="source" type="text" placeholder="eBay"></label><label>Fecha<input name="date" type="date" required></label><label>Tipo de registro<select name="evidenceType" required><option value="">Selecciona</option><option value="sold">Venta individual cerrada</option><option value="asking">Precio anunciado</option><option value="lot">Lote de varias cartas</option><option value="unconfirmed">Cierre sin confirmar</option></select></label><label>Coincidencia<select name="quality"><option value="exact">Exacta</option><option value="close">Cercana</option><option value="broad">Amplia</option></select></label><label class="market-url-field">Enlace<input name="url" type="url" placeholder="https://..."></label></div><button class="btn full" type="submit">Agregar y recalcular</button></form><div class="market-modal-search"><a class="btn secondary link-btn full" href="${esc(ebaySoldUrl(card))}" target="_blank" rel="noopener">Buscar ventas completadas en eBay ↗</a></div></div>`;
     document.body.appendChild(modal);
     modal.querySelectorAll('[data-close-market]').forEach(el => el.addEventListener('click', () => modal.remove()));
     const note=document.createElement('p');
     note.className='muted';
-    note.textContent='Ventas declaradas por el usuario. El cálculo usa '+(result?.usedSales?.length||0)+' de '+comps.length+' registros. Se excluyen duplicados y registros sin fecha válida, precio positivo, moneda admitida o enlace HTTPS. El enlace no acredita la venta.';
+    note.textContent='Ventas declaradas por el usuario. El cálculo usa '+(result?.usedSales?.length||0)+' de '+comps.length+' registros. Solo las ventas individuales cerradas pueden entrar al cálculo. Los anuncios, lotes y cierres sin confirmar se conservan para consulta.';
     modal.querySelector('#marketCompForm').before(note);
     modal.querySelector('#marketCompForm')?.addEventListener('submit', e => {
       e.preventDefault();
@@ -297,13 +308,14 @@
         price: num(fd.get('price')),
         currency: String(fd.get('currency') || 'USD'),
         source: String(fd.get('source') || 'Venta'),
-        date: String(fd.get('date') || new Date().toISOString().slice(0,10)),
+        date: String(fd.get('date') || ''),
+        evidenceType: String(fd.get('evidenceType') || ''),
         quality: String(fd.get('quality') || 'exact'),
         url: String(fd.get('url') || ''),
         addedAt: new Date().toISOString()
       };
-      if(!usableSales([comp]).length)return alert('Revisa fecha, precio, moneda y enlace HTTPS de la venta cerrada.');
-      if(usableSales(comps).some(c=>saleKey(c.url)===saleKey(comp.url)))return alert('Esta venta ya figura en la estimación.');
+      if(!validEvidence(comp))return alert('Revisa el tipo de registro, la fecha, el precio, la moneda y el enlace HTTPS.');
+      if(comps.some(c=>validEvidence(c)&&evidenceType(c)===comp.evidenceType&&saleKey(c.url)===saleKey(comp.url)))return alert('Este enlace ya figura con el mismo tipo de registro.');
       card.marketComps = [...(Array.isArray(card.marketComps) ? card.marketComps : []), comp];
       card.marketUpdatedAt = new Date().toISOString();
       saveCards();
