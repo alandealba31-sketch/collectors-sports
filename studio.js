@@ -148,7 +148,7 @@
         if(!key){msg.textContent='Enlace no válido en la fila '+(i+1);return;}
         if(seen.has(key)) continue;
         seen.add(key);
-        batch.push({id:uuid(),date,currency,price:+price,url,source:'Importación',quality:'exact',addedAt:new Date().toISOString()});
+        batch.push({id:uuid(),date,currency,price:+price,url,source:'Importación',quality:'exact',evidenceType:'sold',addedAt:new Date().toISOString()});
       }
       if(!batch.length){msg.textContent='Estos enlaces ya están registrados.';return;}
       const next={...card,marketComps:[...original,...batch],marketUpdatedAt:new Date().toISOString()};
