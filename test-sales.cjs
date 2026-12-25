@@ -43,3 +43,19 @@ test('old exact sales and recent loose matches do not raise confidence',()=>{
  assert.equal(estimate(rows.map(x=>({...x,date}))).confidence,'high');
  assert.equal(estimate(rows.map(x=>({...x,date,quality:'broad'})),null).confidence,'low');
 });
+
+test('asking prices, lots and unconfirmed closures do not enter the estimate',()=>{
+ for(const evidenceType of ['asking','lot','unconfirmed','invalid']){
+  assert.equal(count({evidenceType}),0);
+ }
+ assert.equal(count({evidenceType:'asking'},{evidenceType:'sold'}),1);
+ assert.equal(count({}),1);
+});
+test('a high advertised price leaves the exact sale estimate unchanged',()=>{
+ const date=new Date(Date.now()-86400000).toISOString().slice(0,10);
+ const exact=comparable(500,'exact',date);
+ const advertised={...comparable(9000,'exact',date,2),evidenceType:'asking'};
+ const result=estimate([advertised,exact],null);
+ assert.equal(result.estimateMxn,500);
+ assert.equal(result.usedSales.length,1);
+});
