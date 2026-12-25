@@ -1,13 +1,12 @@
 (() => {
   const IMAGE_CACHE = window.CS_IMAGE_CACHE || {};
 
-  function cacheKey(collectionId, cardNumber) {
-    return `${collectionId || ''}|${String(cardNumber || '')}`;
-  }
-
   function cachedFrontFor(card) {
     if (!card?.catalogCollectionId || !card?.cardNumber) return '';
-    return IMAGE_CACHE[cacheKey(card.catalogCollectionId, card.cardNumber)] || '';
+    const visual = window.CSVisual.resolve(card.catalogCollectionId, card.cardNumber,
+      card.parallel, card.catalogEntryKey, card.player);
+    const cached = IMAGE_CACHE[visual?._resolvedKey];
+    return cached && visual.front===cached ? cached : '';
   }
 
   // Every card selected from one of our loaded base checklists starts as Base.
@@ -16,7 +15,7 @@
   seedFromCatalogCard = function(collectionId, index) {
     const seed = previousSeedFromCatalogCard(collectionId, index);
     if (!seed) return seed;
-    const cached = IMAGE_CACHE[cacheKey(collectionId, seed.cardNumber)] || '';
+    const cached = cachedFrontFor(seed);
     return {
       ...seed,
       parallel: seed.parallel || 'Base',
@@ -96,7 +95,7 @@
     if (caption) {
       caption.hidden = false;
       caption.classList.add('reference-caption');
-      caption.textContent = 'Imagen exacta · Base';
+      caption.textContent = 'Imagen de referencia · variante exacta';
       caption.style.removeProperty('display');
     }
   }
@@ -110,11 +109,12 @@
     const img = document.querySelector('#frontPhotoSlot img');
     if (!img) return;
     img.addEventListener('error', () => {
+      if (!img.closest('.reference-photo-slot') || img.getAttribute('src')===cached) return;
       img.src = cached;
       img.hidden = false;
       img.classList.remove('image-load-failed');
       img.style.removeProperty('display');
-    });
+    }, {once:true});
   }
 
   const previousRender = render;
