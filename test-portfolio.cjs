@@ -41,7 +41,7 @@ test('Official tins create independent editions with stable entries and Rookie f
   const prior={id:'topps-real-madrid-collector-tin-2025-26',year:'2025/26'};
   const catalog={collections:[prior],checklists:{[prior.id]:[['1','Previous edition']]}};
   for(let i=0;i<2;i++)vm.runInNewContext(fs.readFileSync('catalog-tins-12.js','utf8'),{window:{CS_CATALOG:catalog}});
-  assert.equal(catalog.collections.length,4);
+  assert.equal(catalog.collections.length,6);
   assert.equal(catalog.checklists[prior.id].length,1);
   for(const [club,rookies] of [['real-madrid',4],['liverpool',1],['barcelona',5]]){
     const id='topps-'+club+'-collector-tin-2026-27';
@@ -54,4 +54,21 @@ test('Official tins create independent editions with stable entries and Rookie f
     assert.equal(new Set(rows.map(r=>r[7])).size,49);
     assert.match(catalog.collections.find(c=>c.id===id).checklistUrl,/\.pdf/);
   }
+});
+
+test('Bayern AU and Juventus BC entries are autographs with original codes',()=>{
+  const catalog={collections:[],checklists:{}};
+  const context={window:{CS_CATALOG:catalog}};
+  for(let i=0;i<2;i++) vm.runInNewContext(fs.readFileSync('catalog-tins-12.js','utf8'),context);
+  for(const [club,firstTeam,signaturePrefix,signatureCount] of [['bayern',24,'AU-',18],['juventus',23,'BC-',9]]){
+    const id='topps-'+club+'-collector-tin-2026-27';
+    const rows=catalog.checklists[id];
+    assert.equal(rows.length,39+signatureCount);
+    assert.equal(new Set(rows.map(r=>r[7])).size,rows.length);
+    assert.equal(rows.filter(r=>r[4]==='First Team').length,firstTeam);
+    assert.equal(rows.filter(r=>r[4]==='For The Badge').length,29-firstTeam);
+    assert.equal(rows.filter(r=>r[5]==='insert').length,10);
+    assert.equal(rows.filter(r=>r[0].startsWith(signaturePrefix)&&r[5]==='autograph').length,signatureCount);
+  }
+  assert.equal(catalog.checklists['topps-bayern-collector-tin-2026-27'].find(r=>r[0]==='AU-MC')[3],true);
 });
