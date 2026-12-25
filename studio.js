@@ -37,6 +37,40 @@
     hero.after(box);
   }
 
+  function scanCandidates(query,catalog,searchMatches){
+    const fold = value => normalize(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+      .replace(/[^a-z0-9]+/g,' ').trim();
+    const results = [];
+    const seen = new Set();
+    function add(match){
+      const key = match.collection.id+':'+match.index;
+      if(!seen.has(key)){seen.add(key);results.push(match);}
+    }
+
+    const mew = catalog.collections.find(collection=>collection.id==='pokemon-mew-en');
+    const checklist = mew ? catalog.checklists[mew.id]||[] : [];
+    const evidence = ' '+fold(query)+' ';
+    const explicitSet = /\bmew[ -]*en\b/i.test(query)||/\bpok[eé]mon\s+151\b/i.test(query);
+    const fractions = [...query.matchAll(/(?<![\w/])(\d{1,3})\s*\/\s*165\b/gi)];
+    for(const [,number] of fractions){
+      const n = Number(number);
+      if(n<1 || n>207)continue;
+      const index = checklist.findIndex(row=>Number(row[0])===n);
+      if(index<0)continue;
+      const name = fold(checklist[index][1]);
+      if(explicitSet || name && evidence.includes(' '+name+' '))add({collection:mew,index});
+    }
+
+    // Printed serials identify an individual copy, not its catalog entry.
+    const lines = query.split(/\r?\n/)
+      .map(line=>line.replace(/(?<![\w/])\d+\s*\/\s*\d+\b/g,' ').trim())
+      .filter(line=>line.length>=3).slice(0,8);
+    for(const line of lines){
+      for(const match of searchMatches(line,8)) add(match);
+    }
+    return results;
+  }
+
   function scanner(form){
     const panel=document.createElement('details');
     panel.className='field wide card';
@@ -45,7 +79,7 @@
       <p class="muted">Agrega fotos en «Fotos de tu ejemplar». El lector descarga Tesseract desde una CDN y procesa las imágenes en tu dispositivo. También puedes pegar texto de la cámara.</p>
       <button class="btn" type="button">Leer fotos</button>
       <label for="scanText">Nombre y número o código de colección</label>
-      <textarea id="scanText" maxlength="5000" placeholder="Charizard ex 199/165"></textarea>
+      <textarea id="scanText" maxlength="5000" placeholder="Charizard ex 199/165 o MEW EN 199/165"></textarea>
       <button class="btn" type="button">Buscar coincidencias</button>
       <div role="status"></div><div class="scanHits"></div>`;
     form.prepend(panel);
@@ -74,20 +108,7 @@
     search.onclick=()=>{
       hits.replaceChildren();
       const query=field.value.trim();
-      const mew=query.match(/\b(\d{1,3})\s*\/\s*165\b/);
-      let results=[];
-      if(mew && +mew[1]>=1 && +mew[1]<=207){
-        results=[{collection:collectionById('pokemon-mew-en'),index:Number(mew[1])-1}];
-      }else if(query){
-        const lines=query.split(/\n/).map(x=>x.trim()).filter(x=>x.length>=3).slice(0,8);
-        const seen=new Set();
-        for(const line of lines){
-          for(const r of CSCatalogSearch.findMatches(line,8)){
-            const id=r.collection.id+':'+r.index;
-            if(!seen.has(id)){seen.add(id);results.push(r);}
-          }
-        }
-      }
+      const results=scanCandidates(query,CATALOG,(line,limit)=>CSCatalogSearch.findMatches(line,limit));
       status.textContent=results.length?'Confirma la edición y revisa el paralelo antes de guardar.':'Prueba con el nombre y número de carta.';
       for(const r of results.slice(0,12)){
         const seed=seedFromCatalogCard(r.collection.id,r.index);
@@ -99,6 +120,8 @@
             if(form.elements[k]) form.elements[k].value=seed[k]||'';
           }
           for(const k of ['auto','rc','insert','sp','ssp','relic']) form.elements[k].checked=!!seed[k];
+          for(const input of form.querySelectorAll('input[type="hidden"][name^="referenceImage"]'))input.remove();
+          for(const notice of document.querySelectorAll('.visual-confirm,.card-image-missing'))notice.remove();
           $('#catalogCollectionSelect').value=r.collection.id;
           $('#catalogCardSelect')?.closest('.field')?.remove();
           $('.catalog-picker-meta')?.remove();
