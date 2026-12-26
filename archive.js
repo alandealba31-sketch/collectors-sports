@@ -145,12 +145,19 @@
     if(!collection || !rows || editionsConflict(edition(card.year,card.product),edition(collection.year,collection.name)))return false;
     const number=numberKey(card.cardNumber);
     if(!number)return false;
-    if(card.catalogEntryKey){
-      return rows.some(row=>row[7]===card.catalogEntryKey && numberKey(row[0])===number);
-    }
     const player=personKey(card.player);
-    const matches=rows.filter(row=>numberKey(row[0])===number && personKey(row[1])===player &&
-      (!card.catalogSubset||canon(row[4])===canon(card.catalogSubset)));
+    const confirmed=card.catalogLinkIdentity;
+    if(confirmed && player!==confirmed.ownedPlayer)return false;
+    const catalogPlayer=confirmed?.catalogPlayer||player;
+    if(!catalogPlayer)return false;
+    const matches=rows.filter(row=>{
+      if(numberKey(row[0])!==number || personKey(row[1])!==catalogPlayer)return false;
+      if(card.catalogEntryKey && row[7]!==card.catalogEntryKey)return false;
+      if(!card.catalogEntryKey && card.catalogSubset && canon(row[4])!==canon(card.catalogSubset))return false;
+      if(confirmed && (canon(row[6])!==confirmed.catalogParallel ||
+        (confirmed.catalogParallel && canon(card.parallel)!==confirmed.ownedParallel)))return false;
+      return true;
+    });
     return matches.length===1;
   }
   function reviewGroups(cards,catalog){
@@ -192,7 +199,7 @@
     if(card.catalogCollectionId){
       const unlink=document.createElement('button');
       unlink.className='btn secondary';unlink.textContent='Quitar vínculo';
-      unlink.onclick=()=>update({catalogCollectionId:'',catalogEntryKey:'',catalogSubset:'',cardNumber:card.excelNumber??card.cardNumber});
+      unlink.onclick=()=>update({catalogCollectionId:'',catalogEntryKey:'',catalogSubset:'',catalogLinkIdentity:null,cardNumber:card.excelNumber??card.cardNumber});
       panel.append(unlink);
     }
     panel.querySelector('button').onclick=()=>{
@@ -214,8 +221,19 @@
             alert('La temporada del catálogo difiere de la ficha del Excel. El vínculo no se guardó.');
             return;
           }
-          if(!confirm('¿Vincular '+card.player+' con '+button.textContent+'?'))return;
-          update({excelNumber:card.excelNumber??card.cardNumber,catalogCollectionId:hit.collection.id,catalogEntryKey:hit.row[7]||'',catalogSubset:hit.subset||'',cardNumber:String(hit.number)});
+          const ownedPlayer=personKey(card.player);
+          const catalogPlayer=personKey(hit.row[1]);
+          const differentName=ownedPlayer!==catalogPlayer
+            ? ' Los nombres difieren. Confirma solo si se trata del mismo jugador.' : '';
+          if(!confirm('¿Vincular '+card.player+' con '+button.textContent+'?'+differentName))return;
+          update({
+            excelNumber:card.excelNumber??card.cardNumber,
+            catalogCollectionId:hit.collection.id,
+            catalogEntryKey:hit.row[7]||'',
+            catalogSubset:hit.subset||'',
+            cardNumber:String(hit.number),
+            catalogLinkIdentity:{ownedPlayer,catalogPlayer,ownedParallel:canon(card.parallel),catalogParallel:canon(hit.row[6])}
+          });
         };
         results.append(button);
       }
