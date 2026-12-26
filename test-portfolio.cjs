@@ -72,3 +72,19 @@ test('Bayern AU and Juventus BC entries are autographs with original codes',()=>
   }
   assert.equal(catalog.checklists['topps-bayern-collector-tin-2026-27'].find(r=>r[0]==='AU-MC')[3],true);
 });
+
+test('official team sets contain all 50 base codes and preserve pre-existing parallels',()=>{
+ const prior={id:'topps-barcelona-team-set-2026-27'};
+ const parallel=['26','Raphinha','FC Barcelona',false,'Gold Parallel','parallel','Gold','catalog-old'];
+ const catalog={collections:[prior],checklists:{[prior.id]:[parallel]}};
+ for(let i=0;i<2;i++)vm.runInNewContext(fs.readFileSync('catalog-teamsets-2026-27.js','utf8'),{window:{CS_CATALOG:catalog}});
+ assert.equal(catalog.collections.length,2);
+ for(const [club,insertCount,autoCount] of [['barcelona',25,47],['manchester-united',25,43]]){
+  const rows=catalog.checklists['topps-'+club+'-team-set-2026-27'];
+  assert.deepEqual(Array.from(rows.filter(r=>r[5]==='base'),r=>Number(r[0])),Array.from({length:50},(_,i)=>i+1));
+  assert.equal(rows.filter(r=>r[5]==='insert').length,insertCount);
+  assert.equal(rows.filter(r=>r[5]==='autograph').length,autoCount);
+  assert.equal(new Set(rows.map(r=>r[7])).size,rows.length);
+ }
+ assert.equal(catalog.checklists[prior.id][0],parallel);
+});
