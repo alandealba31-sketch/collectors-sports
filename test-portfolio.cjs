@@ -75,7 +75,7 @@ test('Bayern AU and Juventus BC entries are autographs with original codes',()=>
 
 test('official team sets contain all 50 base codes and preserve pre-existing parallels',()=>{
  const prior={id:'topps-barcelona-team-set-2026-27'};
- const parallel=['26','Raphinha','FC Barcelona',false,'Gold Parallel','parallel','Gold','catalog-old'];
+ const parallel=['31','Raphinha','FC Barcelona',false,'Gold Parallel','parallel','Gold','catalog-old'];
  const catalog={collections:[prior],checklists:{[prior.id]:[parallel]}};
  for(let i=0;i<2;i++)vm.runInNewContext(fs.readFileSync('catalog-teamsets-2026-27.js','utf8'),{window:{CS_CATALOG:catalog}});
  assert.equal(catalog.collections.length,2);
@@ -87,4 +87,20 @@ test('official team sets contain all 50 base codes and preserve pre-existing par
   assert.equal(new Set(rows.map(r=>r[7])).size,rows.length);
  }
  assert.equal(catalog.checklists[prior.id][0],parallel);
+});
+
+
+test('conflicting Barcelona parallel remains available for review but cannot be matched as #26',()=>{
+ const id='topps-barcelona-team-set-2026-27';
+ const disputed=['26','Raphinha','FC Barcelona',false,'Gold Parallel','parallel','Gold','old-market-entry'];
+ const catalog={collections:[{id}],checklists:{[id]:[disputed]}};
+ const script=fs.readFileSync('catalog-teamsets-2026-27.js','utf8');
+ vm.runInNewContext(script,{window:{CS_CATALOG:catalog}});
+ catalog.checklists[id].push(disputed);
+ vm.runInNewContext(script,{window:{CS_CATALOG:catalog}});
+ assert.equal(catalog.checklistConflicts[id].length,1);
+ assert.equal(catalog.checklistConflicts[id][0].row,disputed);
+ assert.equal(catalog.checklists[id].some(row=>row[7]==='old-market-entry'),false);
+ assert.equal(catalog.checklists[id].find(row=>row[0]==='26')[1],'Rodri');
+ assert.equal(catalog.checklists[id].find(row=>row[0]==='31')[1],'Raphinha');
 });
