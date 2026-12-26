@@ -199,8 +199,9 @@
         msg.textContent=parsed.duplicates?'Estos enlaces ya están registrados.':'Pega al menos una venta.';
         return;
       }
+      const cardKey=window.CS_PRICING.comparableCardKey(card);
       const batch=parsed.records.map(record=>({
-        ...record,id:uuid(),source:'Importación',quality:'exact',evidenceType:'sold',addedAt:new Date().toISOString()
+        ...record,id:uuid(),source:'Importación',quality:'exact',evidenceType:'sold',cardKey,addedAt:new Date().toISOString()
       }));
       const next={...card,marketComps:[...original,...batch],marketUpdatedAt:new Date().toISOString()};
       if(!confirm('Agregar '+batch.length+' ventas a '+card.player+' #'+card.cardNumber+' · '+(card.parallel||'Base')+' · '+(card.condition||'sin grado')+'? Duplicados omitidos: '+parsed.duplicates+'. Valor estimado resultante: '+money(toMXN(next))+' MXN')) return;

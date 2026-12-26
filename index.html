@@ -87,7 +87,7 @@
   <script src="app-v06-addon.js?v=12f"></script>
   <script src="app-v06-polish.js?v=12f"></script>
   <script src="app-v06-fix.js?v=12l"></script>
-  <script src="pricing-engine.js?v=12n"></script>
+  <script src="pricing-engine.js?v=12o"></script>
   <script src="app-v08-image-guard.js?v=12f"></script>
   <script src="app-v08-catalog.js?v=09a"></script>
   <script src="app-v10-autocomplete.js?v=12b"></script>
@@ -95,13 +95,13 @@
   <script src="app-v11-now-ui.js?v=12b"></script>
   <script src="app-v10-image-audit.js?v=12b"></script>
   <script src="inventory-photos.js?v=12b"></script>
-  <script src="studio.js?v=12p"></script>
+  <script src="studio.js?v=12q"></script>
   <script src="archive.js?v=12s"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', async () => {
         try {
-          const registration = await navigator.serviceWorker.register('./sw.js?v=12s', { updateViaCache: 'none' });
+          const registration = await navigator.serviceWorker.register('./sw.js?v=12t', { updateViaCache: 'none' });
           await registration.update();
         } catch (error) { console.warn('Service worker update failed', error); }
       });

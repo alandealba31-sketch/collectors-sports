@@ -16,11 +16,15 @@ test('invalid evidence cannot influence prices',()=>{
  assert.equal(count({price:0},{}),1);
 });
 
-function estimate(comps, guide={estimateUsd:100}, extra={}){
+function pricing(guide){
  const context={...ctx,MARKET:{guides:{'set|001|base|ungraded':guide}},FX_USD_MXN:20,DAY:86400000};
  const body=code.slice(code.indexOf('  function norm'),code.indexOf('  function confidenceLabel'));
  vm.runInNewContext(body,context);
- return context.estimateFor({catalogCollectionId:'set',cardNumber:'001',marketComps:comps,...extra});
+ return context;
+}
+const defaultCard={catalogCollectionId:'set',cardNumber:'001'};
+function estimate(comps, guide={estimateUsd:100}, extra={}){
+ return pricing(guide).estimateFor({...defaultCard,marketComps:comps,...extra});
 }
 function comparable(price,quality,date,id=1){
  return {...sale,price,currency:'MXN',quality,date,url:'https://example.org/sold/'+id};
@@ -58,4 +62,32 @@ test('a high advertised price leaves the exact sale estimate unchanged',()=>{
  const result=estimate([advertised,exact],null);
  assert.equal(result.estimateMxn,500);
  assert.equal(result.usedSales.length,1);
+});
+
+test('comparables stay in history when card identity changes and qualify again after restoration',()=>{
+ const {comparableCardKey,estimateFor}=pricing(null);
+ const card={...defaultCard,product:'Example',player:'Player',parallel:'Gold',serial:'01/50',condition:'PSA 9'};
+ const record={...sale,quality:'exact',cardKey:comparableCardKey(card)};
+ card.marketComps=[record];
+ assert.equal(estimateFor(card).usedSales[0],record);
+ for(const edit of [
+  {catalogCollectionId:'other'}, {catalogSubset:'Insert'}, {cardNumber:'002'},
+  {player:'Another'}, {parallel:'Silver'}, {serial:'01/99'}, {condition:'PSA 10'}, {auto:true}
+ ]){
+  const edited={...card,...edit};
+  assert.equal(estimateFor(edited),null);
+  assert.equal(edited.marketComps[0],record);
+ }
+ assert.equal(estimateFor({...card,parallel:' GOLD ',serial:'25/50',notes:'Updated'}).usedSales[0],record);
+});
+
+test('old backups remain readable and a stale sale does not mask a matching sale with the same link',()=>{
+ const {comparableCardKey,estimateFor}=pricing(null);
+ const card={...defaultCard,parallel:'Gold'};
+ const current={...sale,quality:'exact',cardKey:comparableCardKey(card)};
+ const stale={...current,price:900,cardKey:comparableCardKey({...card,parallel:'Silver'})};
+ const result=estimateFor({...card,marketComps:[stale,current]});
+ assert.equal(result.usedSales.length,1);
+ assert.equal(result.usedSales[0],current);
+ assert.equal(estimate([{...sale,quality:'exact'}],null).basis,'exact-sales');
 });
