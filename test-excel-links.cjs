@@ -103,3 +103,20 @@ test('season-aware candidates separate overlapping editions and accept equivalen
  assert.deepEqual(ids({...card,year:'2026',product:'Series Alpha 25/26'}),['tin-25-26']);
  assert.deepEqual(ids({...card,year:'2026'}).sort(),['tin-25-26','tin-26-27']);
 });
+
+test('a matching entry key cannot mask an edited player',()=>{
+ const set={...catalog,checklists:{alpha:[['AB-1','Maria Test','',false,'Base','base','','stable']]}};
+ const linked={...card,catalogCollectionId:'alpha',catalogEntryKey:'stable'};
+ assert.equal(context.hasLink(linked,set),true);
+ assert.equal(context.hasLink({...linked,player:'Another Player'},set),false);
+});
+test('confirmed aliases remain valid until their player or explicit parallel changes',()=>{
+ const row=['AB-1','Maria Test','',false,'First Team','parallel','Gold','stable'];
+ const set={...catalog,checklists:{alpha:[row]}};
+ const linked={...card,player:'M. Test',catalogCollectionId:'alpha',catalogEntryKey:'stable',parallel:'Gold',
+  catalogLinkIdentity:{ownedPlayer:'m test',catalogPlayer:'maria test',ownedParallel:'gold',catalogParallel:'gold'}};
+ assert.equal(context.hasLink(linked,set),true);
+ assert.equal(context.hasLink({...linked,parallel:'Silver'},set),false);
+ assert.equal(context.hasLink({...linked,player:'A. Test'},set),false);
+ assert.equal(context.hasLink(linked,{...set,checklists:{alpha:[row.map((v,i)=>i===6?'Silver':v)]}}),false);
+});
