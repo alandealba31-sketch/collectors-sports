@@ -255,6 +255,20 @@
       catalog.collections.push(collection);
     }
     const rows=catalog.checklists[id] ||= [];
+    // Topps lists Rodri at #26 and Raphinha at #31 in Skill Tree.
+    // Preserve the conflicting listing for review without offering it as a match.
+    if(club==='barcelona'){
+      for(let index=rows.length-1;index>=0;index--){
+        const row=rows[index];
+        if(String(row[0])!=='26'||String(row[1]).trim().toLowerCase()!=='raphinha'||row[5]!=='parallel')continue;
+        const conflicts=catalog.checklistConflicts ||= {};
+        const entries=conflicts[id] ||= [];
+        if(!entries.some(item=>JSON.stringify(item.row)===JSON.stringify(row))){
+          entries.push({row,checklistUrl,reason:'El checklist oficial asigna el número 26 a Rodri.'});
+        }
+        rows.splice(index,1);
+      }
+    }
     for(const [number,player,team,rookie,section] of entries){
       const type=section.includes('AUTOGRAPH')?'autograph':section==='RAINBOW FLICK'?'insert':'base';
       const subset=section.toLowerCase().replace(/\b\w/g,letter=>letter.toUpperCase());
