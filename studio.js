@@ -139,6 +139,44 @@
       }
     },true);
   }
+  function parsePastedSales(input, original, today, pricing){
+    const seen=new Set(pricing.usableSales(original,today).map(record=>pricing.saleKey(record.url)));
+    const records=[];
+    let duplicates=0;
+    let first=true;
+    for(const [index,line] of input.split(/\r?\n/).entries()){
+      if(!line.trim())continue;
+      const tabSeparated=line.includes('\t');
+      const parts=line.split(tabSeparated?'\t':',').map(cell=>cell.trim());
+      const header=parts.map(normalize).join('|');
+      if(first && ['fecha|moneda|precio|enlace','date|currency|price|url'].includes(header)){
+        first=false;
+        continue;
+      }
+      first=false;
+      if(parts.length!==4)return {error:index+1};
+      const [dateText,currencyText,priceText,url]=parts;
+      const mexicanDate=dateText.match(/^(\d{1,2})\/(\d{1,2})\/(20\d{2})$/);
+      const date=mexicanDate
+        ? [mexicanDate[3],mexicanDate[2].padStart(2,'0'),mexicanDate[1].padStart(2,'0')].join('-')
+        : dateText;
+      const currency=currencyText.toUpperCase();
+      const decimal=tabSeparated ? priceText.replace(',','.') : priceText;
+      const price=Number(decimal);
+      const d=new Date(date);
+      const key=pricing.saleKey(url);
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(+d) ||
+        d.toISOString().slice(0,10)!==date || date>today || !['USD','MXN'].includes(currency) ||
+        !/^\d+(\.\d{1,2})?$/.test(decimal) || !(price>0 && price<1e12) || !key){
+        return {error:index+1};
+      }
+      if(seen.has(key)){duplicates++;continue;}
+      seen.add(key);
+      records.push({date,currency,price,url});
+    }
+    return {records,duplicates};
+  }
+
   function sales(){
     const card=state.cards.find(c=>c.id===state.selectedId);
     if(!card || !$('.detail-title')) return;
@@ -146,36 +184,26 @@
     panel.className='card';
     panel.id='sales';
     panel.innerHTML=`<summary>Importar ventas comparables</summary>
-      <p class="muted">Pega ventas cerradas de la misma edición, variante y grado. Una fila por venta, separada por comas o tabuladores. Usa punto decimal y el enlace único de cada venta.</p>
+      <p class="muted">Pega ventas cerradas de la misma edición, variante y grado. Copia cuatro columnas de Excel en este orden: fecha, moneda, precio y enlace. Puedes usar coma decimal al pegar columnas. Para CSV usa punto decimal. Fechas en AAAA-MM-DD o DD/MM/AAAA.</p>
       <label for="salesRows">Fecha, moneda, precio, enlace</label>
       <textarea id="salesRows" style="width:100%" placeholder="2026-10-01,USD,40.50,https://…"></textarea>
       <button class="btn" type="button">Revisar ventas</button><p role="status"></p>`;
     $('.detail-title').after(panel);
     panel.querySelector('button').onclick=()=>{
       const msg=panel.querySelector('p[role]');
-      const rows=$('#salesRows').value.trim().split(/\r?\n/);
-      const original=card.marketComps||[];
-      const seen=new Set(window.CS_PRICING.usableSales(original).map(c=>window.CS_PRICING.saleKey(c.url)));
-      const batch=[];
+      const original=Array.isArray(card.marketComps)?card.marketComps:[];
       const today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Cancun'});
-      for(const [i,line] of rows.entries()){
-        const parts=line.split(/[,\t]/).map(s=>s.trim());
-        const [date,currency,price,url]=parts;
-        const d=new Date(date);
-        if(parts.length!==4 || !Number.isFinite(+d) || d.toISOString().slice(0,10)!==date || date>today ||
-          !['USD','MXN'].includes(currency) || !/^\d+(\.\d{1,2})?$/.test(price) || !(+price>0 && +price<1e12) ||
-          !/^https:\/\/[^\s"<>'`]+$/.test(url) || !URL.canParse(url)){
-          msg.textContent='Revisa la fila '+(i+1)+'. No se importó ninguna venta.';return;
-        }
-        const key=window.CS_PRICING.saleKey(url);
-        if(!key){msg.textContent='Enlace no válido en la fila '+(i+1);return;}
-        if(seen.has(key)) continue;
-        seen.add(key);
-        batch.push({id:uuid(),date,currency,price:+price,url,source:'Importación',quality:'exact',evidenceType:'sold',addedAt:new Date().toISOString()});
+      const parsed=parsePastedSales($('#salesRows').value,original,today,window.CS_PRICING);
+      if(parsed.error){msg.textContent='Revisa la fila '+parsed.error+'. No se importó ninguna venta.';return;}
+      if(!parsed.records.length){
+        msg.textContent=parsed.duplicates?'Estos enlaces ya están registrados.':'Pega al menos una venta.';
+        return;
       }
-      if(!batch.length){msg.textContent='Estos enlaces ya están registrados.';return;}
+      const batch=parsed.records.map(record=>({
+        ...record,id:uuid(),source:'Importación',quality:'exact',evidenceType:'sold',addedAt:new Date().toISOString()
+      }));
       const next={...card,marketComps:[...original,...batch],marketUpdatedAt:new Date().toISOString()};
-      if(!confirm('Agregar '+batch.length+' ventas a '+card.player+' #'+card.cardNumber+' · '+(card.parallel||'Base')+' · '+(card.condition||'sin grado')+'? Valor estimado resultante: '+money(toMXN(next))+' MXN')) return;
+      if(!confirm('Agregar '+batch.length+' ventas a '+card.player+' #'+card.cardNumber+' · '+(card.parallel||'Base')+' · '+(card.condition||'sin grado')+'? Duplicados omitidos: '+parsed.duplicates+'. Valor estimado resultante: '+money(toMXN(next))+' MXN')) return;
       const idx=state.cards.indexOf(card);
       state.cards[idx]=next;
       try {saveCards();} catch {state.cards[idx]=card;msg.textContent='Sin espacio para guardar las ventas.';return;}
