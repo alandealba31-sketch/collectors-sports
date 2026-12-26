@@ -2,8 +2,8 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const vm=require('node:vm');
 const fs=require('node:fs');
-const context={render(){},filteredCards(){return []},state:{},document:{querySelector(){return null}}};
-vm.runInNewContext(fs.readFileSync('archive.js','utf8').replace('function linkPanel(){','globalThis.find=excelCandidates;globalThis.plan=planMerge;globalThis.review=reviewGroups;globalThis.hasLink=hasCatalogLink;function linkPanel(){'),context);
+const context={render(){},filteredCards(){return []},state:{},document:{querySelector(){return null}},Blob,atob};
+vm.runInNewContext(fs.readFileSync('archive.js','utf8').replace('function linkPanel(){','globalThis.find=excelCandidates;globalThis.plan=planMerge;globalThis.review=reviewGroups;globalThis.hasLink=hasCatalogLink;globalThis.photos=planBackupPhotos;globalThis.fill=fillBackupPhotos;function linkPanel(){'),context);
 const card={player:'María Test',sport:'Tennis',year:'2026',product:'Series Alpha 2026',cardNumber:'#AB-1'};
 const catalog={collections:[{id:'alpha',sport:'Tennis',name:'Series Alpha',year:'2026'}],checklists:{alpha:[['AB-10','Maria Test'],['AB-1','Maria Test'],['AB-1','Maria Test','',false,'Gold'],['AB-1','Maria Test Jr']]}};
 test('preserves distinct variants and matches full numbers and names',()=>{
@@ -36,6 +36,50 @@ test('serial numbers do not merge different products, editions, codes or variant
 });
 test('detects an identical record within a single import',()=>{
  assert.equal(context.plan([],[{...card,id:'abc'},{...card,id:'abc-copy'}]).possible,1);
+});
+
+const fixturePhoto='data:image/png;base64,AA==';
+test('an existing Excel ID recovers photos under the local app ID and preserves edits',()=>{
+ const local=Object.freeze({...card,id:'local',excelId:'ABC-1',notes:'Edited',currentValue:220});
+ const incoming={...card,id:'backup',excelId:'abc-1',currentValue:40};
+ const writes=context.photos([local],[incoming],[],{'backup:front':fixturePhoto});
+ assert.deepEqual(Array.from(writes,w=>w.key),['local:front']);
+ assert.equal(local.currentValue,220);
+ assert.equal(local.notes,'Edited');
+});
+test('ambiguous identifiers and fuzzy matches cannot transfer photos',()=>{
+ const local={...card,id:'local',excelId:'ABC-1'};
+ const incoming={...card,id:'backup',excelId:'abc-1'};
+ const photos={'backup:front':fixturePhoto,'local:front':fixturePhoto};
+ assert.equal(context.photos([local,{...local,id:'another'}],[incoming],[],photos).length,0);
+ assert.equal(context.photos([local],[incoming,{...local,excelId:''}],[],photos).length,0);
+ assert.equal(context.photos([local],[{...incoming,excelId:'different'}],[],photos).length,0);
+ assert.equal(context.photos([local],[{...local,excelId:'different'}],[],photos).length,0);
+});
+test('photo restore fills missing sides and repeated imports preserve local photos',async()=>{
+ const oldPhoto=new Blob(['local']);
+ const database=new Map([['local:front',oldPhoto]]);
+ let closes=0;
+ context.MEDIA_STORE='photos';
+ context.openMediaDb=async()=>({
+  close(){closes++},
+  transaction(){
+   const queue=[];
+   const tx={objectStore(){return {
+    get(key){const req={};queue.push(()=>{req.result=database.get(key);req.onsuccess()});return req;},
+    add(blob,key){assert.equal(database.has(key),false);const req={};queue.push(()=>{database.set(key,blob);req.onsuccess()});return req;}
+   }}};
+   queueMicrotask(()=>{for(const action of queue)action();tx.oncomplete()});
+   return tx;
+  }
+ });
+ const local={...card,id:'local'};
+ const writes=context.photos([local],[local],[],{'local:front':fixturePhoto,'local:back':fixturePhoto});
+ assert.equal(await context.fill(writes),1);
+ assert.equal(database.get('local:front'),oldPhoto);
+ assert.equal(database.get('local:back').type,'image/png');
+ assert.equal(await context.fill(writes),0);
+ assert.equal(closes,2);
 });
 
 test('review separates unique, ambiguous and missing suggestions without linking cards',()=>{

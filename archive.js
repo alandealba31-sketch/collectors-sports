@@ -52,6 +52,48 @@
     }
     return {extra,possible,existing};
   }
+  function planBackupPhotos(current, incoming, extra, photos){
+    const writes=[];
+    const matches=(a,b)=>a.id===b.id || Boolean(canon(a.excelId) && canon(a.excelId)===canon(b.excelId));
+    for(const source of incoming){
+      if(!sides.some(side=>photos?.[source.id+':'+side]))continue;
+      if(incoming.filter(other=>matches(other,source)).length!==1)continue;
+      const targets=current.filter(card=>matches(card,source));
+      const target=targets.length===0 ? extra.find(card=>card===source) : targets.length===1 ? targets[0] : null;
+      if(!target)continue;
+      if(incoming.filter(other=>matches(other,target)).length!==1)continue;
+      if(canon(source.excelId) && canon(target.excelId) && canon(source.excelId)!==canon(target.excelId))continue;
+      for(const side of sides){
+        const url=photos[source.id+':'+side];
+        if(!url)continue;
+        const image=typeof url==='string' && url.match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+=*)$/);
+        if(!image)throw Error('Formato de foto inválido');
+        const bytes=Uint8Array.from(atob(image[2]),c=>c.charCodeAt(0));
+        writes.push({key:target.id+':'+side,blob:new Blob([bytes],{type:image[1]})});
+      }
+    }
+    return writes;
+  }
+  async function fillBackupPhotos(writes){
+    if(!writes.length)return 0;
+    const db=await openMediaDb();
+    try{
+      return await new Promise((resolve,reject)=>{
+        const tx=db.transaction(MEDIA_STORE,'readwrite');
+        const store=tx.objectStore(MEDIA_STORE);
+        let filled=0;
+        tx.oncomplete=()=>resolve(filled);
+        tx.onabort=()=>reject(tx.error);
+        for(const {key,blob} of writes){
+          const lookup=store.get(key);
+          lookup.onsuccess=()=>{
+            if(lookup.result!==undefined)return;
+            store.add(blob,key).onsuccess=()=>filled++;
+          };
+        }
+      });
+    }finally{db.close();}
+  }
   async function merge(file){
     const data=JSON.parse(await file.text());
     if(data.app!=='Collectors Sports'||!Array.isArray(data.cards))throw Error();
@@ -61,26 +103,27 @@
         if(card[key]&&!/^https:\/\//.test(card[key]))delete card[key];
       }
       if(!Array.isArray(card.marketComps))delete card.marketComps;
-      for(const sale of card.marketComps||[])if(sale.url&&!/^https:\/\//.test(sale.url))delete sale.url;
+      for(const sale of card.marketComps||[])if(sale?.url&&!/^https:\/\//.test(sale.url))delete sale.url;
     }
+    const writes=planBackupPhotos(state.cards,data.cards,extra,data.photos);
     const report=extra.length+' nuevas · '+possible+' posibles duplicados omitidos · '+existing+' ID existentes (app o Excel).';
-    if(!extra.length){alert(report);return;}
-    if(!confirm(report+' Se conservarán tus cartas actuales. ¿Agregar las nuevas?'))return;
-    const before=JSON.stringify(state.cards);
+    if(!extra.length&&!writes.length){alert(report);return;}
     const saved=localStorage.getItem(STORAGE_KEY);
-    for(const card of extra){
-      for(const side of sides){
-        const url=data.photos?.[card.id+':'+side];
-        if(!url || await getPhoto(card.id,side))continue;
-        if(typeof url!=='string'||!/^data:image\/(jpeg|png|webp);base64,/.test(url))throw Error();
-        const bytes=Uint8Array.from(atob(url.split(',')[1]),c=>c.charCodeAt(0));
-        await putPhoto(card.id,side,new Blob([bytes],{type:url.slice(5,url.indexOf(';'))}));
-      }
-    }
-    if(JSON.stringify(state.cards)!==before||localStorage.getItem(STORAGE_KEY)!==saved)throw Error();
+    if(!confirm(report+' ¿Importar cartas nuevas y recuperar fotos faltantes?'))return;
+    if(localStorage.getItem(STORAGE_KEY)!==saved)throw Error();
     const next=state.cards.concat(extra);
-    localStorage.setItem(STORAGE_KEY,JSON.stringify(next));
-    state.cards=next;state.view='collection';state.sport='Todos';state.query='';render();
+    if(extra.length){
+      localStorage.setItem(STORAGE_KEY,JSON.stringify(next));
+      state.cards=next;
+    }
+    state.view='collection';state.sport='Todos';state.query='';
+    try{
+      const filled=await fillBackupPhotos(writes);
+      alert(report+' · '+filled+' fotos recuperadas.');
+    }catch{
+      alert(report+' Las fotos no se pudieron guardar. Puedes volver a importar el mismo respaldo para recuperarlas.');
+    }
+    render();
   }
   exportBackup=()=>download().catch(()=>alert('No se pudo crear el respaldo con fotos.'));
   importBackup=file=>merge(file).catch(()=>alert('No pude completar la importación. Revisa el archivo, el espacio disponible y que no haya cambios en otra pestaña.'));

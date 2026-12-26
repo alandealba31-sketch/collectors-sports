@@ -1,7 +1,7 @@
-const CACHE='collectors-sports-v12t';
+const CACHE='collectors-sports-v12u';
 const IMAGE_CACHE='collectors-sports-images-v6';
 const CORE=[
-  './archive.js?v=12s',
+  './archive.js?v=12t',
   './catalog-tins-12.js?v=12k',
   './v05.css?v=09a','./v06.css?v=09a','./v06-polish.css?v=09a','./v07.css?v=09a','./catalog-owned-priority-expanded.js?v=12b',
   './','./index.html','./styles.css?v=12b','./mobile-background.css?v=12b','./card-visuals.css?v=12b',
