@@ -157,8 +157,10 @@
   function edition(year,product){
     const explicit=seasonRange(year)||seasonRange(product);
     if(explicit)return explicit;
-    const calendar=String(year??'').trim().match(/^20\d{2}$/);
-    return calendar ? {start:Number(calendar[0]),end:null} : null;
+    const productYears=String(product??'').match(/\b20\d{2}\b/g) || [];
+    const calendar=String(year??'').trim().match(/^20\d{2}$/)?.[0] ||
+      (productYears.length===1 ? productYears[0] : '');
+    return calendar ? {start:Number(calendar),end:null} : null;
   }
   function editionsConflict(saved,candidate){
     if(!saved||!candidate)return false;
@@ -188,13 +190,18 @@
     const number=numberKey(card.excelNumber??card.cardNumber);
     const product=new Set(words(card.product));
     const savedEdition=edition(card.year,card.product);
+    const generic=new Set(['topps','panini','bowman','pokemon','upper','deck','base','set','cards','trading',...words(card.manufacturer)]);
+    const productTerms=[...product].filter(word=>!generic.has(word) && !/^\d+$/.test(word));
     const matches=[];
     for(const entry of players.get(card.sport+'|'+personKey(card.player))||[]){
       const {collection,tokens,season,...match}=entry;
       if(number && numberKey(match.number)!==number)continue;
       if(editionsConflict(savedEdition,season))continue;
       const overlap=[...product].filter(w=>tokens.has(w)).length;
-      if(!number && overlap<2)continue;
+      if(!number){
+        const brand=new Set(words(collection.manufacturer));
+        if(productTerms.filter(word=>tokens.has(word) && !brand.has(word)).length<2)continue;
+      }
       matches.push({collection,...match,overlap});
     }
     return matches.sort((a,b)=>b.overlap-a.overlap);

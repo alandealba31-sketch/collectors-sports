@@ -222,3 +222,12 @@ test('confirmed aliases remain valid until their player or explicit parallel cha
  assert.equal(context.hasLink({...linked,player:'A. Test'},set),false);
  assert.equal(context.hasLink(linked,{...set,checklists:{alpha:[row.map((v,i)=>i===6?'Silver':v)]}}),false);
 });
+
+test('a missing card number needs product evidence beyond brand and year',()=>{
+ const source={...card,cardNumber:'',year:'',product:'Topps 2026'};
+ const target={collections:[{...catalog.collections[0],name:'Topps Series Alpha',manufacturer:'Topps'}],checklists:catalog.checklists};
+ assert.equal(context.find(source,target).length,0);
+ assert.equal(context.find({...source,product:'Topps Series Alpha 2026'},target).length,3);
+ assert.equal(context.find({...source,product:'Topps Series Alpha 2025'},target).length,0);
+ assert.equal(context.find({...source,cardNumber:'AB-10'},target).length,1);
+});
