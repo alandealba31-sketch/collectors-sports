@@ -122,10 +122,14 @@
     }
 
     const exactComps = comps.filter(comp => comp.quality === 'exact');
+    const cutoff = Date.now() - 90 * DAY;
+    const recentExact = exactComps.filter(comp => Date.parse(comp.date + 'T23:59:59-05:00') >= cutoff);
     const guideMxn = num(guide?.estimateMxn);
     const guideValue = guideMxn > 0 ? guideMxn : usdToMxn(guide?.estimateUsd);
     const basis = exactComps.length ? 'exact-sales' : guideValue > 0 ? 'guide' : 'similar-sales';
-    const usedSales = basis === 'exact-sales' ? exactComps : basis === 'similar-sales' ? comps : [];
+    const historicalExact = basis === 'exact-sales' && recentExact.length === 0;
+    const exactSample = historicalExact ? exactComps : recentExact;
+    const usedSales = basis === 'exact-sales' ? exactSample : basis === 'similar-sales' ? comps : [];
     const points = usedSales.map(comp => ({
       value: compToMxn(comp),
       weight: recencyWeight(comp.date) * qualityWeight(comp.quality)
@@ -148,13 +152,12 @@
       highMxn = Math.max(...points.map(x => x.value));
     }
 
-    const recentExact = exactComps.filter(c => Date.now() - Date.parse(c.date) <= 90 * DAY).length;
     let confidence = 'low';
-    if (basis === 'exact-sales' && recentExact >= 5) confidence = 'high';
-    else if (basis === 'exact-sales' && recentExact >= 3) confidence = 'medium';
+    if (basis === 'exact-sales' && recentExact.length >= 5) confidence = 'high';
+    else if (basis === 'exact-sales' && recentExact.length >= 3) confidence = 'medium';
     else if (basis === 'guide' && guide?.confidence) confidence = guide.confidence;
 
-    return { estimateMxn, lowMxn, highMxn, confidence, guide, comps, basis, usedSales };
+    return { estimateMxn, lowMxn, highMxn, confidence, guide, comps, basis, usedSales, historicalExact };
 
   }
 
@@ -189,7 +192,9 @@
     if (!result) return 'Sin estimación';
     if (result.basis === 'custom') return 'Valor personalizado';
     if (result.basis === 'manual') return 'Valor manual registrado';
-    if (result.basis === 'exact-sales') return `Coincidencias exactas registradas (${result.usedSales.length})`;
+    if (result.basis === 'exact-sales') return result.historicalExact
+      ? `Ventas exactas históricas (${result.usedSales.length})`
+      : `Ventas exactas de los últimos 90 días (${result.usedSales.length})`;
     if (result.basis === 'similar-sales') return `Ventas de cartas similares (${result.usedSales.length})`;
     if (result.guide?.source) return `${result.guide.source} · historial de ventas`;
     return 'Mercado';

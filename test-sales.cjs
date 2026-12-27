@@ -91,3 +91,18 @@ test('old backups remain readable and a stale sale does not mask a matching sale
  assert.equal(result.usedSales[0],current);
  assert.equal(estimate([{...sale,quality:'exact'}],null).basis,'exact-sales');
 });
+
+test('old exact sales stay in history and do not widen a recent price range',()=>{
+ const recent=new Date(Date.now()-86400000).toISOString().slice(0,10);
+ const older=comparable(2000,'exact','2020-01-01');
+ const current=comparable(500,'exact',recent,2);
+ const result=estimate([older,current],null);
+ assert.equal(result.comps.length,2);
+ assert.equal(result.usedSales.length,1);
+ assert.equal(result.highMxn,500);
+ assert.equal(result.historicalExact,false);
+ const historical=estimate([older],null);
+ assert.equal(historical.estimateMxn,2000);
+ assert.equal(historical.confidence,'low');
+ assert.equal(historical.historicalExact,true);
+});
