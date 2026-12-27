@@ -231,3 +231,17 @@ test('a missing card number needs product evidence beyond brand and year',()=>{
  assert.equal(context.find({...source,product:'Topps Series Alpha 2025'},target).length,0);
  assert.equal(context.find({...source,cardNumber:'AB-10'},target).length,1);
 });
+
+test('the preview shows the photo upper bound and cancellation saves nothing',async()=>{
+ const saved={...card,id:'local'};
+ const next={...card,id:'backup',cardNumber:'AB-2'};
+ const scenario=backupScenario(saved,[next],{'backup:front':fixturePhoto});
+ let preview='';
+ scenario.local.confirm=message=>{preview=message;return false;};
+ scenario.local.openMediaDb=async()=>assert.fail('Cancelled preview opened photo storage');
+ await scenario.local.importBackup(scenario.file);
+ assert.match(preview,/1 nuevas/);
+ assert.match(preview,/Hasta 1 fotos del respaldo/);
+ assert.deepEqual(scenario.value.cards,[saved]);
+ assert.equal(scenario.alerts.length,0);
+});

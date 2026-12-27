@@ -126,7 +126,10 @@
     const report=extra.length+' nuevas · '+possible+' posibles duplicados omitidos · '+existing+' ID existentes (app o Excel).'+
       (invalid?' Se omitieron '+invalid+' fotos con formato inválido.':'');
     if(!extra.length&&!writes.length){alert(report);return;}
-    if(!confirm(report+' ¿Importar cartas nuevas y recuperar fotos faltantes?'))return;
+    const photoPreview=writes.length
+      ? ' Hasta '+writes.length+' fotos del respaldo pueden recuperarse. Las fotos que ya tienes se conservan.'
+      : ' No hay fotos recuperables en esta importación.';
+    if(!confirm(report+photoPreview+' ¿Continuar con la importación?'))return;
     if(!unchanged()){alert(reloadMessage);return;}
     const next=state.cards.concat(extra);
     if(extra.length){
@@ -136,7 +139,8 @@
     state.view='collection';state.sport='Todos';state.query='';
     try{
       const filled=await fillBackupPhotos(writes);
-      alert(report+' · '+filled+' fotos recuperadas.');
+      const kept=writes.length-filled;
+      alert(report+' '+filled+' fotos recuperadas.'+(kept?' '+kept+' fotos locales conservadas.':''));
     }catch{
       alert(report+' Las fotos no se pudieron guardar. Puedes volver a importar el mismo respaldo para recuperarlas.');
     }
