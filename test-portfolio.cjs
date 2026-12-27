@@ -104,3 +104,21 @@ test('conflicting Barcelona parallel remains available for review but cannot be 
  assert.equal(catalog.checklists[id].find(row=>row[0]==='26')[1],'Rodri');
  assert.equal(catalog.checklists[id].find(row=>row[0]==='31')[1],'Raphinha');
 });
+
+test('Destined Rivals EN has the numbered checklist and stable entries', () => {
+  const id = 'pokemon-dri-en';
+  const catalog = {collections:[],checklists:{}};
+  const code = fs.readFileSync('catalog-pokemon.js','utf8');
+  for (let i = 0; i < 2; i++) vm.runInNewContext(code,{window:{CS_CATALOG:catalog}});
+  const collections = catalog.collections.filter(collection => collection.id === id);
+  assert.equal(collections.length,1);
+  assert.equal(collections[0].baseCount,182);
+  const rows = catalog.checklists[id];
+  assert.equal(rows.length,244);
+  assert.equal(new Set(rows.map(row => row[7])).size,244);
+  rows.forEach((row,index)=>assert.equal(Number(row[0]),index+1));
+  assert.equal(rows[181][1],"Team Rocket's Energy");
+  assert.equal(rows[182][4],'Illustration Rare');
+  assert.equal(rows[230][1],"Team Rocket's Mewtwo ex");
+  assert.equal(rows[243][4],'Hyper Rare');
+});
