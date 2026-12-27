@@ -122,3 +122,20 @@ test('Destined Rivals EN has the numbered checklist and stable entries', () => {
   assert.equal(rows[230][1],"Team Rocket's Mewtwo ex");
   assert.equal(rows[243][4],'Hyper Rare');
 });
+
+test('Destined Rivals references match numbered entries and preserve existing images', () => {
+  const id = 'pokemon-dri-en';
+  const saved = {front:'existing'};
+  const images = {cards:{[id + '|230']:saved}};
+  const catalog = {collections:[],checklists:{}};
+  vm.runInNewContext(fs.readFileSync('catalog-pokemon.js','utf8'),{window:{CS_CATALOG:catalog,CS_IMAGE_CATALOG:images}});
+  const refs = Object.entries(images.cards).filter(([key])=>key.startsWith(id + '|'));
+  assert.equal(refs.length,18);
+  assert.equal(images.cards[id + '|230'],saved);
+  for (const [key, entry] of refs) {
+    if (entry === saved) continue;
+    assert.ok(entry.front.includes('-destined-rivals-' + key.split('|')[1] + '-'));
+  }
+  assert.match(images.cards[id + '|231'].label,/Mewtwo ex · 231\/182 · Special Illustration Rare/);
+  assert.equal(images.cards[id + '|240'],undefined);
+});

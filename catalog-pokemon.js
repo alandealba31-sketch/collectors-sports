@@ -392,3 +392,39 @@
     return [number, name, 'DRI', false, index < 182 ? 'Base' : rarity, 'base', '', id + '-' + number];
   });
 })();
+
+// DRI fronts identified by their labels in the visual checklist.
+(() => {
+  const id = 'pokemon-dri-en';
+  const sourcePage = 'https://carddogtcg.com/pages/pokemon-scarlet-violet-destined-rivals-set-list';
+  const root = window.CS_IMAGE_CATALOG ||= {};
+  const cards = root.cards ||= {};
+  const fronts = {
+    "217": "https://cdn.shopify.com/s/files/1/0774/6109/4696/files/pokemon-scarlet-violet-destined-rivals-217-team-rockets-crobat-ex.png?width=300",
+    "218": "https://cdn.shopify.com/s/files/1/0774/6109/4696/files/pokemon-scarlet-violet-destined-rivals-218-arvens-mabosstiff-ex.png?width=300",
+    "219": "https://cdn.shopify.com/s/files/1/0774/6109/4696/files/pokemon-scarlet-violet-destined-rivals-219-team-rockets-persian-ex.png?width=300",
+    "220": "https://cdn.shopify.com/s/files/1/0774/6109/4696/files/pokemon-scarlet-violet-destined-rivals-220-emcees-hype.png?width=300",
+    "221": "https://cdn.shopify.com/s/files/1/0774/6109/4696/files/pokemon-scarlet-violet-destined-rivals-221-ethans-adventure.png?width=300",
+    "222": "https://cdn.shopify.com/s/files/1/0774/6109/4696/files/pokemon-scarlet-violet-destined-rivals-222-judge.png?width=300",
+    "223": "https://cdn.shopify.com/s/files/1/0774/6109/4696/files/pokemon-scarlet-violet-destined-rivals-223-team-rockets-archer.png?width=300",
+    "224": "https://cdn.shopify.com/s/files/1/0774/6109/4696/files/pokemon-scarlet-violet-destined-rivals-224-team-rockets-ariana.png?width=300",
+    "225": "https://cdn.shopify.com/s/files/1/0774/6109/4696/files/pokemon-scarlet-violet-destined-rivals-225-team-rockets-giovanni.png?width=300",
+    "226": "https://cdn.shopify.com/s/files/1/0774/6109/4696/files/pokemon-scarlet-violet-destined-rivals-226-team-rockets-petrel.png?width=300",
+    "227": "https://cdn.shopify.com/s/files/1/0774/6109/4696/files/pokemon-scarlet-violet-destined-rivals-227-team-rockets-proton.png?width=300",
+    "228": "https://cdn.shopify.com/s/files/1/0774/6109/4696/files/pokemon-scarlet-violet-destined-rivals-228-yanmega-ex.png?width=300",
+    "229": "https://cdn.shopify.com/s/files/1/0774/6109/4696/files/pokemon-scarlet-violet-destined-rivals-229-team-rockets-moltres-ex.png?width=300",
+    "230": "https://cdn.shopify.com/s/files/1/0774/6109/4696/files/pokemon-scarlet-violet-destined-rivals-230-ethans-ho-oh-ex.png?width=300",
+    "231": "https://cdn.shopify.com/s/files/1/0774/6109/4696/files/pokemon-scarlet-violet-destined-rivals-231-team-rockets-mewtwo-ex.png?width=300",
+    "232": "https://cdn.shopify.com/s/files/1/0774/6109/4696/files/pokemon-scarlet-violet-destined-rivals-232-cynthias-garchomp-ex.png?width=300",
+    "233": "https://cdn.shopify.com/s/files/1/0774/6109/4696/files/pokemon-scarlet-violet-destined-rivals-233-team-rockets-nidoking-ex.png?width=300",
+    "234": "https://cdn.shopify.com/s/files/1/0774/6109/4696/files/pokemon-scarlet-violet-destined-rivals-234-team-rockets-crobat-ex.png?width=300"
+  };
+  for (const [number, name, , , rarity] of window.CS_CATALOG.checklists[id]) {
+    const front = fronts[number];
+    if (!front) continue;
+    cards[id + '|' + number] ||= {
+      front, kind:'exact', exactVerified:true, variant:'Base',
+      label:name + ' · ' + number + '/182 · ' + rarity, source:'CardDogTCG', sourcePage
+    };
+  }
+})();
