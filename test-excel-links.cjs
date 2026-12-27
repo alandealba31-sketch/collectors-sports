@@ -38,11 +38,11 @@ test('detects an identical record within a single import',()=>{
  assert.equal(context.plan([],[{...card,id:'abc'},{...card,id:'abc-copy'}]).possible,1);
 });
 
-const fixturePhoto='data:image/png;base64,AA==';
+const fixturePhoto='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==';
 test('an existing Excel ID recovers photos under the local app ID and preserves edits',()=>{
  const local=Object.freeze({...card,id:'local',excelId:'ABC-1',notes:'Edited',currentValue:220});
  const incoming={...card,id:'backup',excelId:'abc-1',currentValue:40};
- const writes=context.photos([local],[incoming],[],{'backup:front':fixturePhoto});
+ const {writes}=context.photos([local],[incoming],[],{'backup:front':fixturePhoto});
  assert.deepEqual(Array.from(writes,w=>w.key),['local:front']);
  assert.equal(local.currentValue,220);
  assert.equal(local.notes,'Edited');
@@ -51,10 +51,10 @@ test('ambiguous identifiers and fuzzy matches cannot transfer photos',()=>{
  const local={...card,id:'local',excelId:'ABC-1'};
  const incoming={...card,id:'backup',excelId:'abc-1'};
  const photos={'backup:front':fixturePhoto,'local:front':fixturePhoto};
- assert.equal(context.photos([local,{...local,id:'another'}],[incoming],[],photos).length,0);
- assert.equal(context.photos([local],[incoming,{...local,excelId:''}],[],photos).length,0);
- assert.equal(context.photos([local],[{...incoming,excelId:'different'}],[],photos).length,0);
- assert.equal(context.photos([local],[{...local,excelId:'different'}],[],photos).length,0);
+ assert.equal(context.photos([local,{...local,id:'another'}],[incoming],[],photos).writes.length,0);
+ assert.equal(context.photos([local],[incoming,{...local,excelId:''}],[],photos).writes.length,0);
+ assert.equal(context.photos([local],[{...incoming,excelId:'different'}],[],photos).writes.length,0);
+ assert.equal(context.photos([local],[{...local,excelId:'different'}],[],photos).writes.length,0);
 });
 test('photo restore fills missing sides and repeated imports preserve local photos',async()=>{
  const oldPhoto=new Blob(['local']);
@@ -74,12 +74,70 @@ test('photo restore fills missing sides and repeated imports preserve local phot
   }
  });
  const local={...card,id:'local'};
- const writes=context.photos([local],[local],[],{'local:front':fixturePhoto,'local:back':fixturePhoto});
+ const {writes}=context.photos([local],[local],[],{'local:front':fixturePhoto,'local:back':fixturePhoto});
  assert.equal(await context.fill(writes),1);
  assert.equal(database.get('local:front'),oldPhoto);
  assert.equal(database.get('local:back').type,'image/png');
  assert.equal(await context.fill(writes),0);
  assert.equal(closes,2);
+});
+
+function backupScenario(saved, incoming, photos={}){
+ const alerts=[];
+ const value={cards:[saved]};
+ const local={
+  render(){},filteredCards(){return []},
+  document:{querySelector(){return null}},Blob,atob,
+  state:{cards:[saved]},alert:message=>alerts.push(message),confirm:()=>true,
+  loadCards:()=>value.cards,
+  STORAGE_KEY:'cards',MEDIA_STORE:'photos',
+  localStorage:{setItem(key,cards){assert.equal(key,'cards');value.cards=JSON.parse(cards);}},
+  openMediaDb:async()=>{throw Error('Storage failure');}
+ };
+ vm.runInNewContext(fs.readFileSync('archive.js','utf8'),local);
+ const file={text:async()=>JSON.stringify({app:'Collectors Sports',cards:incoming,photos})};
+ return {local,alerts,value,file};
+}
+
+test('invalid photo encodings are skipped individually before saving the rest of a backup',async()=>{
+ const saved={...card,id:'local'};
+ const next={...card,id:'backup',cardNumber:'AB-2'};
+ for(const invalid of ['data:image/png;base64,A', 'data:image/jpeg;base64,'+fixturePhoto.split(',')[1], 'invalid']){
+  const photos={'backup:front':fixturePhoto,'backup:back':invalid};
+  const plan=context.photos([saved],[next],[next],photos);
+  assert.equal(plan.invalid,1);
+  assert.deepEqual(Array.from(plan.writes,w=>w.key),['backup:front']);
+ }
+ const scenario=backupScenario(saved,[next],{'backup:front':'invalid'});
+ await scenario.local.importBackup(scenario.file);
+ assert.deepEqual(scenario.value.cards.map(c=>c.id),['local','backup']);
+ assert.match(scenario.alerts[0],/formato inválido/);
+});
+
+test('a stale tab or changes during confirmation cannot overwrite saved cards',async()=>{
+ const saved={...card,id:'local',notes:'old'};
+ const later={...saved,notes:'new'};
+ const next={...card,id:'backup',cardNumber:'AB-2'};
+ for(const duringConfirm of [false,true]){
+  const scenario=backupScenario(saved,[next],{'backup:front':fixturePhoto});
+  if(duringConfirm)scenario.local.confirm=()=>{scenario.value.cards=[later];return true;};
+  else scenario.value.cards=[later];
+  await scenario.local.importBackup(scenario.file);
+  assert.deepEqual(scenario.value.cards,[later]);
+  assert.match(scenario.alerts[0],/otra pestaña/);
+ }
+});
+
+test('a photo storage failure leaves saved cards ready for a retry without duplicates',async()=>{
+ const saved={...card,id:'local'};
+ const next={...card,id:'backup',cardNumber:'AB-2'};
+ const scenario=backupScenario(saved,[next],{'backup:front':fixturePhoto});
+ await scenario.local.importBackup(scenario.file);
+ await scenario.local.importBackup(scenario.file);
+ assert.deepEqual(scenario.value.cards.map(c=>c.id),['local','backup']);
+ assert.equal(scenario.alerts.length,2);
+ assert.match(scenario.alerts[1],/0 nuevas/);
+ assert.match(scenario.alerts[1],/Las fotos no se pudieron guardar/);
 });
 
 test('review separates unique, ambiguous and missing suggestions without linking cards',()=>{

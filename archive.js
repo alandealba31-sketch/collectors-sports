@@ -54,6 +54,7 @@
   }
   function planBackupPhotos(current, incoming, extra, photos){
     const writes=[];
+    let invalid=0;
     const matches=(a,b)=>a.id===b.id || Boolean(canon(a.excelId) && canon(a.excelId)===canon(b.excelId));
     for(const source of incoming){
       if(!sides.some(side=>photos?.[source.id+':'+side]))continue;
@@ -66,13 +67,25 @@
       for(const side of sides){
         const url=photos[source.id+':'+side];
         if(!url)continue;
-        const image=typeof url==='string' && url.match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+=*)$/);
-        if(!image)throw Error('Formato de foto inválido');
-        const bytes=Uint8Array.from(atob(image[2]),c=>c.charCodeAt(0));
-        writes.push({key:target.id+':'+side,blob:new Blob([bytes],{type:image[1]})});
+        const blob=backupPhoto(url);
+        if(blob)writes.push({key:target.id+':'+side,blob});
+        else invalid++;
       }
     }
-    return writes;
+    return {writes,invalid};
+  }
+  function backupPhoto(url){
+    const image=typeof url==='string' && url.match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+={0,2})$/);
+    if(!image)return null;
+    let data;
+    try{data=atob(image[2]);}catch{return null;}
+    const valid={
+      'image/jpeg':data.startsWith('\xff\xd8\xff'),
+      'image/png':data.startsWith('\x89PNG\r\n\x1a\n'),
+      'image/webp':data.startsWith('RIFF') && data.slice(8,12)==='WEBP'
+    };
+    if(!valid[image[1]])return null;
+    return new Blob([Uint8Array.from(data,c=>c.charCodeAt(0))],{type:image[1]});
   }
   async function fillBackupPhotos(writes){
     if(!writes.length)return 0;
@@ -97,6 +110,10 @@
   async function merge(file){
     const data=JSON.parse(await file.text());
     if(data.app!=='Collectors Sports'||!Array.isArray(data.cards))throw Error();
+    const current=JSON.stringify(state.cards);
+    const unchanged=()=>JSON.stringify(state.cards)===current && JSON.stringify(loadCards())===current;
+    const reloadMessage='El inventario cambió en otra pestaña. Recarga la app antes de importar el respaldo.';
+    if(!unchanged()){alert(reloadMessage);return;}
     const {extra,possible,existing}=planMerge(state.cards,data.cards);
     for(const card of extra){
       for(const key of ['sourceUrl','referenceImageUrl','referenceImageSourcePage']){
@@ -105,12 +122,12 @@
       if(!Array.isArray(card.marketComps))delete card.marketComps;
       for(const sale of card.marketComps||[])if(sale?.url&&!/^https:\/\//.test(sale.url))delete sale.url;
     }
-    const writes=planBackupPhotos(state.cards,data.cards,extra,data.photos);
-    const report=extra.length+' nuevas · '+possible+' posibles duplicados omitidos · '+existing+' ID existentes (app o Excel).';
+    const {writes,invalid}=planBackupPhotos(state.cards,data.cards,extra,data.photos);
+    const report=extra.length+' nuevas · '+possible+' posibles duplicados omitidos · '+existing+' ID existentes (app o Excel).'+
+      (invalid?' Se omitieron '+invalid+' fotos con formato inválido.':'');
     if(!extra.length&&!writes.length){alert(report);return;}
-    const saved=localStorage.getItem(STORAGE_KEY);
     if(!confirm(report+' ¿Importar cartas nuevas y recuperar fotos faltantes?'))return;
-    if(localStorage.getItem(STORAGE_KEY)!==saved)throw Error();
+    if(!unchanged()){alert(reloadMessage);return;}
     const next=state.cards.concat(extra);
     if(extra.length){
       localStorage.setItem(STORAGE_KEY,JSON.stringify(next));
