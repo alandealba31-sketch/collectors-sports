@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T16:26:22.724Z",
+  "generatedAt": "2026-12-27T17:14:51.216Z",
   "scriptFilesEvaluated": 54,
   "scriptFailures": [
     {
@@ -7,23 +7,23 @@
       "error": "document is not defined"
     }
   ],
-  "collectionsWithChecklist": 85,
-  "collectionRecords": 96,
-  "searchableIdentities": 22998,
+  "collectionsWithChecklist": 86,
+  "collectionRecords": 97,
+  "searchableIdentities": 22999,
   "bySport": {
     "NFL": 6339,
-    "Soccer": 5001,
+    "Soccer": 4996,
     "NBA": 4589,
-    "MLB": 3953,
+    "MLB": 3958,
     "WWE": 1115,
     "UFC": 953,
     "Tennis": 797,
-    "F1": 251
+    "F1": 252
   },
-  "verifiedExactFrontRecords": 2159,
-  "approximateUniqueExactFrontIdentities": 2159,
-  "searchableIdentitiesWithExactFront": 2494,
-  "exactFrontCoveragePct": 10.84,
+  "verifiedExactFrontRecords": 2163,
+  "approximateUniqueExactFrontIdentities": 2163,
+  "searchableIdentitiesWithExactFront": 2500,
+  "exactFrontCoveragePct": 10.87,
   "topCollections": [
     {
       "id": "topps-chrome-football-2025",
@@ -37,8 +37,8 @@
       "id": "bowman-chrome-baseball-2026",
       "name": "Bowman Chrome 2026",
       "sport": "MLB",
-      "rows": 1929,
-      "identities": 1929,
+      "rows": 1933,
+      "identities": 1933,
       "coverage": "expanded-structured"
     },
     {
@@ -149,8 +149,8 @@
       "id": "topps-chrome-college-baseball-2026",
       "name": "Chrome College Baseball 2026",
       "sport": "MLB",
-      "rows": 467,
-      "identities": 467,
+      "rows": 468,
+      "identities": 468,
       "coverage": "expanded-structured"
     },
     {
@@ -181,8 +181,8 @@
       "id": "topps-chrome-ucc-2025-26",
       "name": "Chrome UEFA 25/26",
       "sport": "Soccer",
-      "rows": 340,
-      "identities": 332,
+      "rows": 341,
+      "identities": 333,
       "coverage": "expanded-structured"
     },
     {
@@ -245,9 +245,9 @@
       "id": "panini-intl-france-2026",
       "name": "Panini INTL France 2026",
       "sport": "Soccer",
-      "rows": 144,
-      "identities": 144,
-      "coverage": "base-complete"
+      "rows": 145,
+      "identities": 145,
+      "coverage": "expanded-structured"
     },
     {
       "id": "panini-prizm-monopoly-world-cup-2026",
@@ -277,9 +277,9 @@
       "id": "topps-real-madrid-team-set-2025-26",
       "name": "Real Madrid Team Set 25/26",
       "sport": "Soccer",
-      "rows": 122,
-      "identities": 122,
-      "coverage": "full-core-checklist"
+      "rows": 131,
+      "identities": 129,
+      "coverage": "expanded-structured"
     },
     {
       "id": "topps-benfica-team-set-2025-26",
@@ -309,8 +309,8 @@
       "id": "topps-finest-ucc-2025-26",
       "name": "Finest UEFA 25/26",
       "sport": "Soccer",
-      "rows": 89,
-      "identities": 89,
+      "rows": 90,
+      "identities": 90,
       "coverage": "expanded-structured"
     },
     {
@@ -346,6 +346,14 @@
       "coverage": "expanded-structured"
     },
     {
+      "id": "topps-real-madrid-collector-tin-2025-26",
+      "name": "Real Madrid Tin 25/26",
+      "sport": "Soccer",
+      "rows": 63,
+      "identities": 61,
+      "coverage": "expanded-structured"
+    },
+    {
       "id": "topps-liverpool-collector-tin-2025-26",
       "name": "Liverpool Collector Tin 25/26",
       "sport": "Soccer",
@@ -370,14 +378,6 @@
       "coverage": "expanded-structured"
     },
     {
-      "id": "topps-real-madrid-collector-tin-2025-26",
-      "name": "Real Madrid Tin 25/26",
-      "sport": "Soccer",
-      "rows": 58,
-      "identities": 57,
-      "coverage": "expanded-structured"
-    },
-    {
       "id": "topps-celtic-collector-tin-2025-26",
       "name": "Celtic Collector Tin 25/26",
       "sport": "Soccer",
@@ -394,6 +394,14 @@
       "coverage": "expanded-structured"
     },
     {
+      "id": "topps-now-f1-2026",
+      "name": "Formula 1 Topps NOW 2026",
+      "sport": "F1",
+      "rows": 52,
+      "identities": 52,
+      "coverage": "expanded-structured"
+    },
+    {
       "id": "topps-man-city-collector-tin-2026-27",
       "name": "Man City Tin 26/27",
       "sport": "Soccer",
@@ -407,14 +415,6 @@
       "sport": "NFL",
       "rows": 52,
       "identities": 52,
-      "coverage": "expanded-structured"
-    },
-    {
-      "id": "topps-now-f1-2026",
-      "name": "Formula 1 Topps NOW 2026",
-      "sport": "F1",
-      "rows": 51,
-      "identities": 51,
       "coverage": "expanded-structured"
     },
     {

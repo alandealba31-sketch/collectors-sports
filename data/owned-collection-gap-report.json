@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T16:26:22.991Z",
+  "generatedAt": "2026-12-27T17:14:51.564Z",
   "source": "data/user-collection-priority.json",
   "collections": [
     {
@@ -179,38 +179,6 @@
       "status": "missing-collection"
     },
     {
-      "collectionId": "panini-real-madrid-2025-26",
-      "name": "Panini Club Real Madrid",
-      "season": "2025-26",
-      "ownedRows": 0,
-      "catalogPresent": false,
-      "checklistRows": 0,
-      "uniqueIdentities": 0,
-      "baseIdentities": 0,
-      "numberedIdentities": 0,
-      "autographIdentities": 0,
-      "relicIdentities": 0,
-      "exactFrontIdentities": 0,
-      "exactFrontCoveragePct": 0,
-      "status": "missing-collection"
-    },
-    {
-      "collectionId": "panini-intl-france-2026",
-      "name": "Panini INTL France",
-      "season": "2026",
-      "ownedRows": 4,
-      "catalogPresent": true,
-      "checklistRows": 144,
-      "uniqueIdentities": 144,
-      "baseIdentities": 20,
-      "numberedIdentities": 0,
-      "autographIdentities": 44,
-      "relicIdentities": 0,
-      "exactFrontIdentities": 0,
-      "exactFrontCoveragePct": 0,
-      "status": "needs-images"
-    },
-    {
       "collectionId": "topps-liverpool-collector-tin-2025-26",
       "name": "Topps Liverpool Collector Tin",
       "season": "2025-26",
@@ -237,22 +205,6 @@
       "baseIdentities": 0,
       "numberedIdentities": 0,
       "autographIdentities": 44,
-      "relicIdentities": 0,
-      "exactFrontIdentities": 0,
-      "exactFrontCoveragePct": 0,
-      "status": "needs-images"
-    },
-    {
-      "collectionId": "topps-real-madrid-team-set-2025-26",
-      "name": "Topps Real Madrid Team Set",
-      "season": "2025-26",
-      "ownedRows": 1,
-      "catalogPresent": true,
-      "checklistRows": 122,
-      "uniqueIdentities": 122,
-      "baseIdentities": 0,
-      "numberedIdentities": 0,
-      "autographIdentities": 47,
       "relicIdentities": 0,
       "exactFrontIdentities": 0,
       "exactFrontCoveragePct": 0,
@@ -432,6 +384,22 @@
       "relicIdentities": 0,
       "exactFrontIdentities": 2,
       "exactFrontCoveragePct": 0.66,
+      "status": "needs-images"
+    },
+    {
+      "collectionId": "panini-intl-france-2026",
+      "name": "Panini INTL France",
+      "season": "2026",
+      "ownedRows": 4,
+      "catalogPresent": true,
+      "checklistRows": 145,
+      "uniqueIdentities": 145,
+      "baseIdentities": 20,
+      "numberedIdentities": 0,
+      "autographIdentities": 45,
+      "relicIdentities": 0,
+      "exactFrontIdentities": 1,
+      "exactFrontCoveragePct": 0.69,
       "status": "needs-images"
     },
     {
@@ -643,22 +611,6 @@
       "status": "needs-images"
     },
     {
-      "collectionId": "topps-real-madrid-collector-tin-2025-26",
-      "name": "Topps Real Madrid Collector Tin",
-      "season": "2025-26",
-      "ownedRows": 4,
-      "catalogPresent": true,
-      "checklistRows": 58,
-      "uniqueIdentities": 57,
-      "baseIdentities": 0,
-      "numberedIdentities": 0,
-      "autographIdentities": 16,
-      "relicIdentities": 0,
-      "exactFrontIdentities": 2,
-      "exactFrontCoveragePct": 3.51,
-      "status": "needs-images"
-    },
-    {
       "collectionId": "topps-benfica-team-set-2025-26",
       "name": "Topps SL Benfica Team Set",
       "season": "2025-26",
@@ -723,6 +675,22 @@
       "status": "needs-images"
     },
     {
+      "collectionId": "topps-real-madrid-team-set-2025-26",
+      "name": "Topps Real Madrid Team Set",
+      "season": "2025-26",
+      "ownedRows": 1,
+      "catalogPresent": true,
+      "checklistRows": 131,
+      "uniqueIdentities": 129,
+      "baseIdentities": 0,
+      "numberedIdentities": 0,
+      "autographIdentities": 49,
+      "relicIdentities": 0,
+      "exactFrontIdentities": 10,
+      "exactFrontCoveragePct": 7.75,
+      "status": "needs-images"
+    },
+    {
       "collectionId": "panini-intl-mexico-2026",
       "name": "Panini INTL Mexico",
       "season": "2026",
@@ -752,6 +720,22 @@
       "relicIdentities": 0,
       "exactFrontIdentities": 7,
       "exactFrontCoveragePct": 10.94,
+      "status": "needs-images"
+    },
+    {
+      "collectionId": "topps-real-madrid-collector-tin-2025-26",
+      "name": "Topps Real Madrid Collector Tin",
+      "season": "2025-26",
+      "ownedRows": 4,
+      "catalogPresent": true,
+      "checklistRows": 63,
+      "uniqueIdentities": 61,
+      "baseIdentities": 0,
+      "numberedIdentities": 0,
+      "autographIdentities": 16,
+      "relicIdentities": 0,
+      "exactFrontIdentities": 7,
+      "exactFrontCoveragePct": 11.48,
       "status": "needs-images"
     },
     {
@@ -840,14 +824,14 @@
       "season": "2026",
       "ownedRows": 0,
       "catalogPresent": true,
-      "checklistRows": 51,
-      "uniqueIdentities": 51,
+      "checklistRows": 52,
+      "uniqueIdentities": 52,
       "baseIdentities": 7,
       "numberedIdentities": 26,
       "autographIdentities": 1,
       "relicIdentities": 0,
-      "exactFrontIdentities": 22,
-      "exactFrontCoveragePct": 43.14,
+      "exactFrontIdentities": 23,
+      "exactFrontCoveragePct": 44.23,
       "status": "needs-images"
     },
     {
@@ -856,14 +840,14 @@
       "season": "2026",
       "ownedRows": 0,
       "catalogPresent": true,
-      "checklistRows": 1929,
-      "uniqueIdentities": 1929,
+      "checklistRows": 1933,
+      "uniqueIdentities": 1933,
       "baseIdentities": 711,
       "numberedIdentities": 3,
-      "autographIdentities": 582,
+      "autographIdentities": 583,
       "relicIdentities": 38,
-      "exactFrontIdentities": 853,
-      "exactFrontCoveragePct": 44.22,
+      "exactFrontIdentities": 858,
+      "exactFrontCoveragePct": 44.39,
       "status": "needs-images"
     },
     {
@@ -872,14 +856,14 @@
       "season": "2025-26",
       "ownedRows": 7,
       "catalogPresent": true,
-      "checklistRows": 340,
-      "uniqueIdentities": 332,
+      "checklistRows": 341,
+      "uniqueIdentities": 333,
       "baseIdentities": 200,
       "numberedIdentities": 0,
       "autographIdentities": 7,
       "relicIdentities": 0,
-      "exactFrontIdentities": 181,
-      "exactFrontCoveragePct": 54.52,
+      "exactFrontIdentities": 182,
+      "exactFrontCoveragePct": 54.65,
       "status": "needs-images"
     },
     {
@@ -1059,6 +1043,22 @@
       "status": "covered"
     },
     {
+      "collectionId": "panini-real-madrid-2025-26",
+      "name": "Panini Club Real Madrid",
+      "season": "2025-26",
+      "ownedRows": 0,
+      "catalogPresent": true,
+      "checklistRows": 3,
+      "uniqueIdentities": 3,
+      "baseIdentities": 0,
+      "numberedIdentities": 0,
+      "autographIdentities": 0,
+      "relicIdentities": 0,
+      "exactFrontIdentities": 3,
+      "exactFrontCoveragePct": 100,
+      "status": "covered"
+    },
+    {
       "collectionId": "topps-finest-baseball-2026",
       "name": "Topps Finest Baseball",
       "season": "2026",
@@ -1096,13 +1096,13 @@
       "season": "2026",
       "ownedRows": 0,
       "catalogPresent": true,
-      "checklistRows": 467,
-      "uniqueIdentities": 467,
+      "checklistRows": 468,
+      "uniqueIdentities": 468,
       "baseIdentities": 21,
       "numberedIdentities": 1,
       "autographIdentities": 40,
       "relicIdentities": 0,
-      "exactFrontIdentities": 467,
+      "exactFrontIdentities": 468,
       "exactFrontCoveragePct": 100,
       "status": "covered"
     },
@@ -1237,9 +1237,9 @@
   ],
   "totals": {
     "ownedPriorityCollections": 77,
-    "missingCollections": 12,
+    "missingCollections": 11,
     "missingChecklists": 2,
-    "uniqueIdentities": 19649,
-    "exactFrontIdentities": 2281
+    "uniqueIdentities": 19671,
+    "exactFrontIdentities": 2308
   }
 }
