@@ -100,15 +100,21 @@
     return Number.isFinite(+date) && date.toISOString().slice(0,10)===record.date &&
       record.date<=today && Boolean(saleKey(record.url));
   }
+  function validSoldSales(rows,today){
+    return (Array.isArray(rows)?rows:[]).filter(record=>evidenceType(record)==='sold' && validEvidence(record,today));
+  }
   function usableSales(rows,today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Cancun'})){
-    const keys=new Set();
-    return (Array.isArray(rows)?rows:[]).filter(record=>{
-      if(evidenceType(record)!=='sold'||!validEvidence(record,today))return false;
+    const sales=new Map();
+    const conflicts=new Set();
+    for(const record of validSoldSales(rows,today)){
       const key=saleKey(record.url);
-      if(keys.has(key))return false;
-      keys.add(key);
-      return true;
-    });
+      const prior=sales.get(key);
+      if(!prior) sales.set(key,record);
+      else if(num(prior.price)!==num(record.price)||prior.currency!==record.currency||prior.date!==record.date){
+        conflicts.add(key);
+      }
+    }
+    return [...sales].filter(([key])=>!conflicts.has(key)).map(([,record])=>record);
   }
   function estimateFor(card) {
     if (!card) return null;
@@ -329,7 +335,7 @@
     modal.querySelectorAll('[data-close-market]').forEach(el => el.addEventListener('click', () => modal.remove()));
     const note=document.createElement('p');
     note.className='muted';
-    note.textContent='Ventas declaradas por el usuario. El cálculo usa '+(result?.usedSales?.length||0)+' de '+comps.length+' registros. Solo las ventas individuales cerradas pueden entrar al cálculo. Los anuncios, lotes y cierres sin confirmar se conservan para consulta.';
+    note.textContent='Ventas declaradas por el usuario. El cálculo usa '+(result?.usedSales?.length||0)+' de '+comps.length+' registros. Solo las ventas individuales cerradas pueden entrar al cálculo. Los anuncios, lotes y cierres sin confirmar se conservan para consulta. Los registros con el mismo enlace y datos de venta contradictorios quedan fuera del cálculo.';
     modal.querySelector('#marketCompForm').before(note);
     modal.querySelector('#marketCompForm')?.addEventListener('submit', e => {
       e.preventDefault();
@@ -374,6 +380,6 @@
     relabelManualValue();
   };
 
-  window.CS_PRICING = { estimateFor, guideKey, ebaySoldUrl, saleKey, usableSales, comparableCardKey };
+  window.CS_PRICING = { estimateFor, guideKey, ebaySoldUrl, saleKey, usableSales, validSoldSales, comparableCardKey };
   render();
 })();

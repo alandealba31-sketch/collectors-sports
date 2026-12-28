@@ -140,7 +140,7 @@
     },true);
   }
   function parsePastedSales(input, original, today, pricing){
-    const seen=new Set(pricing.usableSales(original,today).map(record=>pricing.saleKey(record.url)));
+    const seen=new Set(pricing.validSoldSales(original,today).map(record=>pricing.saleKey(record.url)));
     const records=[];
     let duplicates=0;
     let first=true;

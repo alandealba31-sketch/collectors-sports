@@ -106,3 +106,13 @@ test('old exact sales stay in history and do not widen a recent price range',()=
  assert.equal(historical.confidence,'low');
  assert.equal(historical.historicalExact,true);
 });
+
+test('conflicting records for one sale are omitted without suppressing unrelated sales',()=>{
+ const duplicate='https://m.ebay.com/itm/card/123456789012?_trk=3';
+ for(const field of [{price:11},{currency:'MXN'},{date:'2025-03-01'}]){
+  const different={url:duplicate,...field};
+  assert.equal(count({},different,{}),0);
+  assert.equal(count(different,{}, {url:sale.url+'1'}),1);
+ }
+ assert.equal(count({},{url:duplicate,price:'10'}),1);
+});
