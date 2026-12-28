@@ -245,3 +245,17 @@ test('the preview shows the photo upper bound and cancellation saves nothing',as
  assert.deepEqual(scenario.value.cards,[saved]);
  assert.equal(scenario.alerts.length,0);
 });
+
+test('missing and numeric app IDs cannot be coerced into photo storage keys',async()=>{
+ const saved={...card,id:'local'};
+ const valid={...card,id:'backup',cardNumber:'AB-2'};
+ for (const id of [undefined,null,123,'','bad id']) {
+  const invalid={...card,id,cardNumber:'AB-3'};
+  const scenario=backupScenario(saved,[valid,invalid],{'backup:front':fixturePhoto});
+  scenario.local.confirm=()=>assert.fail('Malformed backup reached confirmation');
+  scenario.local.openMediaDb=async()=>assert.fail('Malformed backup opened photo storage');
+  await scenario.local.importBackup(scenario.file);
+  assert.deepEqual(scenario.value.cards,[saved]);
+  assert.match(scenario.alerts[0],/No pude completar la importación/);
+ }
+});

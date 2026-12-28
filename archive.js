@@ -42,7 +42,7 @@
     const extra=[];
     let possible=0, existing=0;
     for(const card of incoming){
-      if(!card || !/^[\w-]{1,120}$/.test(card.id)||typeof card.player!=='string'||typeof card.sport!=='string')throw Error();
+      if(!card || typeof card.id!=='string' || !/^[\w-]{1,120}$/.test(card.id)||typeof card.player!=='string'||typeof card.sport!=='string')throw Error();
       const excelId=canon(card.excelId);
       if(ids.has(card.id)||(excelId && excelIds.has(excelId))){existing++;continue;}
       if(current.some(other=>similar(other,card))||extra.some(other=>similar(other,card))){possible++;continue;}
