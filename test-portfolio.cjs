@@ -113,7 +113,15 @@ test('Destined Rivals EN has the numbered checklist and stable entries', () => {
   const collections = catalog.collections.filter(collection => collection.id === id);
   assert.equal(collections.length,1);
   assert.equal(collections[0].baseCount,182);
-  const rows = catalog.checklists[id];
+  const all = catalog.checklists[id];
+  const rows = all.filter(row => row[5] === 'base');
+  assert.equal(all.length,409);
+  assert.equal(new Set(all.map(row => row[7])).size,409);
+  const reverse = all.filter(row => row[5] === 'parallel');
+  assert.equal(reverse.length,165);
+  assert.equal(reverse[0][0],'001');
+  assert.ok(reverse.every(row => row[6] === 'Reverse Holo' && Number(row[0]) <= 182));
+  assert.ok(!reverse.some(row => row[0] === '003' || row[1].endsWith(' ex')));
   assert.equal(rows.length,244);
   assert.equal(new Set(rows.map(row => row[7])).size,244);
   rows.forEach((row,index)=>assert.equal(Number(row[0]),index+1));

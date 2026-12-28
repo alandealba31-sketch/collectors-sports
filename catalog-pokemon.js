@@ -391,6 +391,13 @@
     const number = String(index + 1).padStart(3, '0');
     return [number, name, 'DRI', false, index < 182 ? 'Base' : rarity, 'base', '', id + '-' + number];
   });
+  // Reverse Holo applies to main-set Common, Uncommon and Rare entries.
+  const numbered = catalog.checklists[id];
+  const reverse = numbered.slice(0, 182).flatMap((row, index) => {
+    if (!['Common', 'Uncommon', 'Rare'].includes(entries[index][1])) return [];
+    return [[row[0], row[1], row[2], false, row[4], 'parallel', 'Reverse Holo', row[7] + '-reverse-holo']];
+  });
+  catalog.checklists[id] = numbered.concat(reverse);
 })();
 
 // DRI fronts identified by their labels in the visual checklist.
@@ -419,7 +426,8 @@
     "233": "https://cdn.shopify.com/s/files/1/0774/6109/4696/files/pokemon-scarlet-violet-destined-rivals-233-team-rockets-nidoking-ex.png?width=300",
     "234": "https://cdn.shopify.com/s/files/1/0774/6109/4696/files/pokemon-scarlet-violet-destined-rivals-234-team-rockets-crobat-ex.png?width=300"
   };
-  for (const [number, name, , , rarity] of window.CS_CATALOG.checklists[id]) {
+  for (const [number, name, , , rarity, kind] of window.CS_CATALOG.checklists[id]) {
+    if (kind !== 'base') continue;
     const front = fronts[number];
     if (!front) continue;
     cards[id + '|' + number] ||= {
