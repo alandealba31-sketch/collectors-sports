@@ -259,3 +259,17 @@ test('missing and numeric app IDs cannot be coerced into photo storage keys',asy
   assert.match(scenario.alerts[0],/No pude completar la importación/);
  }
 });
+
+test('Destined Rivals suggestions distinguish explicit finishes and preserve ambiguity when absent',()=>{
+ const id='pokemon-dri-en';
+ const local={collections:[],checklists:{}};
+ vm.runInNewContext(fs.readFileSync('catalog-pokemon.js','utf8'),{window:{CS_CATALOG:local}});
+ const collection=local.collections.find(c=>c.id===id);
+ const rows={collections:[collection],checklists:local.checklists};
+ const input={sport:'Pokémon',player:"Ethan's Pinsir",cardNumber:'001',year:'2025'};
+ const suggestions=parallel=>Array.from(context.find({...input,parallel},rows),result=>result.row[5]);
+ assert.deepEqual(suggestions('Reverse Holo'),['parallel']);
+ assert.deepEqual(suggestions('Holo inversa'),['parallel']);
+ assert.deepEqual(suggestions('Base'),['base']);
+ assert.deepEqual(suggestions(''),['base','parallel']);
+});

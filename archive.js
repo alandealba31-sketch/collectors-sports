@@ -189,6 +189,14 @@
     }
     return players;
   }
+  function pokemonFinishConflict(card, collection, row){
+    if(collection.id!=='pokemon-dri-en')return false;
+    const finish=words(card.parallel).join(' ');
+    const reverse=['reverse','reverse holo','holo inversa','holo inverso'].includes(finish);
+    const standard=['base','standard','estandar'].includes(finish);
+    const reverseRow=row[5]==='parallel' && personKey(row[6])==='reverse holo';
+    return (reverse && !reverseRow) || (standard && reverseRow);
+  }
   // Search the whole checklist before applying the text search's display limit.
   function excelCandidates(card,catalog,players=indexCatalogPlayers(catalog)){
     const number=numberKey(card.excelNumber??card.cardNumber);
@@ -201,6 +209,7 @@
       const {collection,tokens,season,...match}=entry;
       if(number && numberKey(match.number)!==number)continue;
       if(editionsConflict(savedEdition,season))continue;
+      if(pokemonFinishConflict(card,collection,match.row))continue;
       const overlap=[...product].filter(w=>tokens.has(w)).length;
       if(!number){
         const brand=new Set(words(collection.manufacturer));
@@ -290,6 +299,10 @@
           }
           if(editionsConflict(edition(card.year,card.product),edition(hit.collection.year,hit.collection.name))){
             alert('La temporada del catálogo difiere de la ficha del Excel. El vínculo no se guardó.');
+            return;
+          }
+          if(pokemonFinishConflict(card,hit.collection,hit.row)){
+            alert('El acabado del catálogo difiere del registrado para la carta. El vínculo no se guardó.');
             return;
           }
           const ownedPlayer=personKey(card.player);
