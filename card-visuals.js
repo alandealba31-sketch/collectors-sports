@@ -69,9 +69,11 @@
     return `<span class="cs-card-thumbnail ${className}">${url?`<img data-cs-image src="${escape(url)}" alt="${escape(title)}" loading="lazy" decoding="async">`:'<span class="cs-image-placeholder">CS</span>'}</span>`;
   }
   function searchResult(entry,index){
-    const requestedVariant=entry.virtualVariant||entry.subset||entry.row?.[6]||'Base';
+    const printedVariant=entry.row?.[5]==='parallel' ? entry.row[6] : '';
+    const pokemonNumbered=entry.collection.sport==='Pokémon' && entry.row?.[5]==='base';
+    const requestedVariant=entry.virtualVariant||printedVariant||(pokemonNumbered?'Base':entry.subset||entry.row?.[6]||'Base');
     const visual=resolve(entry.collection.id,entry.number,requestedVariant,entry.row?.[7],entry.player);
-    const kind=requestedVariant||(Array.isArray(entry.flags)?entry.flags.join(' · '):'')||'Base';
+    const kind=pokemonNumbered && !entry.virtualVariant ? entry.subset||'Base' : requestedVariant;
     const status=visual?'Frente exacto verificado':'Imagen exacta pendiente';
     const displayNumber=entry.displayNumber||entry.number;
     return `<div class="cs-visual-result"><button type="button" class="cs-live-result" data-cs-result="${index}">${thumbnail(visual,entry.player)}<span class="cs-result-copy"><strong>${escape(entry.player)}</strong><span>${escape(kind)} · ${escape(entry.collection.shortName||entry.collection.name)} · #${escape(displayNumber)}</span>${entry.team?`<small>${escape(entry.team)}</small>`:''}<small class="cs-image-status">${status}</small></span></button>${visual?`<button type="button" class="cs-image-expand" data-cs-preview data-collection="${escape(entry.collection.id)}" data-number="${escape(entry.number)}" data-entry-key="${escape(entry.row?.[7]||'')}" data-variant="${escape(requestedVariant)}" data-player="${escape(entry.player)}" aria-label="Ampliar imagen de ${escape(entry.player)}">Ampliar</button>`:''}</div>`;

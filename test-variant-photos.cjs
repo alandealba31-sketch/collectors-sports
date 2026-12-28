@@ -30,3 +30,16 @@ test('legacy cache fallback cannot replace an identified parallel with a base ph
  assert.equal(cached({...card,parallel:'Base'}),'./assets/base.png');
  assert.equal(cached({...card,parallel:'Base',player:'Other Person'}),'');
 });
+
+test('Pokémon search results keep rarity labels and respect the printed finish',()=>{
+ const {window}=fixture();
+ const collection={id:'demo',sport:'Pokémon',name:'Demo'};
+ const entry={collection,number:'10',player:'Player Test',subset:'Special Illustration Rare'};
+ const numbered=window.CSVisual.searchResult({...entry,row:['10','Player Test','',false,entry.subset,'base']},0);
+ assert.match(numbered,/Special Illustration Rare/);
+ assert.match(numbered,/assets\/base\.png/);
+ const reverse=window.CSVisual.searchResult({...entry,subset:'Base',row:['10','Player Test','',false,'Base','parallel','Reverse Holo']},1);
+ assert.match(reverse,/Reverse Holo/);
+ assert.match(reverse,/Imagen exacta pendiente/);
+ assert.doesNotMatch(reverse,/assets\/base\.png/);
+});
