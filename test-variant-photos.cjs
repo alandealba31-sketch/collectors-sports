@@ -43,3 +43,15 @@ test('Pokémon search results keep rarity labels and respect the printed finish'
  assert.match(reverse,/Imagen exacta pendiente/);
  assert.doesNotMatch(reverse,/assets\/base\.png/);
 });
+
+test('Black Bolt visual references separate both Zekrom ex prints',()=>{
+ const {window,document}=fixture();
+ window.CS_CATALOG={collections:[],checklists:{}};
+ runInNewContext(readFileSync('catalog-pokemon.js','utf8'),{window,document});
+ const resolve=window.CSVisual.resolve;
+ assert.match(resolve('pokemon-blk-en','034','Base','','Zekrom ex').front,/BLK_034_R_EN/);
+ assert.match(resolve('pokemon-blk-en','172','Base','','Zekrom ex').front,/BLK_172_R_EN/);
+ assert.match(resolve('pokemon-blk-en','171','Base','','Victini').front,/BLK_171_R_EN/);
+ assert.equal(resolve('pokemon-blk-en','172','Reverse Holo','','Zekrom ex'),null);
+ assert.equal(resolve('pokemon-blk-en','158','Base','','Zekrom ex'),null);
+});
