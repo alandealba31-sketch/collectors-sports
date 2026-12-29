@@ -23,6 +23,11 @@ HEADERS = (
 )
 
 
+def printed_number(variant, numbering):
+    pattern = r"(?<![\w-])#\s*([A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)(?![\w-]|\s*/)"
+    codes = {code.upper() for code in re.findall(pattern, variant + " " + numbering)}
+    return next(iter(codes)) if len(codes) == 1 else ""
+
 def convert(source):
     workbook = load_workbook(source, data_only=True)
     sheet = workbook["Registro"]
@@ -42,13 +47,12 @@ def convert(source):
         row_ids[row_index] = card_id
         numbering = str(numbering or "").strip()
         variant = str(variant or "")
-        codes = set(re.findall(r"(?<![\w-])#\s*([A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)(?![\w/-])", variant + " " + numbering))
-        code = next(iter(codes)) if len(codes) == 1 else ""
+        code = printed_number(variant, numbering)
         cards.append({
             "id": card_id, "excelId": excel_id, "excelNumber": code, "cardNumber": code,
             "sport": SPORTS.get(sport, str(sport or "Otros")), "player": player.strip(),
             "product": str(product or ""), "parallel": variant, "storage": str(storage or ""),
-            "serial": numbering if re.fullmatch(r"\d+\s*/\s*\d+", numbering) else "",
+            "serial": numbering.lstrip("#").strip() if re.fullmatch(r"#?\s*\d+\s*/\s*\d+", numbering) else "",
             "currentValue": price if isinstance(price, (int, float)) and not isinstance(price, bool) else "",
             "currency": "MXN",
             "notes": "\n".join(str(value) for value in (notes, evidence, numbering) if value),
