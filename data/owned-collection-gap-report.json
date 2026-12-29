@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T20:50:17.984Z",
+  "generatedAt": "2026-12-29T18:17:16.686Z",
   "source": "data/user-collection-priority.json",
   "collections": [
     {
@@ -819,35 +819,35 @@
       "status": "needs-images"
     },
     {
-      "collectionId": "topps-now-f1-2026",
-      "name": "Formula 1 Topps NOW",
-      "season": "2026",
-      "ownedRows": 0,
-      "catalogPresent": true,
-      "checklistRows": 52,
-      "uniqueIdentities": 52,
-      "baseIdentities": 7,
-      "numberedIdentities": 26,
-      "autographIdentities": 1,
-      "relicIdentities": 0,
-      "exactFrontIdentities": 23,
-      "exactFrontCoveragePct": 44.23,
-      "status": "needs-images"
-    },
-    {
       "collectionId": "bowman-chrome-baseball-2026",
       "name": "Bowman Chrome Baseball",
       "season": "2026",
       "ownedRows": 0,
       "catalogPresent": true,
-      "checklistRows": 1933,
-      "uniqueIdentities": 1933,
+      "checklistRows": 1934,
+      "uniqueIdentities": 1934,
       "baseIdentities": 711,
       "numberedIdentities": 3,
       "autographIdentities": 583,
       "relicIdentities": 38,
-      "exactFrontIdentities": 858,
-      "exactFrontCoveragePct": 44.39,
+      "exactFrontIdentities": 859,
+      "exactFrontCoveragePct": 44.42,
+      "status": "needs-images"
+    },
+    {
+      "collectionId": "topps-now-f1-2026",
+      "name": "Formula 1 Topps NOW",
+      "season": "2026",
+      "ownedRows": 0,
+      "catalogPresent": true,
+      "checklistRows": 53,
+      "uniqueIdentities": 53,
+      "baseIdentities": 7,
+      "numberedIdentities": 26,
+      "autographIdentities": 1,
+      "relicIdentities": 0,
+      "exactFrontIdentities": 24,
+      "exactFrontCoveragePct": 45.28,
       "status": "needs-images"
     },
     {
@@ -1096,13 +1096,13 @@
       "season": "2026",
       "ownedRows": 0,
       "catalogPresent": true,
-      "checklistRows": 468,
-      "uniqueIdentities": 468,
+      "checklistRows": 474,
+      "uniqueIdentities": 474,
       "baseIdentities": 21,
       "numberedIdentities": 1,
-      "autographIdentities": 40,
+      "autographIdentities": 42,
       "relicIdentities": 0,
-      "exactFrontIdentities": 468,
+      "exactFrontIdentities": 474,
       "exactFrontCoveragePct": 100,
       "status": "covered"
     },
@@ -1128,13 +1128,13 @@
       "season": "2026",
       "ownedRows": 0,
       "catalogPresent": true,
-      "checklistRows": 12,
-      "uniqueIdentities": 12,
+      "checklistRows": 13,
+      "uniqueIdentities": 13,
       "baseIdentities": 0,
       "numberedIdentities": 0,
       "autographIdentities": 0,
       "relicIdentities": 0,
-      "exactFrontIdentities": 12,
+      "exactFrontIdentities": 13,
       "exactFrontCoveragePct": 100,
       "status": "covered"
     },
@@ -1239,7 +1239,7 @@
     "ownedPriorityCollections": 77,
     "missingCollections": 11,
     "missingChecklists": 2,
-    "uniqueIdentities": 19671,
-    "exactFrontIdentities": 2308
+    "uniqueIdentities": 19680,
+    "exactFrontIdentities": 2317
   }
 }
