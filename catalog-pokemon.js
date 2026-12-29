@@ -436,3 +436,43 @@
     };
   }
 })();
+
+// English BLK numbered checklist.
+(() => {
+  const id = 'pokemon-blk-en';
+  const catalog = window.CS_CATALOG;
+  if (catalog.collections.some(collection => collection.id === id)) return;
+  const names = [
+    "Snivy|Servine|Serperior ex|Pansage|Simisage|Petilil|Lilligant|Maractus",
+    "Karrablast|Foongus|Amoonguss|Victini|Darumaka|Darmanitan|Larvesta|Volcarona",
+    "Panpour|Simipour|Tympole|Palpitoad|Seismitoad|Tirtouga|Carracosta|Alomomola",
+    "Cubchoo|Beartic|Cryogonal|Kyurem ex|Emolga|Tynamo|Eelektrik|Eelektross",
+    "Thundurus|Zekrom ex|Munna|Musharna|Solosis|Duosion|Reuniclus|Elgyem",
+    "Beheeyem|Golett|Golurk|Meloetta ex|Drilbur|Excadrill ex|Timburr|Gurdurr",
+    "Conkeldurr|Throh|Dwebble|Crustle|Landorus|Venipede|Whirlipede|Scolipede",
+    "Sandile|Krokorok|Krookodile|Escavalier|Klink|Klang|Klinklang|Pawniard",
+    "Bisharp|Cobalion|Genesect ex|Axew|Fraxure|Haxorus|Pidove|Tranquill",
+    "Unfezant|Audino|Minccino|Cinccino|Rufflet|Braviary|Air Balloon|Antique Cover Fossil",
+    "Energy Coin|Fennel|N's Plan|Pokégear 3.0|Professor's Research|Prism Energy|Snivy|Servine",
+    "Pansage|Simisage|Petilil|Lilligant|Maractus|Karrablast|Foongus|Amoonguss",
+    "Darumaka|Darmanitan|Larvesta|Volcarona|Panpour|Simipour|Tympole|Palpitoad",
+    "Seismitoad|Tirtouga|Carracosta|Alomomola|Cubchoo|Beartic|Cryogonal|Emolga",
+    "Tynamo|Eelektrik|Eelektross|Munna|Musharna|Solosis|Duosion|Elgyem",
+    "Beheeyem|Golett|Golurk|Drilbur|Timburr|Gurdurr|Conkeldurr|Throh",
+    "Dwebble|Crustle|Landorus|Venipede|Whirlipede|Scolipede|Sandile|Krokorok",
+    "Krookodile|Escavalier|Klink|Klang|Klinklang|Pawniard|Bisharp|Cobalion",
+    "Axew|Fraxure|Haxorus|Pidove|Tranquill|Unfezant|Audino|Minccino",
+    "Cinccino|Rufflet|Braviary|Serperior ex|Kyurem ex|Zekrom ex|Meloetta ex|Excadrill ex",
+    "Genesect ex|Fennel|N's Plan|Serperior ex|Kyurem ex|Zekrom ex|Meloetta ex|Excadrill ex",
+    "Genesect ex|N's Plan|Victini|Zekrom ex"
+  ].join('|').split('|');
+  catalog.collections.push({id, sport:'Pokémon', manufacturer:'Pokémon', year:'2025',
+    name:'Scarlet & Violet — Black Bolt (EN)', shortName:'Black Bolt · EN', baseCount:86,
+    coverage:'base-complete', sourceUrl:'https://pktcg.app/series/black-bolt/'});
+  catalog.checklists[id] = names.map((name,index) => {
+    const number = String(index + 1).padStart(3,'0');
+    const subset = index < 86 ? 'Base' : index < 155 ? 'Illustration Rare'
+      : index < 163 ? 'Ultra Rare' : index < 170 ? 'Special Illustration Rare' : 'Black White Rare';
+    return [number,name,'BLK',false,subset,'base','',id+'-'+number];
+  });
+})();
