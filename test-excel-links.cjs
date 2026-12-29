@@ -273,3 +273,8 @@ test('Destined Rivals suggestions distinguish explicit finishes and preserve amb
  assert.deepEqual(suggestions('Base'),['base']);
  assert.deepEqual(suggestions(''),['base','parallel']);
 });
+
+test('a space after the printed number marker does not hide an exact candidate',()=>{
+ assert.equal(context.find({...card,cardNumber:'# AB-10'},catalog).length,1);
+ assert.equal(context.find({...card,cardNumber:'# AB-100'},catalog).length,0);
+});

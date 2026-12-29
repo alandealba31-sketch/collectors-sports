@@ -150,7 +150,7 @@
   importBackup=file=>merge(file).catch(()=>alert('No pude completar la importación. Revisa el archivo, el espacio disponible y que no haya cambios en otra pestaña.'));
   const words = value => canon(value).replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean);
   const personKey = value => words(value).join(' ');
-  const numberKey = value => canon(value).replace(/^#/,'');
+  const numberKey = value => canon(value).replace(/^#\s*/,'');
   function seasonRange(value){
     const range=String(value??'').match(/\b(20\d{2}|\d{2})\s*[-/–—]\s*(20\d{2}|\d{2})\b/);
     if(!range)return null;
@@ -263,6 +263,7 @@
     panel.innerHTML=`<summary>${linked?'Vinculada · '+esc(linked.shortName||linked.name):stale?'Vínculo por revisar':'Vincular con el catálogo'}</summary>
       ${stale?'<p class="muted">La entrada guardada ya no se puede confirmar en el catálogo actual. Revisa las candidatas o quita el vínculo.</p>':''}
       <p class="muted">${esc(card.excelId)} · ${esc(card.product)} · ${esc(card.parallel)} · ${esc(card.serial||'')}</p>
+      ${numberKey(card.excelNumber??card.cardNumber)?'':'<p class="muted">La ficha del Excel no tiene número de catálogo. Confirma el número impreso en la carta antes de vincularla.</p>'}
       <p>Confirma colección, año y número. Se conservarán tus fotos, precio y variante.</p>
       <input class="search" aria-label="Buscar en el catálogo" value="${esc(card.player)}">
       <button class="btn" type="button">Buscar</button>
@@ -293,7 +294,7 @@
         button.textContent=[hit.player,hit.collection.shortName||hit.collection.name,hit.collection.year,'#'+hit.number,hit.subset,hit.row[6]].filter(Boolean).join(' · ');
         button.onclick=()=>{
           const original=card.excelNumber??card.cardNumber;
-          if(original && canon(original).replace(/^#/,'')!==canon(hit.number).replace(/^#/,'')){
+          if(original && numberKey(original)!==numberKey(hit.number)){
             alert('El número del Excel ('+original+') difiere del catálogo ('+hit.number+'). Conservamos la ficha original.');
             return;
           }
