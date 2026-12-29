@@ -116,3 +116,16 @@ test('conflicting records for one sale are omitted without suppressing unrelated
  }
  assert.equal(count({},{url:duplicate,price:'10'}),1);
 });
+
+test('Pokémon sold searches use printed set fractions and keep explicit finishes',()=>{
+ const context=pricing(null);
+ context.window={CS_CATALOG:{collections:[{id:'blk',sport:'Pokémon',name:'Black Bolt (EN)',baseCount:86}]}};
+ vm.runInNewContext(code.slice(code.indexOf('  function searchText'),code.indexOf('  function cardSourceSummary')),context);
+ const card={catalogCollectionId:'blk',player:'Zekrom ex',cardNumber:'# 34'};
+ const result=new URL(context.ebaySoldUrl(card));
+ assert.equal(result.searchParams.get('_nkw'),'Black Bolt (EN) Zekrom ex 034/086');
+ assert.equal(result.searchParams.get('LH_Sold'),'1');
+ assert.equal(result.searchParams.get('LH_Complete'),'1');
+ assert.match(context.searchText({...card,cardNumber:'172/086',parallel:'Reverse Holo'}),/172\/086 Reverse Holo$/);
+ assert.match(context.searchText({...card,catalogCollectionId:'sports',cardNumber:'34',serial:'1/50'}),/#34 Base 1\/50$/);
+});

@@ -187,6 +187,16 @@
   function marketMoney(value) { return money(Math.round(num(value)), 'MXN'); }
 
   function searchText(card) {
+    const collection = window.CS_CATALOG?.collections?.find(item => item.id === card.catalogCollectionId);
+    if (collection?.sport === 'Pokémon') {
+      const number = String(card.cardNumber ?? '').trim().replace(/^#\s*/, '');
+      const total = collection.baseCount;
+      const printedNumber = /^\d{1,3}$/.test(number) && Number.isInteger(total) && total > 0
+        ? number.padStart(3, '0') + '/' + String(total).padStart(3, '0') : number;
+      const finish = parallelKey(card) !== 'base' ? card.parallel : '';
+      return [collection.name, card.player, printedNumber, finish,
+        gradeKey(card) !== 'ungraded' ? card.condition : ''].filter(Boolean).join(' ');
+    }
     return [card.year, card.manufacturer, card.product, card.player, card.cardNumber ? `#${card.cardNumber}` : '', parallelKey(card) !== 'base' ? card.parallel : 'Base', card.serial, gradeKey(card) !== 'ungraded' ? card.condition : ''].filter(Boolean).join(' ');
   }
 
