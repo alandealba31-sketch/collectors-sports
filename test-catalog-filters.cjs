@@ -25,7 +25,7 @@ test('exact references exclude promotional photos and preserve distinct variants
   assert.deepEqual(select('reference').rows.map(x=>x.index),[0]);
   assert.deepEqual(select('missing').rows.map(x=>x.index),[1,2]);
   assert.deepEqual(select('owned').rows.map(x=>x.index),[1]);
-  assert.deepEqual(select('all').counts,{all:3,owned:1,reference:1,missing:2});
+  assert.deepEqual(select('all').counts,{all:3,owned:1,unowned:2,reference:1,missing:2});
 });
 test('search finds accents and variants without changing original checklist indexes',()=>{
   assert.deepEqual(select('all','alex gold').rows.map(x=>x.index),[1]);
@@ -55,4 +55,10 @@ test('catalog rendering keeps the selected variant and repairs unambiguous legac
   assert.equal(gold.dataset.catalogCardIndex,'1');
   assert.equal(ambiguous.dataset.catalogCardIndex,undefined);
   assert.equal(insert.dataset.catalogCardIndex,'2');
+});
+
+test('missing from my inventory is distinct from missing a reference image',()=>{
+ assert.deepEqual(select('unowned').rows.map(item=>item.index),[0,2]);
+ assert.deepEqual(select('unowned','alex').rows.map(item=>item.index),[0]);
+ assert.deepEqual(select('unowned','alex gold').rows,[]);
 });

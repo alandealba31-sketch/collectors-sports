@@ -182,21 +182,21 @@ function catalogReference(collectionId, row) {
 }
 
 function catalogChecklistRows(collection, checklist, query) {
-  const filters = ['all', 'owned', 'reference', 'missing'];
+  const filters = ['all', 'owned', 'unowned', 'reference', 'missing'];
   const filter = state.catalogChecklistFilter?.collectionId === collection.id
     && filters.includes(state.catalogChecklistFilter.value)
     ? state.catalogChecklistFilter.value : 'all';
   const normalize = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
-  const counts = {all: checklist.length, owned: 0, reference: 0, missing: 0};
+  const counts = {all: checklist.length, owned: 0, unowned: 0, reference: 0, missing: 0};
   const rows = [];
   checklist.forEach((row, index) => {
     const owned = Boolean(findOwnedCatalogCard(collection.id, row));
     const visual = catalogReference(collection.id, row);
     const reference = visual?.kind === 'exact' && Boolean(visual.front);
-    if (owned) counts.owned++;
+    counts[owned ? 'owned' : 'unowned']++;
     counts[reference ? 'reference' : 'missing']++;
-    if (filter === 'owned' && !owned || filter === 'reference' && !reference || filter === 'missing' && reference) return;
+    if (filter === 'owned' && !owned || filter === 'unowned' && owned || filter === 'reference' && !reference || filter === 'missing' && reference) return;
     const searchable = normalize([row[0], row[1], row[2], row[4], row[6]].join(' '));
     if (terms.every(term => searchable.includes(term))) rows.push({row, index});
   });
@@ -207,7 +207,7 @@ function catalogDetail(){
   const c=collectionById(state.catalogSelectedId); if(!c){state.view='catalog';return catalog();}
   const checklist = checklistFor(c.id);
   const {rows, counts, filter} = catalogChecklistRows(c, checklist, state.catalogCardQuery);
-  const labels = {all:'Todas', owned:'En mi inventario', reference:'Con referencia exacta', missing:'Sin referencia exacta'};
+  const labels = {all:'Todas', owned:'En mi inventario', unowned:'Me faltan', reference:'Con referencia exacta', missing:'Sin referencia exacta'};
   const filterControl = `<div class="search-row"><label for="catalogChecklistFilter">Mostrar</label>
     <select id="catalogChecklistFilter">${Object.entries(labels).map(([key,label]) =>
       `<option value="${key}" ${key===filter?'selected':''}>${label} (${counts[key]})</option>`).join('')}</select>
