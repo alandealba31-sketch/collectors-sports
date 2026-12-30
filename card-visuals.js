@@ -24,6 +24,11 @@
     visual.kind='exact'; visual._resolvedKey=key;
     return visual;
   }
+  function verifiedBack(visual){
+    const url=visual.backVerified===true ? safeUrl(visual.back) : '';
+    const sourcePage=visual.backSourcePage;
+    return url && /^https:\/\//i.test(sourcePage||'') ? {url,sourcePage,source:visual.backSource||'Ver fuente'} : null;
+  }
 
   function resolve(collectionId, number, variant = '', entryKey = '', player = '') {
     const baseKey=`${collectionId}|${String(number ?? '')}`;
@@ -82,6 +87,8 @@
     document.querySelector('.cs-card-dialog')?.close();document.querySelector('.cs-card-dialog')?.remove();
     const dialog=document.createElement('dialog');dialog.className='cs-card-dialog';dialog.setAttribute('aria-labelledby','cs-preview-title');
     dialog.innerHTML=`<div class="cs-dialog-head"><div><h2 id="cs-preview-title">${escape(title)}</h2><div class="muted">#${escape(number)}</div></div><button type="button" class="btn secondary" data-close>✕<span class="sr-only">Cerrar imagen</span></button></div><div class="cs-preview-frame"><img data-cs-image src="${escape(visual.front)}" alt="${escape(title)} — frente"></div><div style="text-align:center"><span class="cs-verified-badge">✓ Frente exacto verificado</span></div><p class="cs-preview-caption">${escape(visual.label||'Frente exacto de catálogo')}</p>${/^https:\/\//.test(visual.sourcePage||'')?`<div style="text-align:center"><a class="catalog-source-detail" href="${escape(visual.sourcePage)}" target="_blank" rel="noopener noreferrer">Fuente: ${escape(visual.source||'Ver imagen')} ↗</a></div>`:''}`;
+    const back=verifiedBack(visual);
+    if(back)dialog.insertAdjacentHTML('beforeend',`<figure class="cs-preview-frame"><img data-cs-image src="${escape(back.url)}" alt="${escape(title)} — reverso"><figcaption>Reverso exacto verificado · <a class="catalog-source-detail" href="${escape(back.sourcePage)}" target="_blank" rel="noopener noreferrer">${escape(back.source)}</a></figcaption></figure>`);
     dialog.querySelector('[data-close]').addEventListener('click',()=>dialog.close());
     dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
     dialog.addEventListener('close',()=>{dialog.remove();if(returnFocus?.isConnected)returnFocus.focus();},{once:true});document.body.appendChild(dialog);dialog.showModal();

@@ -55,3 +55,13 @@ test('Black Bolt visual references separate both Zekrom ex prints',()=>{
  assert.equal(resolve('pokemon-blk-en','172','Reverse Holo','','Zekrom ex'),null);
  assert.equal(resolve('pokemon-blk-en','158','Base','','Zekrom ex'),null);
 });
+
+test('a catalog reverso needs explicit verification and its own source',()=>{
+ const context={window:{},document:{addEventListener(){}}};
+ const source=readFileSync('card-visuals.js','utf8').replace('  window.CSVisual=', '  globalThis.readBack=verifiedBack;\n  window.CSVisual=');
+ runInNewContext(source,context);
+ const entry={back:'https://example.test/back.png',backSourcePage:'https://example.test/card'};
+ assert.equal(context.readBack(entry),null);
+ assert.equal(context.readBack({...entry,backVerified:true,backSourcePage:''}),null);
+ assert.equal(context.readBack({...entry,backVerified:true}).url,entry.back);
+});
