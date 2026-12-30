@@ -1,6 +1,7 @@
-const CACHE='collectors-sports-v13k-r1';
+const CACHE='collectors-sports-v13k-r2';
 const IMAGE_CACHE='collectors-sports-images-v6';
 const CORE=[
+  './catalog-global-26.js?v=1',
   './catalog-releases-26.js?v=1',
   './archive.js?v=13a',
   './catalog-tins-12.js?v=12k',
