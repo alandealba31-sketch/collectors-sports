@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const vm=require('node:vm');
 const fs=require('node:fs');
 const context={render(){},filteredCards(){return []},state:{},document:{querySelector(){return null}},Blob,atob};
-vm.runInNewContext(fs.readFileSync('archive.js','utf8').replace('function linkPanel(){','globalThis.find=excelCandidates;globalThis.plan=planMerge;globalThis.review=reviewGroups;globalThis.hasLink=hasCatalogLink;globalThis.photos=planBackupPhotos;globalThis.fill=fillBackupPhotos;function linkPanel(){'),context);
+vm.runInNewContext(fs.readFileSync('archive.js','utf8').replace('function linkPanel(){','globalThis.find=excelCandidates;globalThis.plan=planMerge;globalThis.review=reviewGroups;globalThis.csv=reviewCsv;globalThis.hasLink=hasCatalogLink;globalThis.photos=planBackupPhotos;globalThis.fill=fillBackupPhotos;function linkPanel(){'),context);
 const card={player:'María Test',sport:'Tennis',year:'2026',product:'Series Alpha 2026',cardNumber:'#AB-1'};
 const catalog={collections:[{id:'alpha',sport:'Tennis',name:'Series Alpha',year:'2026'}],checklists:{alpha:[['AB-10','Maria Test'],['AB-1','Maria Test'],['AB-1','Maria Test','',false,'Gold'],['AB-1','Maria Test Jr']]}};
 test('preserves distinct variants and matches full numbers and names',()=>{
@@ -277,4 +277,14 @@ test('Destined Rivals suggestions distinguish explicit finishes and preserve amb
 test('a space after the printed number marker does not hide an exact candidate',()=>{
  assert.equal(context.find({...card,cardNumber:'# AB-10'},catalog).length,1);
  assert.equal(context.find({...card,cardNumber:'# AB-100'},catalog).length,0);
+});
+
+test('pending CSV includes review status while keeping prices, notes, and formulas out',()=>{
+ const cards=[{...card,id:'pending',excelId:'X1',player:'  =2+2',product:'Example "Edition"',notes:'private note',currentValue:54321},
+   {...card,id:'linked',excelId:'X2'}];
+ const csv=context.csv(cards,{one:new Set(['pending']),multiple:new Set(),none:new Set()});
+ assert.match(csv,/"'  =2\+2"/);
+ assert.match(csv,/"Example ""Edition"""/);
+ assert.match(csv,/"Una candidata"/);
+ assert.doesNotMatch(csv,/private note|54321|X2/);
 });

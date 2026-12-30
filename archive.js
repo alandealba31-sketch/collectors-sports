@@ -251,6 +251,20 @@
     }
     return groups;
   }
+  function reviewCsv(cards, groups){
+    const cell=value=>{
+      const text=String(value??'');
+      const safe=/^\s*[=+\-@]|^[\t\r\n]/.test(text) ? "'"+text : text;
+      return '"'+safe.replaceAll('"','""')+'"';
+    };
+    const rows=[['ID Excel','Deporte','Jugador','Colección','Número','Variante','Revisión']];
+    for(const card of cards){
+      const status=groups.one.has(card.id)?'Una candidata':groups.multiple.has(card.id)?'Varias candidatas':
+        groups.none.has(card.id)?'Sin candidatas':'';
+      if(status)rows.push([card.excelId,card.sport,card.player,card.product,card.excelNumber??card.cardNumber,card.parallel,status]);
+    }
+    return '\uFEFF'+rows.map(row=>row.map(cell).join(',')).join('\r\n');
+  }
   function linkPanel(){
     const card=state.cards.find(c=>c.id===state.selectedId);
     const title=document.querySelector('.detail-title');
@@ -368,6 +382,19 @@
           btn.dataset.reviewFilter=key;
           controls.append(btn);
         }
+        const exportButton=document.createElement('button');
+        exportButton.type='button';
+        exportButton.className='chip';
+        exportButton.textContent='Descargar pendientes CSV';
+        exportButton.disabled=!Object.values(currentReview).some(group=>group.size);
+        exportButton.onclick=()=>{
+          const link=document.createElement('a');
+          link.href=URL.createObjectURL(new Blob([reviewCsv(state.cards,currentReview)],{type:'text/csv;charset=utf-8'}));
+          link.download='Collectors-Sports-pendientes.csv';
+          link.click();
+          setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+        };
+        controls.append(exportButton);
         box.after(controls);
       }
     }else if(state.view!=='detail'){state.archiveFilter='';state.archiveReviewFilter='';}
