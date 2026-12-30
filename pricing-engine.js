@@ -188,6 +188,14 @@
 
   function searchText(card) {
     const collection = window.CS_CATALOG?.collections?.find(item => item.id === card.catalogCollectionId);
+    if (collection?.manufacturer === 'Futera') {
+      const number = String(card.cardNumber ?? '').trim().replace(/^#\s*/, '');
+      const finish = parallelKey(card) !== 'base' ? card.parallel : '';
+      const printRun = String(card.serial ?? '').trim().match(/^\d+\s*\/\s*(\d+)$/)?.[1];
+      const run = printRun && !/\/\s*\d+/.test(finish) ? '/' + printRun : '';
+      return [collection.year, collection.name, card.player, number, card.catalogSubset, finish, run,
+        gradeKey(card) !== 'ungraded' ? card.condition : ''].filter(Boolean).join(' ');
+    }
     if (collection?.sport === 'Pokémon') {
       const number = String(card.cardNumber ?? '').trim().replace(/^#\s*/, '');
       const total = collection.baseCount;

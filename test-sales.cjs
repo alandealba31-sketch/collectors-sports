@@ -129,3 +129,14 @@ test('Pokémon sold searches use printed set fractions and keep explicit finishe
  assert.match(context.searchText({...card,cardNumber:'172/086',parallel:'Reverse Holo'}),/172\/086 Reverse Holo$/);
  assert.match(context.searchText({...card,catalogCollectionId:'sports',cardNumber:'34',serial:'1/50'}),/#34 Base 1\/50$/);
 });
+
+test('Futera search includes the linked series and searches the print run instead of the individual serial',()=>{
+ const context=pricing(null);
+ context.window={CS_CATALOG:{collections:[{id:'fx3',manufacturer:'Futera',name:'Futera World Football FX Series 3',year:'2026'}]}};
+ vm.runInNewContext(code.slice(code.indexOf('  function searchText'),code.indexOf('  function cardSourceSummary')),context);
+ const card={catalogCollectionId:'fx3',player:'Test Player',cardNumber:'# FXB001',catalogSubset:'Portrait',parallel:'Blue',serial:'02/15'};
+ const url=new URL(context.ebaySoldUrl(card));
+ assert.equal(url.searchParams.get('_nkw'),'2026 Futera World Football FX Series 3 Test Player FXB001 Portrait Blue /15');
+ assert.equal(url.searchParams.get('LH_Sold'),'1');
+ assert.match(context.searchText({...card,parallel:'Blue /15'}),/Blue \/15$/);
+});
