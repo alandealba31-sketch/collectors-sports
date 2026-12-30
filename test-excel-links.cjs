@@ -288,3 +288,14 @@ test('pending CSV includes review status while keeping prices, notes, and formul
  assert.match(csv,/"Una candidata"/);
  assert.doesNotMatch(csv,/private note|54321|X2/);
 });
+
+test('Futera series numbers distinguish matching card codes in the same year',()=>{
+ const makeCollection=number=>({id:'fx-'+number,manufacturer:'Futera',name:'Futera World Football FX Series '+number,year:'2026',sport:'Soccer'});
+ const rows=[['FXB001','Test Player','',false,'Portrait','base']];
+ const editions={collections:[makeCollection(2),makeCollection(3)],checklists:{'fx-2':rows,'fx-3':rows}};
+ const input={sport:'Soccer',player:'Test Player',cardNumber:'FXB001',product:'Futera FX Serie 03'};
+ assert.deepEqual(Array.from(context.find(input,editions),hit=>hit.collection.id),['fx-3']);
+ assert.equal(context.hasLink({...input,catalogCollectionId:'fx-2'},editions),false);
+ assert.equal(context.hasLink({...input,catalogCollectionId:'fx-3'},editions),true);
+ assert.equal(context.find({...input,product:'Futera World Football FX'},editions).length,2);
+});

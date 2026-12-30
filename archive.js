@@ -174,6 +174,13 @@
     const year=(saved.end?candidate:saved).start;
     return year<range.start||year>range.end;
   }
+  function futeraSeriesConflict(card,collection){
+    if(canon(collection.manufacturer)!=='futera')return false;
+    const series=value=>canon(value).match(/\bseri(?:es|e)\s+(\d+)\b/)?.[1];
+    const saved=series(card.product);
+    const candidate=series(collection.name);
+    return Boolean(saved && candidate && Number(saved)!==Number(candidate));
+  }
   function indexCatalogPlayers(catalog){
     const players=new Map();
     for(const collection of catalog.collections){
@@ -209,6 +216,7 @@
       const {collection,tokens,season,...match}=entry;
       if(number && numberKey(match.number)!==number)continue;
       if(editionsConflict(savedEdition,season))continue;
+      if(futeraSeriesConflict(card,collection))continue;
       if(pokemonFinishConflict(card,collection,match.row))continue;
       const overlap=[...product].filter(w=>tokens.has(w)).length;
       if(!number){
@@ -223,6 +231,7 @@
     const rows=catalog.checklists[card.catalogCollectionId];
     const collection=catalog.collections.find(c=>c.id===card.catalogCollectionId);
     if(!collection || !rows || editionsConflict(edition(card.year,card.product),edition(collection.year,collection.name)))return false;
+    if(futeraSeriesConflict(card,collection))return false;
     const number=numberKey(card.cardNumber);
     if(!number)return false;
     const player=personKey(card.player);
@@ -318,6 +327,10 @@
           }
           if(pokemonFinishConflict(card,hit.collection,hit.row)){
             alert('El acabado del catálogo difiere del registrado para la carta. El vínculo no se guardó.');
+            return;
+          }
+          if(futeraSeriesConflict(card,hit.collection)){
+            alert('La ficha del Excel indica otra serie de Futera. El vínculo no se guardó.');
             return;
           }
           const ownedPlayer=personKey(card.player);
