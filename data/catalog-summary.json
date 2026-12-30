@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T18:17:16.343Z",
+  "generatedAt": "2026-12-30T22:28:44.999Z",
   "scriptFilesEvaluated": 54,
   "scriptFailures": [
     {
@@ -9,21 +9,21 @@
   ],
   "collectionsWithChecklist": 86,
   "collectionRecords": 97,
-  "searchableIdentities": 23015,
+  "searchableIdentities": 23018,
   "bySport": {
     "NFL": 6339,
     "Soccer": 5003,
     "NBA": 4589,
-    "MLB": 3966,
+    "MLB": 3969,
     "WWE": 1115,
     "UFC": 953,
     "Tennis": 797,
     "F1": 253
   },
-  "verifiedExactFrontRecords": 2179,
-  "approximateUniqueExactFrontIdentities": 2179,
-  "searchableIdentitiesWithExactFront": 2516,
-  "exactFrontCoveragePct": 10.93,
+  "verifiedExactFrontRecords": 2182,
+  "approximateUniqueExactFrontIdentities": 2182,
+  "searchableIdentitiesWithExactFront": 2519,
+  "exactFrontCoveragePct": 10.94,
   "topCollections": [
     {
       "id": "topps-chrome-football-2025",
@@ -149,8 +149,8 @@
       "id": "topps-chrome-college-baseball-2026",
       "name": "Chrome College Baseball 2026",
       "sport": "MLB",
-      "rows": 474,
-      "identities": 474,
+      "rows": 477,
+      "identities": 477,
       "coverage": "expanded-structured"
     },
     {

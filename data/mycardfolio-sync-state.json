@@ -1754,6 +1754,7 @@
         "ebay_12b2942ae1",
         "ebay_12bdfece6a",
         "ebay_1331847a57",
+        "ebay_133cd19f93",
         "ebay_14283a4150",
         "ebay_15b0603db1",
         "ebay_17af2e8dd9",
@@ -1787,8 +1788,10 @@
         "ebay_276e56253b",
         "ebay_2779c30208",
         "ebay_27cb1f4fc9",
+        "ebay_287f5e85ec",
         "ebay_294990a693",
         "ebay_2a5466cf34",
+        "ebay_2ac0022304",
         "ebay_2b4b415353",
         "ebay_2bb3321e09",
         "ebay_2c12291745",
@@ -2120,7 +2123,7 @@
       "productId": "ebay_34a2a395f2",
       "productMatched": "Topps Chrome",
       "yearUsed": "2026",
-      "knownSets": 390
+      "knownSets": 393
     },
     "panini-obsidian-football-2025": {
       "processedSets": [

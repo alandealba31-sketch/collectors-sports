@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T18:17:16.686Z",
+  "generatedAt": "2026-12-30T22:28:45.285Z",
   "source": "data/user-collection-priority.json",
   "collections": [
     {
@@ -1096,13 +1096,13 @@
       "season": "2026",
       "ownedRows": 0,
       "catalogPresent": true,
-      "checklistRows": 474,
-      "uniqueIdentities": 474,
+      "checklistRows": 477,
+      "uniqueIdentities": 477,
       "baseIdentities": 21,
       "numberedIdentities": 1,
       "autographIdentities": 42,
       "relicIdentities": 0,
-      "exactFrontIdentities": 474,
+      "exactFrontIdentities": 477,
       "exactFrontCoveragePct": 100,
       "status": "covered"
     },
@@ -1239,7 +1239,7 @@
     "ownedPriorityCollections": 77,
     "missingCollections": 11,
     "missingChecklists": 2,
-    "uniqueIdentities": 19680,
-    "exactFrontIdentities": 2317
+    "uniqueIdentities": 19683,
+    "exactFrontIdentities": 2320
   }
 }
