@@ -17,6 +17,8 @@ for (const [id,total,base,firstCode,firstPlayer,portraitRun,autographCode] of ed
     const collections = catalog.collections.filter(collection => collection.id === id);
     assert.equal(collections.length,1);
     const [collection] = collections;
+    assert.equal(new URL(collection.sourceUrl).hostname,'www.futera.com');
+    assert.equal(new URL(collection.checklistUrl).hostname,'docs.google.com');
     const rows = catalog.checklists[id];
     assert.equal(rows.length,total);
     assert.equal(rows.filter(row => row[5] === 'base').length,base);
