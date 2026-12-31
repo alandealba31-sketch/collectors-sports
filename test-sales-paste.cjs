@@ -27,3 +27,7 @@ test('invalid rows do not produce a partial batch',()=>{
  assert.deepEqual(read(first+'\n2026-12-26,USD,41,https://example.test/two'),{error:2});
  assert.deepEqual(read('2026-12-23,USD,40,50,https://example.test/one'),{error:1});
 });
+
+test('pasted eBay search cannot be imported as a closed sale',()=>{
+ assert.deepEqual(read('2026-12-23,USD,40.50,https://www.ebay.com/sch/i.html?LH_Sold=1'),{error:1});
+});

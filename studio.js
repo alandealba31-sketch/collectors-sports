@@ -163,16 +163,14 @@
       const currency=currencyText.toUpperCase();
       const decimal=tabSeparated ? priceText.replace(',','.') : priceText;
       const price=Number(decimal);
-      const d=new Date(date);
+      const record={date,currency,price,url};
       const key=pricing.saleKey(url);
-      if(!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(+d) ||
-        d.toISOString().slice(0,10)!==date || date>today || !['USD','MXN'].includes(currency) ||
-        !/^\d+(\.\d{1,2})?$/.test(decimal) || !(price>0 && price<1e12) || !key){
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d+(\.\d{1,2})?$/.test(decimal) || !(price<1e12) || !pricing.validSoldSales([record],today).length){
         return {error:index+1};
       }
       if(seen.has(key)){duplicates++;continue;}
       seen.add(key);
-      records.push({date,currency,price,url});
+      records.push(record);
     }
     return {records,duplicates};
   }
@@ -184,7 +182,7 @@
     panel.className='card';
     panel.id='sales';
     panel.innerHTML=`<summary>Importar ventas comparables</summary>
-      <p class="muted">Pega ventas cerradas de la misma edición, variante y grado. Copia cuatro columnas de Excel en este orden: fecha, moneda, precio y enlace. Puedes usar coma decimal al pegar columnas. Para CSV usa punto decimal. Fechas en AAAA-MM-DD o DD/MM/AAAA.</p>
+      <p class="muted">Pega ventas cerradas de la misma edición, variante y grado. Copia cuatro columnas de Excel en este orden: fecha, moneda, precio y enlace. Para eBay usa el enlace de la ficha individual. Puedes usar coma decimal al pegar columnas. Para CSV usa punto decimal. Fechas en AAAA-MM-DD o DD/MM/AAAA.</p>
       <label for="salesRows">Fecha, moneda, precio, enlace</label>
       <textarea id="salesRows" style="width:100%" placeholder="2026-10-01,USD,40.50,https://…"></textarea>
       <button class="btn" type="button">Revisar ventas</button><p role="status"></p>`;

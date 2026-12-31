@@ -140,3 +140,12 @@ test('Futera search includes the linked series and searches the print run instea
  assert.equal(url.searchParams.get('LH_Sold'),'1');
  assert.match(context.searchText({...card,parallel:'Blue /15'}),/Blue \/15$/);
 });
+
+test('eBay search, category and store pages cannot count as sales',()=>{
+ for(const path of ['/sch/i.html?LH_Sold=1&LH_Complete=1','/b/cards/1','/str/cardstore','/itm/not-a-listing']){
+  const url='https://www.ebay.com.mx'+path;
+  assert.equal(count({url}),0);
+  assert.equal(ctx.validEvidence({...sale,url,evidenceType:'unconfirmed'},'2025-03-02'),true);
+ }
+ assert.equal(count({url:'https://www.ebay.com.mx/itm/title/123456789012'}),1);
+});

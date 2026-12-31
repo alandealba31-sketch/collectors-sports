@@ -88,6 +88,10 @@
       return url.href;
     } catch {return '';}
   }
+  function isIndividualSaleUrl(key){
+    if(key.startsWith('ebay:'))return true;
+    return !/(^|\.)ebay\.(com|com\.mx|co\.uk|ca|de|fr|es|it|com\.au)$/.test(new URL(key).hostname);
+  }
   function evidenceType(record){
     // Backups from before this field only allowed recording sales.
     return record?.evidenceType ?? 'sold';
@@ -96,9 +100,11 @@
     if(!record || !['sold','asking','lot','unconfirmed'].includes(evidenceType(record)))return false;
     const price=num(record.price);
     if(!Number.isFinite(price)||price<=0||!['USD','MXN'].includes(record.currency))return false;
+    const key=saleKey(record.url);
+    if(!key || (evidenceType(record)==='sold' && !isIndividualSaleUrl(key)))return false;
     const date=new Date(record.date);
     return Number.isFinite(+date) && date.toISOString().slice(0,10)===record.date &&
-      record.date<=today && Boolean(saleKey(record.url));
+      record.date<=today;
   }
   function validSoldSales(rows,today){
     return (Array.isArray(rows)?rows:[]).filter(record=>evidenceType(record)==='sold' && validEvidence(record,today));
@@ -370,7 +376,7 @@
         cardKey,
         addedAt: new Date().toISOString()
       };
-      if(!validEvidence(comp))return alert('Revisa el tipo de registro, la fecha, el precio, la moneda y el enlace HTTPS.');
+      if(!validEvidence(comp))return alert('Revisa el tipo, la fecha, el precio y la moneda. Para una venta de eBay usa el enlace HTTPS de la ficha individual.');
       if(comps.some(c=>validEvidence(c)&&evidenceType(c)===comp.evidenceType&&saleKey(c.url)===saleKey(comp.url)))return alert('Este enlace ya figura con el mismo tipo de registro.');
       card.marketComps = [...(Array.isArray(card.marketComps) ? card.marketComps : []), comp];
       card.marketUpdatedAt = new Date().toISOString();
