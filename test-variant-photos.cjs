@@ -65,3 +65,15 @@ test('a catalog reverso needs explicit verification and its own source',()=>{
  assert.equal(context.readBack({...entry,backVerified:true,backSourcePage:''}),null);
  assert.equal(context.readBack({...entry,backVerified:true}).url,entry.back);
 });
+
+test('White Flare fronts use the exact edition and do not substitute for a reverse holo',()=>{
+ const {window,document}=fixture();
+ window.CS_CATALOG={collections:[],checklists:{}};
+ runInNewContext(readFileSync('catalog-pokemon.js','utf8'),{window,document});
+ const resolve=window.CSVisual.resolve;
+ assert.match(resolve('pokemon-wht-en','033','Base','','Joltik').front,/WHT_033_R_EN/);
+ assert.match(resolve('pokemon-wht-en','171','Base','','Hilda').front,/WHT_171_R_EN/);
+ assert.match(resolve('pokemon-wht-en','172','Base','','Victini').front,/WHT_172_R_EN/);
+ assert.match(resolve('pokemon-wht-en','173','Base','','Reshiram ex').front,/WHT_173_R_EN/);
+ assert.equal(resolve('pokemon-wht-en','033','Reverse Holo','','Joltik'),null);
+});

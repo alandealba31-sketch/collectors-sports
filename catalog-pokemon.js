@@ -533,3 +533,19 @@
     return [number,name,'WHT',false,subset,'base','',id+'-'+number];
   });
 })();
+
+// English White Flare fronts confirmed by their numbered Limitless listings.
+(() => {
+  const id = 'pokemon-wht-en';
+  const cards = (window.CS_IMAGE_CATALOG ||= {}).cards ||= {};
+  const numbers = new Set(['033', '171', '172', '173']);
+  for (const [number, name, , , subset] of window.CS_CATALOG.checklists[id]) {
+    if (!numbers.has(number)) continue;
+    cards[id + '|' + number] ||= {
+      front:'https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/WHT/WHT_' + number + '_R_EN.png',
+      kind:'exact', exactVerified:true, variant:'Base',
+      label:name + ' · ' + number + '/086 · ' + subset,
+      source:'Limitless TCG', sourcePage:'https://limitlesstcg.com/cards/en/WHT/' + Number(number)
+    };
+  }
+})();
