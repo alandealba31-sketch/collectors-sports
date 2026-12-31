@@ -1,6 +1,6 @@
 {
   "runner": "sync_mycardfolio_v2.py",
-  "startedAt": "2026-12-30T22:13:02Z",
+  "startedAt": "2026-12-31T17:55:05Z",
   "endpoint": "https://mycardfolio.com/api/mcp",
   "setsPerProductPerRun": 150,
   "requestDelaySeconds": 1.05,
@@ -3024,9 +3024,9 @@
       "rowsAccumulated": 1
     },
     "bowman-chrome-baseball-2026": {
-      "setsFetchedThisRun": 0,
-      "rowsAddedThisRun": 0,
-      "imagesAddedThisRun": 0,
+      "setsFetchedThisRun": 2,
+      "rowsAddedThisRun": 2,
+      "imagesAddedThisRun": 2,
       "candidateProducts": [
         {
           "year": "2026",
@@ -3088,10 +3088,10 @@
       "yearUsed": "2026",
       "productId": "ebay_bf1cc1bab9",
       "productMatched": "Bowman Chrome",
-      "knownSets": 470,
-      "processedSetsTotal": 470,
+      "knownSets": 472,
+      "processedSetsTotal": 472,
       "remainingSets": 0,
-      "rowsAccumulated": 730
+      "rowsAccumulated": 732
     },
     "topps-finest-baseball-2026": {
       "setsFetchedThisRun": 0,
@@ -3234,9 +3234,9 @@
       "rowsAccumulated": 1
     },
     "topps-chrome-college-baseball-2026": {
-      "setsFetchedThisRun": 3,
-      "rowsAddedThisRun": 3,
-      "imagesAddedThisRun": 3,
+      "setsFetchedThisRun": 2,
+      "rowsAddedThisRun": 2,
+      "imagesAddedThisRun": 2,
       "candidateProducts": [
         {
           "year": "2026",
@@ -3298,10 +3298,10 @@
       "yearUsed": "2026",
       "productId": "ebay_34a2a395f2",
       "productMatched": "Topps Chrome",
-      "knownSets": 393,
-      "processedSetsTotal": 393,
+      "knownSets": 395,
+      "processedSetsTotal": 395,
       "remainingSets": 0,
-      "rowsAccumulated": 477
+      "rowsAccumulated": 479
     },
     "topps-holiday-baseball-2025": {
       "setsFetchedThisRun": 0,
@@ -4135,7 +4135,13 @@
           "productId": "ing_18740c2fa5"
         }
       ],
-      "fatalError": "MCPError(-32603, 'Server returned an error response', None)"
+      "yearUsed": "2024",
+      "productId": "ing_4d5e4de46c",
+      "productMatched": "Panini Prizm",
+      "knownSets": 8,
+      "processedSetsTotal": 8,
+      "remainingSets": 0,
+      "rowsAccumulated": 9
     },
     "panini-select-basketball-2024-25": {
       "setsFetchedThisRun": 0,
@@ -4942,6 +4948,13 @@
         },
         {
           "year": "2026",
+          "label": "AUSL Topps NOW",
+          "score": 14,
+          "strict": true,
+          "productId": "ebay_cce9529e12"
+        },
+        {
+          "year": "2026",
           "label": "Topps Now Rising Stars",
           "score": 14,
           "strict": true,
@@ -4974,13 +4987,6 @@
           "score": 9,
           "strict": true,
           "productId": "ebay_7b31a289b0"
-        },
-        {
-          "year": "2026",
-          "label": "Topps",
-          "score": 9,
-          "strict": false,
-          "productId": "ebay_666294998d"
         }
       ],
       "yearUsed": "2026",
@@ -6345,9 +6351,9 @@
       "error": "strict-product-not-found"
     }
   },
-  "finishedAt": "2026-12-30T22:28:42Z",
+  "finishedAt": "2026-12-31T17:59:51Z",
   "collectionsWritten": 77,
-  "rowsWritten": 2180,
-  "exactFrontsWritten": 2164,
-  "runtimeSeconds": 940.5
+  "rowsWritten": 2184,
+  "exactFrontsWritten": 2168,
+  "runtimeSeconds": 286.1
 }
