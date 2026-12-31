@@ -55,7 +55,15 @@ function checklistFor(id){ return CATALOG.checklists[id] || []; }
 function ownedCardsForCollection(id){ return state.cards.filter(c=>c.catalogCollectionId===id); }
 function findOwnedCatalogCard(collectionId,row){
   const [number,player]=row;
-  return state.cards.find(c=>c.catalogCollectionId===collectionId && String(c.cardNumber||'')===String(number) && String(c.player||'').toLowerCase()===String(player||'').toLowerCase() && (!row[7] || c.catalogEntryKey===row[7]));
+  const collection=collectionById(collectionId);
+  const normalize=value=>String(value??'').trim().toLowerCase();
+  const runs=collection?.manufacturer==='Futera' && row[5]==='base'
+    ? collection.variantRuns?.[row[4]] || [] : [];
+  return state.cards.find(c=>c.catalogCollectionId===collectionId
+    && String(c.cardNumber||'')===String(number)
+    && normalize(c.player)===normalize(player)
+    && (!row[7] || c.catalogEntryKey===row[7])
+    && !runs.some(run=>normalize(run)===normalize(c.parallel)));
 }
 
 function openMediaDb(){

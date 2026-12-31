@@ -31,3 +31,15 @@ for (const [id,total,base,firstCode,firstPlayer,portraitRun,autographCode] of ed
     assert.ok(rows.some(row => row[0] === autographCode && row[5] === 'autograph'));
   });
 }
+
+test('owning an explicitly named Futera parallel leaves the base card pending',()=>{
+ const fxId='futera-fx-world-2026-s3';
+ const [base]=catalog.checklists[fxId];
+ const source=readFileSync('app-v05.js','utf8');
+ const state={cards:[{id:'owned',catalogCollectionId:fxId,cardNumber:base[0],player:base[1],catalogEntryKey:base[7],parallel:' Blue /15 '}]};
+ const context={state,collectionById:id=>catalog.collections.find(c=>c.id===id)};
+ runInNewContext(source.slice(source.indexOf('function findOwnedCatalogCard'),source.indexOf('function openMediaDb')),context);
+ assert.equal(context.findOwnedCatalogCard(fxId,base),undefined);
+ state.cards.push({...state.cards[0],id:'base',parallel:''});
+ assert.equal(context.findOwnedCatalogCard(fxId,base).id,'base');
+});
