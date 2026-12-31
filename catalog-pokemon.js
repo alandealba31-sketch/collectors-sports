@@ -492,3 +492,44 @@
     };
   }
 })();
+
+// English White Flare numbered checklist.
+(() => {
+  const id = 'pokemon-wht-en';
+  const catalog = window.CS_CATALOG;
+  if (catalog.collections.some(collection => collection.id === id)) return;
+  const names = [
+    "Sewaddle|Swadloon|Leavanny|Cottonee|Whimsicott ex|Deerling|Sawsbuck|Shelmet",
+    "Accelgor|Virizion|Tepig|Pignite|Emboar|Pansear|Simisear|Litwick",
+    "Lampent|Chandelure|Heatmor|Reshiram ex|Oshawott|Dewott|Samurott|Basculin",
+    "Ducklett|Swanna|Vanillite|Vanillish|Vanilluxe|Keldeo ex|Blitzle|Zebstrika",
+    "Joltik|Galvantula|Stunfisk|Woobat|Swoobat|Sigilyph|Yamask|Cofagrigus",
+    "Gothita|Gothorita|Gothitelle|Frillish|Jellicent ex|Roggenrola|Boldore|Gigalith",
+    "Sawk|Archen|Archeops|Mienfoo|Mienshao|Terrakion|Purrloin|Liepard",
+    "Scraggy|Scrafty|Trubbish|Garbodor|Zorua|Zoroark|Vullaby|Mandibuzz",
+    "Deino|Zweilous|Hydreigon ex|Ferroseed|Ferrothorn|Durant|Druddigon|Patrat",
+    "Watchog|Lillipup|Herdier|Stoutland|Bouffalant ex|Tornadus|Antique Plume Fossil|Brave Bangle",
+    "Cheren|Energy Retrieval|Harlequin|Hilda|Tool Scrapper|Ignition Energy|Sewaddle|Swadloon",
+    "Leavanny|Cottonee|Deerling|Sawsbuck|Shelmet|Accelgor|Virizion|Tepig",
+    "Pignite|Emboar|Pansear|Simisear|Litwick|Lampent|Chandelure|Heatmor",
+    "Oshawott|Dewott|Samurott|Basculin|Ducklett|Swanna|Vanillite|Vanillish",
+    "Vanilluxe|Blitzle|Zebstrika|Joltik|Galvantula|Stunfisk|Woobat|Swoobat",
+    "Sigilyph|Yamask|Cofagrigus|Gothita|Gothorita|Frillish|Roggenrola|Boldore",
+    "Gigalith|Sawk|Archen|Archeops|Mienfoo|Mienshao|Terrakion|Purrloin",
+    "Liepard|Scraggy|Scrafty|Trubbish|Garbodor|Zorua|Zoroark|Vullaby",
+    "Mandibuzz|Deino|Zweilous|Ferroseed|Ferrothorn|Durant|Druddigon|Patrat",
+    "Watchog|Lillipup|Herdier|Stoutland|Whimsicott ex|Reshiram ex|Keldeo ex|Jellicent ex",
+    "Hydreigon ex|Bouffalant ex|Harlequin|Hilda|Whimsicott ex|Reshiram ex|Keldeo ex|Jellicent ex",
+    "Hydreigon ex|Bouffalant ex|Hilda|Victini|Reshiram ex"
+  ].join('|').split('|');
+  catalog.collections.push({id, sport:'Pokémon', manufacturer:'Pokémon', year:'2025',
+    name:'Scarlet & Violet — White Flare (EN)', shortName:'White Flare · EN', baseCount:86,
+    coverage:'base-complete',
+    sourceUrl:'https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/wht_web_cardlist_en.pdf'});
+  catalog.checklists[id] = names.map((name,index) => {
+    const number = String(index + 1).padStart(3,'0');
+    const subset = index < 86 ? 'Base' : index < 156 ? 'Illustration Rare'
+      : index < 164 ? 'Ultra Rare' : index < 171 ? 'Special Illustration Rare' : 'Black White Rare';
+    return [number,name,'WHT',false,subset,'base','',id+'-'+number];
+  });
+})();

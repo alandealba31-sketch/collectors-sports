@@ -164,3 +164,21 @@ test('Black Bolt English checklist is sequential and preserves distinct Zekrom p
  assert.equal(rows[171][1],'Zekrom ex');
  assert.equal(rows[171][4],'Black White Rare');
 });
+
+test('White Flare en inglés tiene sus 173 números y límites de rareza',()=>{
+ const id='pokemon-wht-en';
+ const catalog={collections:[],checklists:{}};
+ const code=fs.readFileSync('catalog-pokemon.js','utf8');
+ for(let i=0;i<2;i++)vm.runInNewContext(code,{window:{CS_CATALOG:catalog}});
+ assert.equal(catalog.collections.filter(c=>c.id===id).length,1);
+ assert.equal(catalog.collections.find(c=>c.id===id).baseCount,86);
+ const rows=catalog.checklists[id];
+ assert.equal(rows.length,173);
+ rows.forEach((row,index)=>assert.equal(Number(row[0]),index+1));
+ assert.equal(new Set(rows.map(row=>row[7])).size,173);
+ assert.equal(rows[155][4],'Illustration Rare');
+ assert.equal(rows[156][4],'Ultra Rare');
+ assert.equal(rows[164][4],'Special Illustration Rare');
+ assert.equal(rows[172][4],'Black White Rare');
+ assert.equal(rows[172][1],'Reshiram ex');
+});
