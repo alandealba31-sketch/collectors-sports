@@ -69,3 +69,15 @@ test('printed numbers prefixed with # match exactly and combine with name, varia
   assert.deepEqual(select('owned','#GV-1').rows,[]);
   assert.deepEqual(select('all','#00').rows,[]);
 });
+
+test('opening a global result clears a stale checklist filter and searches the printed code',()=>{
+  const home = readFileSync('app-v11-home-search.js','utf8');
+  const state = {catalogChecklistFilter:{collectionId:'demo',value:'owned'}};
+  const scope = home.slice(home.indexOf('  function openEntry'),home.indexOf('  function injectHomeSearch'));
+  runInNewContext(scope+"openEntry({collection:{id:'demo'},player:'Bea',number:'GV-1',index:2})",
+    {state,render:()=>{},setTimeout:()=>{}});
+  assert.equal(state.view,'catalog-detail');
+  assert.equal(state.catalogChecklistFilter.value,'all');
+  assert.equal(state.catalogCardQuery,'#GV-1');
+  assert.deepEqual(select(state.catalogChecklistFilter.value,state.catalogCardQuery).rows.map(x=>x.index),[2]);
+});

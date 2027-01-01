@@ -2,7 +2,9 @@
   const norm = v => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   function openEntry(entry){
     state.catalogSelectedId=entry.collection.id;
-    state.catalogCardQuery=String(entry.player||entry.number||'');
+    state.catalogChecklistFilter={collectionId:entry.collection.id,value:'all'};
+    const number=String(entry.number ?? '').trim();
+    state.catalogCardQuery=number && !/\s/.test(number) ? '#'+number.replace(/^#/, '') : String(entry.player || number);
     state.view='catalog-detail';
     render();
     setTimeout(()=>{
