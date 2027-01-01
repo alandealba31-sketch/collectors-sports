@@ -43,3 +43,32 @@ test('owning an explicitly named Futera parallel leaves the base card pending',(
  state.cards.push({...state.cards[0],id:'base',parallel:''});
  assert.equal(context.findOwnedCatalogCard(fxId,base).id,'base');
 });
+
+test('official Futera Portrait codes support exact search, missing status and prefilled additions',()=>{
+ const app=readFileSync('app-v05.js','utf8');
+ for(const [id,code,name,runs] of [
+   ['futera-fx-world-2026-s3','FXB017','Pau Cubarsí',['Gold sin numerar','Green /29','Blue /15','Pink /6','Red /3','Diamond 1/1']],
+   ['futera-barcelona-unique-2025-26','FCB03','Pau Cubarsí',['Gold sin numerar','/99','/75','/60','/25','/5','1/1']]
+ ]){
+   const collection=catalog.collections.find(item=>item.id===id);
+   const checklist=catalog.checklists[id];
+   assert.deepEqual(Array.from(collection.variantRuns.Portrait),runs);
+   const context={
+     state:{catalogChecklistFilter:{collectionId:id,value:'unowned'}},
+     collection,checklist,query:'#'+code+' Cubarsi',window:{},
+     findOwnedCatalogCard:()=>undefined,collectionById:()=>collection,
+     checklistFor:()=>checklist,seedFromCollection:()=>({catalogCollectionId:id})
+   };
+   const result=runInNewContext(
+     app.slice(app.indexOf('function catalogReference('),app.indexOf('function catalogDetail('))+
+     app.slice(app.indexOf('function seedFromCatalogCard('),app.indexOf('function add()'))+
+     'const matches=catalogChecklistRows(collection,checklist,query).rows;'+
+     'JSON.stringify({count:matches.length,seed:seedFromCatalogCard(collection.id,matches[0].index)})',context);
+   const {count,seed}=JSON.parse(result);
+   assert.equal(count,1);
+   assert.equal(seed.player,name);
+   assert.equal(seed.cardNumber,code);
+   assert.equal(seed.catalogSubset,'Portrait');
+   assert.equal(seed.catalogEntryKey,checklist.find(row=>row[0]===code)[7]);
+ }
+});
