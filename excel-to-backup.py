@@ -30,9 +30,13 @@ def printed_number(variant, numbering):
 
 def convert(source):
     workbook = load_workbook(source, data_only=True)
+    if "Registro" not in workbook.sheetnames:
+        raise ValueError('Falta la hoja "Registro".')
     sheet = workbook["Registro"]
     rows = list(sheet.values)
-    header = next(i for i, row in enumerate(rows) if tuple(row[:14]) == HEADERS)
+    header = next((i for i, row in enumerate(rows) if tuple(row[:len(HEADERS)]) == HEADERS), None)
+    if header is None:
+        raise ValueError('La hoja "Registro" no tiene los encabezados del inventario.')
     cards, photos, ids, row_ids = [], {}, set(), {}
     for row_index, row in enumerate(rows[header + 1:], header + 1):
         excel_id, sport, player, product, variant, numbering, storage, quantity, price, _, notes, evidence = row[:12]
@@ -81,7 +85,7 @@ def main():
         payload = json.dumps(backup, ensure_ascii=False, allow_nan=False)
         with args.output.open("x", encoding="utf-8") as output:
             output.write(payload)
-    except (OSError, ValueError, KeyError, StopIteration) as error:
+    except (OSError, ValueError, KeyError) as error:
         parser.exit(1, f"No se pudo convertir el Excel. {error}\n")
     print(f"{len(backup['cards'])} fichas, {len(backup['photos'])} fotos frontales, {omitted} imágenes fuera de la columna frontal.")
 

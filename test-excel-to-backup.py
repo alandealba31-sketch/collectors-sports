@@ -23,6 +23,19 @@ class PrintedNumberTests(unittest.TestCase):
         self.assertEqual(printed_number("Insert #ABC-12", "#ABC-13"), "")
         self.assertEqual(printed_number("Base #007", ""), "007")
 
+    def test_reports_missing_sheet_or_headers(self):
+        with TemporaryDirectory() as folder:
+            source = Path(folder) / "fixture.xlsx"
+            workbook = Workbook()
+            workbook.save(source)
+            with self.assertRaisesRegex(ValueError, 'Falta la hoja "Registro"'):
+                converter["convert"](source)
+            workbook.active.title = "Registro"
+            workbook.active.append(["ID", "Encabezado incorrecto"])
+            workbook.save(source)
+            with self.assertRaisesRegex(ValueError, "encabezados del inventario"):
+                converter["convert"](source)
+
     def test_workbook_conversion_maps_fronts_by_anchor_and_keeps_detail_separate(self):
         with TemporaryDirectory() as folder:
             path = Path(folder)
