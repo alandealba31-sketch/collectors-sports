@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:59:54.121Z",
+  "generatedAt": "2027-01-01T18:21:08.816Z",
   "scriptFilesEvaluated": 54,
   "scriptFailures": [
     {
@@ -7,23 +7,23 @@
       "error": "document is not defined"
     }
   ],
-  "collectionsWithChecklist": 86,
-  "collectionRecords": 97,
-  "searchableIdentities": 23022,
+  "collectionsWithChecklist": 85,
+  "collectionRecords": 96,
+  "searchableIdentities": 18686,
   "bySport": {
-    "NFL": 6339,
-    "Soccer": 5003,
-    "NBA": 4589,
+    "NFL": 5281,
+    "Soccer": 4993,
     "MLB": 3973,
+    "NBA": 1321,
     "WWE": 1115,
     "UFC": 953,
     "Tennis": 797,
     "F1": 253
   },
-  "verifiedExactFrontRecords": 2186,
-  "approximateUniqueExactFrontIdentities": 2186,
-  "searchableIdentitiesWithExactFront": 2523,
-  "exactFrontCoveragePct": 10.96,
+  "verifiedExactFrontRecords": 2174,
+  "approximateUniqueExactFrontIdentities": 2174,
+  "searchableIdentitiesWithExactFront": 2504,
+  "exactFrontCoveragePct": 13.4,
   "topCollections": [
     {
       "id": "topps-chrome-football-2025",
@@ -58,43 +58,11 @@
       "coverage": "expanded-structured"
     },
     {
-      "id": "panini-select-basketball-2024-25",
-      "name": "Select NBA 24/25",
-      "sport": "NBA",
-      "rows": 1168,
-      "identities": 1168,
-      "coverage": "expanded-structured"
-    },
-    {
       "id": "topps-chrome-wwe-2026",
       "name": "Chrome WWE 2026",
       "sport": "WWE",
       "rows": 1111,
       "identities": 1111,
-      "coverage": "expanded-structured"
-    },
-    {
-      "id": "panini-donruss-optic-basketball-2024-25",
-      "name": "Optic NBA 24/25",
-      "sport": "NBA",
-      "rows": 1077,
-      "identities": 1077,
-      "coverage": "expanded-structured"
-    },
-    {
-      "id": "panini-donruss-optic-football-2025",
-      "name": "Optic NFL 2025",
-      "sport": "NFL",
-      "rows": 1068,
-      "identities": 1068,
-      "coverage": "expanded-structured"
-    },
-    {
-      "id": "panini-prizm-basketball-2024-25",
-      "name": "Prizm NBA 24/25",
-      "sport": "NBA",
-      "rows": 1035,
-      "identities": 1035,
       "coverage": "expanded-structured"
     },
     {
@@ -277,9 +245,9 @@
       "id": "topps-real-madrid-team-set-2025-26",
       "name": "Real Madrid Team Set 25/26",
       "sport": "Soccer",
-      "rows": 131,
-      "identities": 129,
-      "coverage": "expanded-structured"
+      "rows": 122,
+      "identities": 122,
+      "coverage": "full-core-checklist"
     },
     {
       "id": "topps-benfica-team-set-2025-26",
@@ -423,6 +391,38 @@
       "sport": "UFC",
       "rows": 51,
       "identities": 51,
+      "coverage": "expanded-structured"
+    },
+    {
+      "id": "topps-man-utd-collector-tin-2026-27",
+      "name": "Man United Collector Tin 26/27",
+      "sport": "Soccer",
+      "rows": 49,
+      "identities": 49,
+      "coverage": "full-checklist"
+    },
+    {
+      "id": "panini-obsidian-football-2025",
+      "name": "Obsidian NFL 2025",
+      "sport": "NFL",
+      "rows": 46,
+      "identities": 46,
+      "coverage": "expanded-structured"
+    },
+    {
+      "id": "topps-holiday-baseball-2026",
+      "name": "Holiday Baseball 2026",
+      "sport": "MLB",
+      "rows": 44,
+      "identities": 44,
+      "coverage": "expanded-structured"
+    },
+    {
+      "id": "topps-holiday-football-2026",
+      "name": "Holiday Football 2026",
+      "sport": "NFL",
+      "rows": 34,
+      "identities": 34,
       "coverage": "expanded-structured"
     }
   ]
