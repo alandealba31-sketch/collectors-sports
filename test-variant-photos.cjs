@@ -77,3 +77,19 @@ test('White Flare fronts use the exact edition and do not substitute for a rever
  assert.match(resolve('pokemon-wht-en','173','Base','','Reshiram ex').front,/WHT_173_R_EN/);
  assert.equal(resolve('pokemon-wht-en','033','Reverse Holo','','Joltik'),null);
 });
+
+test('preview distinguishes a sourced reverse from a pending reverse',()=>{
+ const fragments=[];
+ const dialog={setAttribute(){},insertAdjacentHTML(_,html){fragments.push(html);},querySelector:()=>({addEventListener(){}}),addEventListener(){},showModal(){}};
+ const document={addEventListener(){},querySelector:()=>null,createElement:()=>dialog,body:{appendChild(){}}};
+ const context={window:{},document};
+ const source=readFileSync('card-visuals.js','utf8').replace('  window.CSVisual=', '  globalThis.showPreview=preview;\n  window.CSVisual=');
+ runInNewContext(source,context);
+ const visual={front:'https://example.test/front',back:'https://example.test/back',backSourcePage:'https://example.test/card'};
+ context.showPreview(visual,'Player','10');
+ assert.match(fragments.pop(),/Reverso exacto pendiente/);
+ context.showPreview({...visual,backVerified:true},'Player','10');
+ const back=fragments.pop();
+ assert.match(back,/Reverso exacto verificado/);
+ assert.match(back,/https:\/\/example\.test\/card/);
+});
