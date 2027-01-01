@@ -62,3 +62,10 @@ test('missing from my inventory is distinct from missing a reference image',()=>
  assert.deepEqual(select('unowned','alex').rows.map(item=>item.index),[0]);
  assert.deepEqual(select('unowned','alex gold').rows,[]);
 });
+
+test('printed numbers prefixed with # match exactly and combine with name, variant and ownership',()=>{
+  assert.deepEqual(select('all','#001 alex gold').rows.map(x=>x.index),[1]);
+  assert.deepEqual(select('unowned','#gv-1').rows.map(x=>x.index),[2]);
+  assert.deepEqual(select('owned','#GV-1').rows,[]);
+  assert.deepEqual(select('all','#00').rows,[]);
+});

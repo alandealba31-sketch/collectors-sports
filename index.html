@@ -85,7 +85,7 @@
   <script src="catalog-global-26.js?v=1"></script>
   <script src="catalog-pokemon.js?v=12j"></script>
   <script src="market-seed.js?v=09a"></script>
-  <script src="app-v05.js?v=12h"></script>
+  <script src="app-v05.js?v=12i"></script>
   <script src="app-v06-addon.js?v=12f"></script>
   <script src="app-v06-polish.js?v=12f"></script>
   <script src="app-v06-fix.js?v=12l"></script>
@@ -103,7 +103,7 @@
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', async () => {
         try {
-          const registration = await navigator.serviceWorker.register('./sw.js?v=13k-r11', { updateViaCache: 'none' });
+          const registration = await navigator.serviceWorker.register('./sw.js?v=13k-r12', { updateViaCache: 'none' });
           await registration.update();
         } catch (error) { console.warn('Service worker update failed', error); }
       });
