@@ -12,7 +12,7 @@ test('different items or variants remain separate',()=>{
  assert.equal(count({},{url:sale.url+'?var=123'},{url:sale.url+'1'}),3);
 });
 test('invalid evidence cannot influence prices',()=>{
- for(const x of [{date:'2025-02-29'},{date:'2025-03-03'},{url:''},{url:'http://example.org'},{currency:'EUR'},{price:0}])assert.equal(count(x),0);
+ for(const x of [{date:'2025-02-29'},{date:'2025-03-03'},{url:''},{url:'http://example.org'},{currency:'JPY'},{price:0}])assert.equal(count(x),0);
  assert.equal(count({price:0},{}),1);
 });
 
@@ -148,4 +148,11 @@ test('eBay search, category and store pages cannot count as sales',()=>{
   assert.equal(ctx.validEvidence({...sale,url,evidenceType:'unconfirmed'},'2025-03-02'),true);
  }
  assert.equal(count({url:'https://www.ebay.com.mx/itm/title/123456789012'}),1);
+});
+
+test('GBP and EUR sales can be recorded but stay out of the estimate without conversion',()=>{
+ for(const currency of ['GBP','EUR']){
+  assert.equal(ctx.validEvidence({...sale,currency},'2025-03-02'),true);
+  assert.equal(count({currency}),0);
+ }
 });
