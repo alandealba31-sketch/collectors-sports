@@ -72,3 +72,16 @@ test('official Futera Portrait codes support exact search, missing status and pr
    assert.equal(seed.catalogEntryKey,checklist.find(row=>row[0]===code)[7]);
  }
 });
+
+test('Futera checklist displays each base section’s own print runs',()=>{
+ const script=readFileSync('app-v08-catalog.js','utf8').split('  function parallelMetaFor')[0];
+ const context={catalogCardRow:()=>'<em>Club</em>',esc:String};
+ runInNewContext(script+'})();',context);
+ const fx=catalog.collections.find(c=>c.id==='futera-fx-world-2026-s3');
+ const barca=catalog.collections.find(c=>c.id==='futera-barcelona-unique-2025-26');
+ const row=c=>catalog.checklists[c.id][0];
+ assert.match(context.catalogCardRow(fx,row(fx),0),/Blue \/15/);
+ assert.match(context.catalogCardRow(barca,row(barca),0),/\/99/);
+ assert.doesNotMatch(context.catalogCardRow(barca,row(barca),0),/Blue \/15/);
+ assert.doesNotMatch(context.catalogCardRow(fx,['X','Test','',false,'Portrait','parallel','Blue /15'],0),/Tiradas de la sección/);
+});

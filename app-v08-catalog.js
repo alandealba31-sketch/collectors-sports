@@ -3,8 +3,10 @@
   catalogCardRow = function(c, row, index) {
     let html = previousCatalogCardRow(c, row, index);
     const subset = row?.[4];
-    if (subset) {
-      html = html.replace('</em>', `</em><small class="muted" style="display:block;margin-top:3px">${esc(subset)}</small>`);
+    const identity = [...new Set([subset, row?.[6]].filter(Boolean))].join(' · ');
+    const runs = row?.[5] === 'base' ? c.variantRuns?.[subset] || [] : [];
+    if (identity) {
+      html = html.replace('</em>', `</em><small class="muted" style="display:block;margin-top:3px">${esc(identity)}</small>${runs.length ? `<small class="muted">Tiradas de la sección: ${esc(runs.join(" · "))}</small>` : ""}`);
     }
     return html;
   };
