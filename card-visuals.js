@@ -30,6 +30,20 @@
     return url && /^https:\/\//i.test(sourcePage||'') ? {url,sourcePage,source:visual.backSource||'Ver fuente'} : null;
   }
 
+  let indexedCatalog;
+  let imagesByNumber;
+  document.addEventListener('DOMContentLoaded',()=>{
+    indexedCatalog=window.CS_IMAGE_CATALOG?.cards;
+    if(!indexedCatalog)return;
+    imagesByNumber=new Map();
+    for(const [key,entry] of Object.entries(indexedCatalog)){
+      const second=key.indexOf('|',key.indexOf('|')+1);
+      const numberKey=second===-1 ? key : key.slice(0,second);
+      if(!imagesByNumber.has(numberKey)) imagesByNumber.set(numberKey,[]);
+      imagesByNumber.get(numberKey).push([key,entry]);
+    }
+  },{once:true});
+
   function resolve(collectionId, number, variant = '', entryKey = '', player = '') {
     const baseKey=`${collectionId}|${String(number ?? '')}`;
     const scopedKey=entryKey?`${baseKey}|${entryKey}`:'';
@@ -48,8 +62,9 @@
     // entries can use different internal keys for the same physical card. Only bridge them
     // when collection + card number + player + subset/variant leave one unambiguous exact front.
     const prefix=baseKey+'|';
-    let candidates=[];
-    for(const [key,entry] of Object.entries(catalog)){
+    const entries=imagesByNumber && indexedCatalog===catalog ? imagesByNumber.get(baseKey)||[] : Object.entries(catalog);
+    const candidates=[];
+    for(const [key,entry] of entries){
       if(key!==baseKey && !key.startsWith(prefix)) continue;
       if(!exactEntry(entry) || !playerMatches(entry,player) || !variantMatches(entry,variant)) continue;
       if(!safeUrl(cache[key]) && !safeUrl(entry.front)) continue;
