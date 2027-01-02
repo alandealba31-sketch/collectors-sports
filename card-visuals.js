@@ -79,7 +79,7 @@
     const requestedVariant=entry.virtualVariant||printedVariant||(pokemonNumbered?'Base':entry.subset||entry.row?.[6]||'Base');
     const visual=resolve(entry.collection.id,entry.number,requestedVariant,entry.row?.[7],entry.player);
     const kind=pokemonNumbered && !entry.virtualVariant ? entry.subset||'Base' : requestedVariant;
-    const status=visual?'Frente exacto verificado':'Imagen exacta pendiente';
+    const status=visual?'Cargando foto…':'Imagen exacta pendiente';
     const displayNumber=entry.displayNumber||entry.number;
     return `<div class="cs-visual-result"><button type="button" class="cs-live-result" data-cs-result="${index}">${thumbnail(visual,entry.player)}<span class="cs-result-copy"><strong>${escape(entry.player)}</strong><span>${escape(kind)} · ${escape(entry.collection.shortName||entry.collection.name)} · #${escape(displayNumber)}</span>${entry.team?`<small>${escape(entry.team)}</small>`:''}<small class="cs-image-status">${status}</small></span></button>${visual?`<button type="button" class="cs-image-expand" data-cs-preview data-collection="${escape(entry.collection.id)}" data-number="${escape(entry.number)}" data-entry-key="${escape(entry.row?.[7]||'')}" data-variant="${escape(requestedVariant)}" data-player="${escape(entry.player)}" aria-label="Ampliar imagen de ${escape(entry.player)}">Ampliar</button>`:''}</div>`;
   }
@@ -100,6 +100,14 @@
     const visual=resolve(id,number,button.dataset.variant||'',button.dataset.entryKey||'',button.dataset.player||button.dataset.visualPlayer||'');if(!visual)return;
     e.preventDefault();e.stopImmediatePropagation();preview(visual,button.dataset.player||button.dataset.visualPlayer||'',number,button);
   },true);
-  document.addEventListener('error',e=>{const img=e.target;if(!(img instanceof HTMLImageElement)||!img.matches('[data-cs-image]'))return;img.hidden=true;if(!img.parentElement.querySelector('.cs-image-placeholder')){const label=document.createElement('span');label.className='cs-image-placeholder';label.textContent='CS';img.parentElement.appendChild(label);}},true);
+  function setSearchPhotoStatus(event, label){
+    const img=event.target;
+    if(!(img instanceof HTMLImageElement)||!img.matches('[data-cs-image]'))return;
+    const status=img.closest('.cs-visual-result')?.querySelector('.cs-image-status');
+    if(status)status.textContent=label;
+  }
+  document.addEventListener('load',e=>setSearchPhotoStatus(e,'Frente exacto verificado'),true);
+  document.addEventListener('error',e=>setSearchPhotoStatus(e,'Foto no disponible'),true);
+  document.addEventListener('error',e=>{const img=e.target;if(!(img instanceof HTMLImageElement)||!img.matches('[data-cs-image]'))return;img.hidden=true;if(!img.parentElement.querySelector('.cs-image-placeholder')){const label=document.createElement('span');label.className='cs-image-placeholder';label.textContent='Foto no disponible';img.parentElement.appendChild(label);}},true);
   window.CSVisual={resolve,thumbnail,searchResult,preview};
 })();

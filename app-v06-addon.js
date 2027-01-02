@@ -122,8 +122,21 @@
       : esc(candidate.product || 'Colección seleccionada');
     const block = document.createElement('section');
     block.className = `card visual-confirm ${kindClass(visual.kind)}`;
-    block.innerHTML = `<div class="visual-confirm-image"><img src="${esc(visual.front)}" alt="Referencia visual ${title}" referrerpolicy="no-referrer"></div><div class="visual-confirm-copy"><div class="visual-confirm-head"><span class="badge visual-badge ${kindClass(visual.kind)}">${kindLabel(visual.kind)}</span>${visual.source ? `<span class="muted tiny">Fuente: ${esc(visual.source)}</span>` : ''}</div><h3>${title}</h3><p>${visualMessage(visual.kind)}</p>${visual.label ? `<div class="muted tiny">${esc(visual.label)}</div>` : ''}${visual.sourcePage ? `<a class="catalog-source-detail" href="${esc(visual.sourcePage)}" target="_blank" rel="noopener">Ver fuente de la imagen ↗</a>` : ''}</div>`;
+    block.innerHTML = `<div class="visual-confirm-image"><img src="${esc(visual.front)}" alt="Referencia visual ${title}" referrerpolicy="no-referrer"></div><div class="visual-confirm-copy"><div class="visual-confirm-head"><span class="badge visual-badge ${kindClass(visual.kind)}">Cargando foto…</span>${visual.source ? `<span class="muted tiny">Fuente: ${esc(visual.source)}</span>` : ''}</div><h3>${title}</h3><p aria-live="polite">Esperando la foto de la fuente.</p>${visual.label ? `<div class="muted tiny">${esc(visual.label)}</div>` : ''}${visual.sourcePage ? `<a class="catalog-source-detail" href="${esc(visual.sourcePage)}" target="_blank" rel="noopener">Ver fuente de la imagen ↗</a>` : ''}</div>`;
+    const photo = block.querySelector('img');
+    const badge = block.querySelector('.visual-badge');
+    const description = block.querySelector('[aria-live]');
+    const updatePhoto = () => {
+      if (!photo.complete) return;
+      const loaded = photo.naturalWidth > 0;
+      photo.hidden = !loaded;
+      badge.textContent = loaded ? kindLabel(visual.kind) : 'Foto no disponible';
+      description.textContent = loaded ? visualMessage(visual.kind) : 'Revisa el número, la variante y el enlace de la fuente.';
+    };
+    photo.addEventListener('load', updatePhoto, {once:true});
+    photo.addEventListener('error', updatePhoto, {once:true});
     form.parentNode.insertBefore(block, form);
+    updatePhoto();
 
     const hidden = {
       referenceImageUrl: visual.front || '',
