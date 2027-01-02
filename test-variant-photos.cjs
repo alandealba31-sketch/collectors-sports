@@ -90,6 +90,23 @@ test('preview distinguishes a sourced reverse from a pending reverse',()=>{
  assert.match(fragments.pop(),/Reverso exacto pendiente/);
  context.showPreview({...visual,backVerified:true},'Player','10');
  const back=fragments.pop();
- assert.match(back,/Reverso exacto verificado/);
+ assert.match(back,/Cargando reverso/);
  assert.match(back,/https:\/\/example\.test\/card/);
+});
+
+test('preview photo status uses the load result of each side',()=>{
+ const callbacks={};
+ class FakeImage {}
+ const document={addEventListener:(type,fn)=>{(callbacks[type] ||= []).push(fn);},createElement:()=>({})};
+ runInNewContext(readFileSync('card-visuals.js','utf8'),{window:{},document,HTMLImageElement:FakeImage});
+ for(const [type,back,label] of [
+   ['load',false,'Frente exacto verificado'],['load',true,'Reverso exacto verificado'],
+   ['error',false,'Foto no disponible'],['error',true,'Foto no disponible']
+ ]){
+   const status={};
+   const target=Object.assign(new FakeImage(),{matches:()=>true,hasAttribute:()=>back,
+     closest:()=>({querySelector:()=>status}),parentElement:{querySelector:()=>null,appendChild(){}}});
+   callbacks[type].forEach(fn=>fn({type,target}));
+   assert.equal(status.textContent,label);
+ }
 });

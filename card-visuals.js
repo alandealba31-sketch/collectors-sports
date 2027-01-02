@@ -86,9 +86,9 @@
   function preview(visual,title,number,returnFocus){
     document.querySelector('.cs-card-dialog')?.close();document.querySelector('.cs-card-dialog')?.remove();
     const dialog=document.createElement('dialog');dialog.className='cs-card-dialog';dialog.setAttribute('aria-labelledby','cs-preview-title');
-    dialog.innerHTML=`<div class="cs-dialog-head"><div><h2 id="cs-preview-title">${escape(title)}</h2><div class="muted">#${escape(number)}</div></div><button type="button" class="btn secondary" data-close>✕<span class="sr-only">Cerrar imagen</span></button></div><div class="cs-preview-frame"><img data-cs-image src="${escape(visual.front)}" alt="${escape(title)} — frente"></div><div style="text-align:center"><span class="cs-verified-badge">✓ Frente exacto verificado</span></div><p class="cs-preview-caption">${escape(visual.label||'Frente exacto de catálogo')}</p>${/^https:\/\//.test(visual.sourcePage||'')?`<div style="text-align:center"><a class="catalog-source-detail" href="${escape(visual.sourcePage)}" target="_blank" rel="noopener noreferrer">Fuente: ${escape(visual.source||'Ver imagen')} ↗</a></div>`:''}`;
+    dialog.innerHTML=`<div class="cs-dialog-head"><div><h2 id="cs-preview-title">${escape(title)}</h2><div class="muted">#${escape(number)}</div></div><button type="button" class="btn secondary" data-close>✕<span class="sr-only">Cerrar imagen</span></button></div><div class="cs-preview-frame"><img data-cs-image src="${escape(visual.front)}" alt="${escape(title)} — frente"></div><div style="text-align:center"><span class="cs-verified-badge" data-photo-status>Cargando frente…</span></div><p class="cs-preview-caption">${escape(visual.label||'Frente exacto de catálogo')}</p>${/^https:\/\//.test(visual.sourcePage||'')?`<div style="text-align:center"><a class="catalog-source-detail" href="${escape(visual.sourcePage)}" target="_blank" rel="noopener noreferrer">Fuente: ${escape(visual.source||'Ver imagen')} ↗</a></div>`:''}`;
     const back=verifiedBack(visual);
-    if(back)dialog.insertAdjacentHTML('beforeend',`<figure class="cs-preview-frame"><img data-cs-image src="${escape(back.url)}" alt="${escape(title)} — reverso"><figcaption>Reverso exacto verificado · <a class="catalog-source-detail" href="${escape(back.sourcePage)}" target="_blank" rel="noopener noreferrer">${escape(back.source)}</a></figcaption></figure>`);
+    if(back)dialog.insertAdjacentHTML('beforeend',`<figure class="cs-preview-frame"><img data-cs-image data-photo-back src="${escape(back.url)}" alt="${escape(title)} — reverso"><figcaption><span data-photo-status>Cargando reverso…</span> · <a class="catalog-source-detail" href="${escape(back.sourcePage)}" target="_blank" rel="noopener noreferrer">${escape(back.source)}</a></figcaption></figure>`);
     else dialog.insertAdjacentHTML('beforeend','<p class="muted cs-preview-caption">Reverso exacto pendiente de verificar.</p>');
     dialog.querySelector('[data-close]').addEventListener('click',()=>dialog.close());
     dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
@@ -100,14 +100,16 @@
     const visual=resolve(id,number,button.dataset.variant||'',button.dataset.entryKey||'',button.dataset.player||button.dataset.visualPlayer||'');if(!visual)return;
     e.preventDefault();e.stopImmediatePropagation();preview(visual,button.dataset.player||button.dataset.visualPlayer||'',number,button);
   },true);
-  function setSearchPhotoStatus(event, label){
+  function setPhotoStatus(event, label){
     const img=event.target;
     if(!(img instanceof HTMLImageElement)||!img.matches('[data-cs-image]'))return;
-    const status=img.closest('.cs-visual-result')?.querySelector('.cs-image-status');
-    if(status)status.textContent=label;
+    const scope=img.closest('figure, .cs-visual-result, .cs-card-dialog');
+    const status=scope?.querySelector('[data-photo-status], .cs-image-status');
+    if(status)status.textContent=event.type==='load' && img.hasAttribute('data-photo-back')
+      ? 'Reverso exacto verificado' : label;
   }
-  document.addEventListener('load',e=>setSearchPhotoStatus(e,'Frente exacto verificado'),true);
-  document.addEventListener('error',e=>setSearchPhotoStatus(e,'Foto no disponible'),true);
+  document.addEventListener('load',e=>setPhotoStatus(e,'Frente exacto verificado'),true);
+  document.addEventListener('error',e=>setPhotoStatus(e,'Foto no disponible'),true);
   document.addEventListener('error',e=>{const img=e.target;if(!(img instanceof HTMLImageElement)||!img.matches('[data-cs-image]'))return;img.hidden=true;if(!img.parentElement.querySelector('.cs-image-placeholder')){const label=document.createElement('span');label.className='cs-image-placeholder';label.textContent='Foto no disponible';img.parentElement.appendChild(label);}},true);
   window.CSVisual={resolve,thumbnail,searchResult,preview};
 })();
